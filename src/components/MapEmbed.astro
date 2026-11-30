@@ -1,0 +1,5 @@
+---
+import { mapSrc } from '../data/site';
+---
+<!-- Loaded in the background shortly after the page loads (see site.js), so the map is already drawn when the visitor scrolls to it. -->
+<div class="map-frame"><iframe title="Map of our service area" data-src={mapSrc} referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><noscript><iframe title="Map of our service area" src={mapSrc} referrerpolicy="no-referrer-when-downgrade"></iframe></noscript></div>

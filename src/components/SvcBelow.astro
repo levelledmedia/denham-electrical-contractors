@@ -1,0 +1,5 @@
+---
+import { svcPath } from '../data/site';
+const { s, title = false } = Astro.props;
+---
+<a class="svc-cb" href={svcPath(s)}><div class="ph"><img src={`/images/${s.img}`} alt="" loading="lazy" /></div><h3>{s.name}</h3>{!title && <p>{s.short}</p>}</a>

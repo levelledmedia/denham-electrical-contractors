@@ -1,0 +1,45 @@
+---
+import Vsw from './Vsw.astro';
+import CarCtl from './CarCtl.astro';
+import SvcTile from './SvcTile.astro';
+import SvcBelow from './SvcBelow.astro';
+import { SERVICES, vh, vgClass, COPY } from '../data/site';
+const sv = Object.fromEntries(SERVICES.map((x) => [x.slug, x]));
+const layout = COPY.services.layout;
+const alsoKeys = COPY.services.also;
+const title = COPY.services.title;
+const sub = COPY.services.sub;
+---
+<div class={vgClass('svc')} data-vgroup="svc">
+  <div class="variant" data-v="a" hidden={vh('svc', 'a')}><section class="section"><div class="wrap">
+    <div class="head"><div><h2>{title}</h2></div><CarCtl /></div>
+    <div class="car">{SERVICES.map((s) => <SvcBelow s={s} />)}</div>
+  </div></section></div>
+
+  <div class="variant" data-v="b" hidden={vh('svc', 'b')}><section class="svc-d cap-light">
+    <div class="intro"><h2>{title}</h2><p>{sub}</p><CarCtl /></div>
+    <div class="car">{SERVICES.map((s) => <SvcTile s={s} />)}</div>
+  </section></div>
+
+  <div class="variant" data-v="c" hidden={vh('svc', 'c')}><section class="svc-d below">
+    <div class="intro"><h2>{title}</h2><p>{sub}</p><CarCtl /></div>
+    <div class="car">{SERVICES.map((s) => <SvcBelow s={s} />)}</div>
+  </section></div>
+
+  <div class="variant" data-v="d" hidden={vh('svc', 'd')}><section class="section cap-light"><div class="wrap">
+    <div class="head"><div><h2>{title}</h2></div><CarCtl /></div>
+    <div class="car">{SERVICES.map((s) => <SvcTile s={s} />)}</div>
+  </div></section></div>
+
+  <div class="variant" data-v="e" hidden={vh('svc', 'e')}><section class="svc-g cap-light">
+    <div class="wrap"><div class="head"><div><h2>{title}</h2></div><CarCtl /></div></div>
+    <div class="car">{SERVICES.map((s) => <SvcTile s={s} />)}</div>
+  </section></div>
+
+  <div class="variant" data-v="f" hidden={vh('svc', 'f')}><section class="svc-d cap-chipx">
+    <div class="intro"><h2>{title}</h2><p>{sub}</p><CarCtl /></div>
+    <div class="car">{SERVICES.map((s) => <SvcTile s={s} />)}</div>
+  </section></div>
+
+  <Vsw group="svc" labels={['Carousel, caption below', 'Intro left, light caption bar', 'Intro left, caption below', 'Carousel (light captions)', 'Heading on top (light captions)', 'Intro left, chip expands on hover']} />
+</div>

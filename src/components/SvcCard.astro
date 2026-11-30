@@ -1,0 +1,9 @@
+---
+import { svcPath } from '../data/site';
+// Standard service card (used on service pages: "Related services"). The whole card is the link.
+const { s } = Astro.props;
+---
+<a class="svc-card" href={svcPath(s)}>
+  <div class="ph"><img src={`/images/${s.img}`} alt={s.name} loading="lazy" /></div>
+  <div class="body"><h3>{s.name}</h3><p>{s.short}</p><span class="more">View service</span></div>
+</a>

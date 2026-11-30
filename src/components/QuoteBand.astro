@@ -1,0 +1,53 @@
+---
+import Vsw from './Vsw.astro';
+import QuoteForm from './QuoteForm.astro';
+import { BIZ, HOURS_SHORT, vh, vgClass, COPY } from '../data/site';
+const bg = `--qbg:url('/images/${COPY.quote.image}')`;
+const lead = COPY.quote.lead;
+---
+<div class={vgClass('quote')} id="quote" data-vgroup="quote">
+  <div class="variant" data-v="a" data-flip hidden={vh('quote', 'a')}>
+    <section class="quote-band"><div class="wrap qgrid">
+      <div><h2>{COPY.quote.title}</h2><p class="lead">{lead}</p>
+        <ul class="q-contact">
+          <li><span>Call</span><a href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></li>
+          <li><span>WhatsApp</span><a href={BIZ.whatsapp}>{BIZ.mobile}</a></li>
+          <li><span>Email</span><a href={`mailto:${BIZ.email}`}>{BIZ.email}</a></li>
+          <li><span>Hours</span><a>{HOURS_SHORT}</a></li>
+        </ul>
+      </div>
+      <QuoteForm />
+    </div></section>
+  </div>
+
+  <div class="variant" data-v="b" data-flip hidden={vh('quote', 'b')}>
+    <section class="quote-d" style={bg}><div class="wrap qgrid">
+      <div><h2>{COPY.quote.title}</h2><p class="lead">{lead}</p>
+        <ul class="q-contact">
+          <li><span>Call</span><a href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></li>
+          <li><span>WhatsApp</span><a href={BIZ.whatsapp}>{BIZ.mobile}</a></li>
+          <li><span>Email</span><a href={`mailto:${BIZ.email}`}>{BIZ.email}</a></li>
+          <li><span>Hours</span><a>{HOURS_SHORT}</a></li>
+        </ul>
+      </div>
+      <QuoteForm />
+    </div></section>
+  </div>
+
+  <div class="variant" data-v="c" data-flip hidden={vh('quote', 'c')}>
+    <section class="quote-b" style={bg}>
+      <div class="qb-img"><div><h2>{COPY.quote.title}</h2><p class="lead">{lead}</p>
+        <ul class="q-contact">
+          <li><span>Call</span><a href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></li>
+          <li><span>WhatsApp</span><a href={BIZ.whatsapp}>{BIZ.mobile}</a></li>
+          <li><span>Email</span><a href={`mailto:${BIZ.email}`}>{BIZ.email}</a></li>
+          <li><span>Hours</span><a>{HOURS_SHORT}</a></li>
+        </ul></div></div>
+      <div class="qb-form">
+        <QuoteForm />
+      </div>
+    </section>
+  </div>
+
+  <Vsw group="quote" labels={['Brand band, form card', 'Full photo background', 'Photo left, form panel']} flip />
+</div>

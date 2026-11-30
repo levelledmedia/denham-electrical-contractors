@@ -1,0 +1,27 @@
+---
+import Vsw from '../Vsw.astro';
+import { vh, vgClass, COPY, CTA, rich } from '../../data/site';
+const paras = COPY.about.paras;
+const img = `/images/${COPY.about.storyImageB}`, alt = COPY.about.storyImageBAlt;
+---
+<div class={vgClass('abstory')} data-vgroup="abstory">
+  <div class="variant" data-v="a" hidden={vh('abstory', 'a')}>
+    <section class="story-c"><div class="wrap">
+      <div><h2>{COPY.about.storyTitle}</h2><div class="btn-row"><a class="btn" href="#quote">{CTA}</a><a class="btn ghost" href="/our-work/">See our work</a></div></div>
+      <div class="prose">{paras.map((p) => <p set:html={rich(p)} />)}</div>
+    </div></section>
+  </div>
+  <div class="variant" data-v="b" hidden={vh('abstory', 'b')}>
+    <section class="story-c"><div class="wrap">
+      <div><h2>{COPY.about.storyTitle}</h2><div class="btn-row"><a class="btn" href="#quote">{CTA}</a><a class="btn ghost" href="/our-work/">See our work</a></div><img class="story-img" src={img} alt={alt} loading="lazy" /></div>
+      <div class="prose">{paras.map((p) => <p set:html={rich(p)} />)}</div>
+    </div></section>
+  </div>
+  <div class="variant" data-v="c" data-flip hidden={vh('abstory', 'c')}>
+    <section class="story-c sc-img"><div class="wrap">
+      <img class="story-img" src={img} alt={alt} loading="lazy" />
+      <div><h2>{COPY.about.storyTitle}</h2><div class="prose">{paras.map((p) => <p set:html={rich(p)} />)}</div><div class="btn-row"><a class="btn" href="#quote">{CTA}</a><a class="btn ghost" href="/our-work/">See our work</a></div></div>
+    </div></section>
+  </div>
+  <Vsw group="abstory" labels={['Heading left, text right', 'Photo under the heading, text right', 'Photo beside heading and text']} flip nobtn />
+</div>

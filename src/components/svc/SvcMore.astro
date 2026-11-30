@@ -1,0 +1,31 @@
+---
+// Second text section (group "svintro2", service pages only). Every look sits on the page colour so it alternates with the white photo band above and the reviews below.
+import Vsw from '../Vsw.astro';
+import { vh, vgClass, CTA, rich } from '../../data/site';
+const { s } = Astro.props;
+const p0 = s.photos[1] ?? s.photos[0] ?? s.img, p1 = s.photos[2] ?? s.photos[0] ?? s.img;
+---
+<div class={vgClass('svintro2')} data-vgroup="svintro2">
+  <div class="variant" data-v="a" hidden={vh('svintro2', 'a')}>
+    <section class="cont cont-a sm"><div class="wrap"><div><h2>{s.h2b}</h2></div><div class="prose">{s.more.map((p) => <p set:html={rich(p)} />)}</div></div></section>
+  </div>
+  <div class="variant" data-v="b" data-flip hidden={vh('svintro2', 'b')}>
+    <section class="story-c sm"><div class="wrap"><div><h2>{s.h2b}</h2><div class="btn-row"><a class="btn" href="#quote">{CTA}</a></div></div><div class="prose">{s.more.map((p) => <p set:html={rich(p)} />)}</div></div></section>
+  </div>
+  <div class="variant" data-v="c" hidden={vh('svintro2', 'c')}>
+    <section class="section"><div class="wrap mid"><h2>{s.h2b}</h2>{s.more.map((p) => <p set:html={rich(p)} />)}</div></section>
+  </div>
+  <div class="variant" data-v="d" hidden={vh('svintro2', 'd')}>
+    <section class="section"><div class="wrap">
+      <h2>{s.h2b}</h2>
+      <div class="sm-rows">{s.more.map((p, i) => <div class={i % 2 ? 'rev' : ''}><div class="ph"><img src={`/images/${i ? p1 : p0}`} alt={s.name} loading="lazy" /></div><p set:html={rich(p)} /></div>)}</div>
+    </div></section>
+  </div>
+  <div class="variant" data-v="e" data-flip hidden={vh('svintro2', 'e')}>
+    <section class="section"><div class="wrap sm-sticky">
+      <div><h2>{s.h2b}</h2>{s.more.map((p) => <p set:html={rich(p)} />)}<div class="btn-row"><a class="btn" href="#quote">{CTA}</a></div></div>
+      <div class="pics"><img src={`/images/${p0}`} alt={s.name} loading="lazy" /><img src={`/images/${p1}`} alt={s.name} loading="lazy" /></div>
+    </div></section>
+  </div>
+  <Vsw group="svintro2" labels={['Heading left, text right', 'Large heading with a quote button', 'Centred single column', 'Paragraphs alternating with photos', 'Text beside a column of photos']} flip />
+</div>

@@ -1,0 +1,3 @@
+- Phase 0 set-up check done. Phase 1 contact found (not read, per Lewis). Phase 2 gather from live site done: brief.md, _inbox/ (66 photos, page-text.json, site-summary.json, old-urls.txt), ../scrape (raw HTML, REST API, CSS).
+- NEXT: plan gate (Phase 3): present plan, get yes, then Phase 4 build (GitHub repo, palette, site.ts, photos).
+- Lewis decisions recorded in brief.md (Services-page prices, reuse claims, no blog). NEXT: present plan, get yes, build.

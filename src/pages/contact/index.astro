@@ -1,0 +1,14 @@
+---
+import PageHero from '../../components/PageHero.astro';
+import Layout from '../../layouts/Layout.astro';
+import Details from '../../components/contact/Details.astro';
+import MapSection from '../../components/contact/MapSection.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import { COPY } from '../../data/site';
+---
+<Layout title={COPY.contact.seoTitle} description={COPY.contact.seoDesc} active="contact" jsonld>
+  <PageHero title={COPY.contact.heroTitle} sub={COPY.contact.heroSub} img={COPY.contact.heroImage} />
+  <Details />
+  <MapSection />
+  <FaqBlock items={COPY.contact.faqs} heading={COPY.contact.faqTitle} group="ctfaq" />
+</Layout>

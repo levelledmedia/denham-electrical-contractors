@@ -1,0 +1,10 @@
+---
+import Vsw from '../Vsw.astro';
+import { vh, vgClass, COPY } from '../../data/site';
+const items = COPY.about.figures;
+---
+<div class={vgClass('abfigs')} data-vgroup="abfigs">
+  <div class="variant" data-v="a" hidden={vh('abfigs', 'a')}><section class="figs"><div class="wrap">{items.map(([b, s]) => <div><b>{b}</b><span>{s}</span></div>)}</div></section></div>
+  <div class="variant" data-v="b" hidden={vh('abfigs', 'b')}><section class="figs-c"><div class="wrap">{items.map(([b, s]) => <div><b>{b}</b>{s}</div>)}</div></section></div>
+  <Vsw group="abfigs" labels={['Large figures', 'Compact single line']} />
+</div>

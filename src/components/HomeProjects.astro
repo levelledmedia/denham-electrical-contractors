@@ -1,0 +1,17 @@
+---
+import Vsw from './Vsw.astro';
+import { PROJECTS, COPY, vh, vgClass } from '../data/site';
+const shown3 = PROJECTS.slice(0, 3);
+const shown4 = PROJECTS.slice(0, 4);
+---
+<section class={vgClass('proj', 'proj-sec')} data-vgroup="proj">
+  <div class="variant" data-v="a" hidden={vh('proj', 'a')}>
+    <div class="pbar"><div class="wrap"><h2>{COPY.projects.title}</h2><a class="btn ghost-light" href="/our-work/">{COPY.projects.more}</a></div></div>
+    <div class="pfull four">{shown4.map((pr) => <a class="ppanel" href="/our-work/"><div class="pp"><figure><img src={`/images/${pr.single}`} alt={pr.title} loading="lazy" /></figure></div></a>)}</div>
+  </div>
+  <div class="variant" data-v="b" hidden={vh('proj', 'b')}>
+    <div class="pbar"><div class="wrap"><h2>{COPY.projects.title}</h2><a class="btn ghost-light" href="/our-work/">{COPY.projects.more}</a></div></div>
+    <div class="pfull">{shown3.map((pr) => <a class="ppanel" href="/our-work/"><div class="pp"><figure><img src={`/images/${pr.single}`} alt={pr.title} loading="lazy" /></figure></div></a>)}</div>
+  </div>
+  <Vsw group="proj" labels={['Bar above, four touching', 'Bar above, three touching']} />
+</section>

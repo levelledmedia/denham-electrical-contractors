@@ -1,0 +1,16 @@
+---
+// Design-mode panel for global look controls (fonts, corners, colour mood). Not rendered in the final build.
+import { FONTS, STYLE_OPTS, SHOW_SWITCHERS } from '../data/site';
+const rows: [string, string, [string, string][]][] = [
+  ['font', 'Fonts', Object.entries(FONTS).map(([k, f]) => [k, f.label] as [string, string])],
+  ['corners', 'Corners', STYLE_OPTS.corners], ['mood', 'Colour mood', STYLE_OPTS.mood], ['btn', 'Button size', STYLE_OPTS.btn], ['hicon', 'Header icons', STYLE_OPTS.hicon],
+];
+---
+{SHOW_SWITCHERS && (
+  <div class="vsw-style">
+    <div class="st-body" hidden>
+      {rows.map(([k, label, opts]) => (<div class="st-row" aria-label={label}>{opts.map(([v, t]) => <button type="button" data-k={k} data-v={v} title={label}>{t}</button>)}</div>))}
+    </div>
+    <button class="st-toggle" type="button" aria-label="Style options">Aa</button>
+  </div>
+)}

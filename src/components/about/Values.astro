@@ -1,0 +1,31 @@
+---
+import Vsw from '../Vsw.astro';
+import { VALUES, vh, vgClass, COPY } from '../../data/site';
+---
+<div class={vgClass('abvalues')} data-vgroup="abvalues">
+  <div class="variant" data-v="a" hidden={vh('abvalues', 'a')}>
+    <section class="val-a"><div class="wrap">
+      <div><h2>{COPY.about.valuesA[0]}</h2><p style="color:var(--muted)">{COPY.about.valuesA[1]}</p></div>
+      <ul class="val-rows">{VALUES.slice(0, 4).map(([t, x]) => <li><div><b>{t}</b><span>{x}</span></div></li>)}</ul>
+    </div></section>
+  </div>
+  <div class="variant" data-v="b" hidden={vh('abvalues', 'b')}>
+    <section class="val-b"><div class="wrap">
+      <h2>{COPY.about.valuesB}</h2>
+      <div class="val-grid">{VALUES.map(([t, x]) => <div><b>{t}</b><span>{x}</span></div>)}</div>
+    </div></section>
+  </div>
+  <div class="variant" data-v="c" data-flip hidden={vh('abvalues', 'c')}>
+    <section class="val-c"><div class="wrap">
+      <div><h2>{COPY.about.valuesC[0]}</h2><p style="color:var(--muted)">{COPY.about.valuesC[1]}</p></div>
+      <ul class="ticks">{VALUES.map(([t, x]) => <li><b>{t}</b><span>{x}</span></li>)}</ul>
+    </div></section>
+  </div>
+  <div class="variant" data-v="d" data-flip hidden={vh('abvalues', 'd')}>
+    <section class="val-a val-d"><div class="wrap">
+      <div><h2>{COPY.about.valuesA[0]}</h2><p style="color:var(--muted)">{COPY.about.valuesA[1]}</p><img src={`/images/${COPY.about.valuesImage}`} alt={COPY.about.valuesImageAlt} loading="lazy" /></div>
+      <ul class="val-rows">{VALUES.slice(0, 4).map(([t, x]) => <li><div><b>{t}</b><span>{x}</span></div></li>)}</ul>
+    </div></section>
+  </div>
+  <Vsw group="abvalues" labels={['Heading left, large ruled rows', 'Six points in a ruled grid', 'Heading left, ticked list', 'Heading and photo left, ruled rows']} flip />
+</div>

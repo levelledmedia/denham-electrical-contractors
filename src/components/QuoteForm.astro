@@ -1,0 +1,19 @@
+---
+// The quote form. With FORM_ID set it embeds the GoHighLevel form; without it, a plain placeholder form is shown.
+import { BIZ, COPY, FORM_ID, FORM_H } from '../data/site';
+---
+{FORM_ID ? (
+  <div class="qform quote ghl-form"><h3>{COPY.quote.formTitle}</h3>
+    <div class="ghl-clip is-loading" style={`--form-h:${FORM_H}px`}><span class="ghl-skel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <iframe scrolling="no" src={`https://api.leadconnectorhq.com/widget/form/${FORM_ID}`} style={`width:100%;height:${FORM_H}px;border:none;border-radius:8px`} id={`inline-${FORM_ID}`} data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name={`${BIZ.short} Website Form`} data-height="544" data-layout-iframe-id={`inline-${FORM_ID}`} data-form-id={FORM_ID} data-cookie-consent="true" data-cookie-consent-provider="auto" title={`${BIZ.short} quote form`}></iframe>
+    </div>
+    <p class="priv-note">{COPY.quote.privBefore}<a href="/privacy-policy/">privacy policy</a>.</p></div>
+) : (
+  <form class="qform quote" action="#" method="post" data-todo="Set FORM_ID in site.ts to use the GoHighLevel form">
+    <h3>{COPY.quote.formTitle}</h3>
+    <div class="two"><label>Name<input name="name" required autocomplete="name" /></label><label>Phone<input name="phone" type="tel" required autocomplete="tel" /></label></div>
+    <label>Email<input name="email" type="email" autocomplete="email" /></label>
+    <label>{COPY.quote.label}<textarea name="message" rows="4" placeholder={COPY.quote.placeholder}></textarea></label>
+    <button class="btn" type="submit">Send enquiry</button>
+  </form>
+)}

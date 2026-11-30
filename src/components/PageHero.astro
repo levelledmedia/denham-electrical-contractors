@@ -1,0 +1,36 @@
+---
+// Short hero used on every page except the home page. Six looks behind one switcher (group "pghero", shared by all inner pages).
+// All use the same photo and the same dark overlay as A, so only the layout changes.
+import Vsw from './Vsw.astro';
+import QuoteForm from './QuoteForm.astro';
+import { BIZ, vh, vgClass, CTA } from '../data/site';
+interface Props { title: string; sub?: string; img: string; plain?: boolean }
+const { title, sub, img, plain = false } = Astro.props;
+const st = `--ph:url('/images/${img}')`;
+const btns = `Call ${BIZ.phone}`;
+---
+{plain && <section class="page-hero" style={st}><div class="wrap"><h1>{title}</h1>{sub && <p>{sub}</p>}</div></section>}
+{!plain && <div class={vgClass('pghero')} data-vgroup="pghero">
+  <div class="variant" data-v="a" hidden={vh('pghero', 'a')}>
+    <section class="page-hero" style={st}><div class="wrap"><h1>{title}</h1>{sub && <p>{sub}</p>}</div></section>
+  </div>
+  <div class="variant" data-v="b" hidden={vh('pghero', 'b')}>
+    <section class="page-hero ph-b" style={st}><div class="wrap"><h1>{title}</h1>{sub && <p>{sub}</p>}</div></section>
+  </div>
+  <div class="variant" data-v="c" hidden={vh('pghero', 'c')}>
+    <section class="page-hero ph-b" style={st}><div class="wrap"><h1>{title}</h1>{sub && <p>{sub}</p>}
+      <div class="btn-row"><a class="btn" href={`tel:${BIZ.phone_tel}`}>{btns}</a><a class="btn ghost-light" href="#quote">{CTA}</a></div></div></section>
+  </div>
+  <div class="variant" data-v="d" hidden={vh('pghero', 'd')}>
+    <section class="page-hero ph-form" style={st}><div class="wrap"><div><h1>{title}</h1>{sub && <p>{sub}</p>}<div class="btn-row"><a class="btn ghost-light" href={`tel:${BIZ.phone_tel}`}>{btns}</a></div></div><QuoteForm /></div></section>
+  </div>
+  <div class="variant" data-v="e" hidden={vh('pghero', 'e')}>
+    <section class="page-hero" style={st}><div class="wrap"><h1>{title}</h1>{sub && <p>{sub}</p>}
+      <div class="btn-row"><a class="btn" href={`tel:${BIZ.phone_tel}`}>{btns}</a><a class="btn ghost-light" href="#quote">{CTA}</a></div></div></section>
+  </div>
+  <div class="variant" data-v="f" hidden={vh('pghero', 'f')}>
+    <section class="page-hero ph-narrow" style={st}><div class="wrap"><h1>{title}</h1>{sub && <p>{sub}</p>}
+      <div class="btn-row"><a class="btn" href={`tel:${BIZ.phone_tel}`}>{btns}</a><a class="btn ghost-light" href="#quote">{CTA}</a></div></div></section>
+  </div>
+  <Vsw group="pghero" labels={['Left aligned', 'Centred', 'Centred with buttons', 'Text with a quote form beside it', 'Left aligned with buttons', 'Left aligned, text kept to half width, with buttons']} />
+</div>}

@@ -1,0 +1,38 @@
+---
+import Vsw from './Vsw.astro';
+import { vh, vgClass, rich } from '../data/site';
+interface Props { items: [string, string][]; heading?: string; group?: string }
+const { items, heading = 'Common questions', group } = Astro.props;
+const lead = "Can't see your question? Call or message us and we will help.";
+---
+{!group && (
+  <section class="section">
+    <div class="wrap faqgrid">
+      <div><h2>{heading}</h2><p style="color:var(--muted)">{lead}</p></div>
+      <div class="faq">{items.map(([q, a]) => <details><summary>{q}</summary><p set:html={rich(a)} /></details>)}</div>
+    </div>
+  </section>
+)}
+{group && (
+  <div class={vgClass(group)} data-vgroup={group}>
+    <div class="variant" data-v="a" hidden={vh(group, 'a')}>
+      <section class="section"><div class="wrap mid">
+        <h2>{heading}</h2><p style="color:var(--muted);margin-bottom:28px">{lead}</p>
+        <div class="faq">{items.map(([q, a]) => <details><summary>{q}</summary><p set:html={rich(a)} /></details>)}</div>
+      </div></section>
+    </div>
+    <div class="variant" data-v="b" hidden={vh(group, 'b')}>
+      <section class="section"><div class="wrap faqgrid">
+        <div><h2>{heading}</h2><p style="color:var(--muted)">{lead}</p></div>
+        <div class="faq">{items.map(([q, a]) => <details><summary>{q}</summary><p set:html={rich(a)} /></details>)}</div>
+      </div></section>
+    </div>
+    <div class="variant" data-v="c" hidden={vh(group, 'c')}>
+      <section class="section"><div class="wrap">
+        <div class="head"><div><h2>{heading}</h2></div><p>{lead}</p></div>
+        <div class="faq two">{items.map(([q, a]) => <details><summary>{q}</summary><p set:html={rich(a)} /></details>)}</div>
+      </div></section>
+    </div>
+    <Vsw group={group} labels={['Single narrow column', 'Heading left, cards right', 'Heading above, cards in two columns']} />
+  </div>
+)}

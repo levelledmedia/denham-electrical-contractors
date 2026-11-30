@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+import { BIZ, DEFAULTS, LOGO_WIDE, OPEN, ANIMATE, FORM_ID, FONTS, SHOW_SWITCHERS } from '../data/site';
+import StyleSw from '../components/StyleSw.astro';
+interface Props { title: string; description: string; active?: string; jsonld?: boolean }
+const { title, description, active = '', jsonld = false } = Astro.props;
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const t = (n: number) => (n >= 24 ? '23:59' : String(n).padStart(2, '0') + ':00');
+const hoursSpec = [0, 1, 2, 3, 4, 5, 6].filter((d) => OPEN[d]).map((d) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS[d], opens: t(OPEN[d]![0]), closes: t(OPEN[d]![1]) }));
+const gfonts = (SHOW_SWITCHERS ? Object.values(FONTS) : [FONTS[DEFAULTS.font ?? 'a']]).map((f) => f.google).join('&');
+const fontCss = Object.entries(FONTS).map(([k, f]) => `html[data-font=${k}]{--f-head:${f.head};--f-body:${f.body}}`).join('');
+const ld = {
+  '@context': 'https://schema.org', '@type': 'LocalBusiness', name: BIZ.name,
+  telephone: BIZ.phone_tel, email: BIZ.email, areaServed: BIZ.areas,
+  openingHoursSpecification: hoursSpec,
+  sameAs: [BIZ.instagram],
+};
+---
+<!doctype html>
+<html lang="en-GB" data-final={SHOW_SWITCHERS ? undefined : "1"} data-font={DEFAULTS.font ?? "a"} data-corners={DEFAULTS.corners ?? "a"} data-mood={DEFAULTS.mood ?? "a"} data-btn={DEFAULTS.btn ?? "a"} data-hicon={DEFAULTS.hicon ?? "a"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/images/favicon.png" />
+    {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={BIZ.short} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {Astro.site && <meta property="og:image" content={new URL('/og.jpg', Astro.site).href} />}
+    {Astro.site && <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {FORM_ID && <link rel="preconnect" href="https://api.leadconnectorhq.com" />}
+    {FORM_ID && <link rel="preconnect" href="https://link.msgsndr.com" />}
+    <link rel="preconnect" href="https://www.google.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={`https://fonts.googleapis.com/css2?${gfonts}&display=swap`} rel="stylesheet" />
+    <style is:inline set:html={fontCss}></style>
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      setTimeout(function () { document.documentElement.classList.add('no-wait'); }, 2500);
+    </script>
+  </head>
+  <body data-header={DEFAULTS.hdr} data-anim={ANIMATE ? "on" : undefined} data-logo={LOGO_WIDE ? "wide" : undefined} data-defaults={JSON.stringify(DEFAULTS)}>
+    <Header active={active} />
+    <main>
+      <slot />
+      <QuoteBand />
+    </main>
+    <Footer />
+    <StyleSw />
+
+    <dialog id="rev-dlg" aria-label="Customer review"><button class="rev-x" type="button" aria-label="Close">&times;</button><div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote></blockquote><cite></cite></dialog>
+    {FORM_ID && <script is:inline src="https://link.msgsndr.com/js/form_embed.js"></script>}
+    <script>
+      import '../scripts/site.js';
+    </script>
+  </body>
+</html>

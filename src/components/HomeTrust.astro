@@ -1,0 +1,13 @@
+---
+import { vh, vgClass, COPY } from '../data/site';
+import Vsw from './Vsw.astro';
+const items = COPY.trust.items;
+const stat = COPY.trust.stat;
+---
+<div class={vgClass('trust')} data-vgroup="trust">
+  <div class="variant" data-v="a" hidden={vh('trust', 'a')}><section class="trust"><div class="wrap">{items.map(([b, s]) => <div><b>{b}</b><span>{s}</span></div>)}</div></section></div>
+  <div class="variant" data-v="b" hidden={vh('trust', 'b')}><section class="trust tintb"><div class="wrap">{items.map(([b, s]) => <div><b>{b}</b><span>{s}</span></div>)}</div></section></div>
+  <div class="variant" data-v="c" hidden={vh('trust', 'c')}><section class="trust line"><div class="wrap">{items.map(([b, s]) => <div><b>{b}</b><span>{s}</span></div>)}</div></section></div>
+  <div class="variant" data-v="d" hidden={vh('trust', 'd')}><section class="trust stat"><div class="wrap">{stat.map(([b, s]) => <div><b>{b}</b><span>{s}</span></div>)}</div></section></div>
+  <Vsw group="trust" labels={['Ruled columns on white', 'Tinted band', 'Compact single line', 'Large figures']} />
+</div>

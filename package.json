@@ -1,0 +1,20 @@
+{
+  "name": "client-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "node scripts/webify.mjs && WEBGEN_FINAL=1 astro build && node scripts/finalize.mjs",
+    "build:design": "astro build",
+    "preview": "astro preview --port 4321",
+    "webify": "node scripts/webify.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.18.2",
+    "@astrojs/sitemap": "^3.2.1"
+  },
+  "devDependencies": {
+    "node-html-parser": "^9.0.4"
+  }
+}

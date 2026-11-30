@@ -1,0 +1,56 @@
+---
+import Vsw from './Vsw.astro';
+import { BIZ, SERVICES, SHOW_ADDRESS, YEAR, vh, vgClass, LOGO_FOOT, svcPath } from '../data/site';
+const about = BIZ.about;
+const legalText = `© ${YEAR} ${BIZ.name} · Registered in ${BIZ.registeredIn}, Company No. ${BIZ.company_no}`;
+const pages: [string, string][] = [['Home', '/'], ['Our Work', '/our-work/'], ['About', '/about/'], ['Contact', '/contact/']];
+---
+<div class={vgClass('footer')} data-vgroup="footer">
+  <div class="variant" data-v="a" hidden={vh('footer', 'a')}>
+    <footer class="site-footer">
+      <div class="wrap cols">
+        <div><img class="foot-logo" src={LOGO_FOOT} alt={BIZ.logoAlt} /><p>{about}</p><p>Company No. {BIZ.company_no}</p></div>
+        <div><h3>Services</h3><ul>{SERVICES.map((x) => <li><a href={svcPath(x)}>{x.name}</a></li>)}</ul></div>
+        <div><h3>Opening hours</h3><ul class="hours-ul">{BIZ.hoursRows.map(([d, h]) => <li><span>{d}</span><b>{h}</b></li>)}</ul></div>
+        <div><h3>Contact</h3>
+          <ul>
+            <li><a href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></li>
+            {BIZ.mobile !== BIZ.phone && <li><a href={`tel:${BIZ.mobile_tel}`}>{BIZ.mobile}</a></li>}
+            <li><a href={`mailto:${BIZ.email}`}>{BIZ.email}</a></li>
+            <li><a href={BIZ.whatsapp}>WhatsApp us</a></li>
+            <li><a href={BIZ.facebook}>Facebook</a></li>
+            <li><a href={BIZ.instagram}>Instagram</a></li>
+            <li><a href={BIZ.feedback}>Leave a review</a></li>
+          </ul>
+          {SHOW_ADDRESS && <p class="addr">{BIZ.address}</p>}
+        </div>
+      </div>
+      <div class="wrap legal"><span>{legalText}</span><span class="legal-links"><a href="/privacy-policy/">Privacy policy</a><a href="/sitemap.xml">Sitemap</a></span></div>
+    </footer>
+  </div>
+
+  <div class="variant" data-v="b" hidden={vh('footer', 'b')}>
+    <footer class="site-footer">
+      <div class="wrap cols">
+        <div><img class="foot-logo" src={LOGO_FOOT} alt={BIZ.logoAlt} /><p>{about}</p><p>Company No. {BIZ.company_no}</p></div>
+        <div><h3>Services</h3><ul>{SERVICES.map((x) => <li><a href={svcPath(x)}>{x.name}</a></li>)}</ul></div>
+        <div><h3>Opening hours</h3><ul class="hours-ul">{BIZ.hoursRows.map(([d, h]) => <li><span>{d}</span><b>{h}</b></li>)}</ul></div>
+        <div><h3>Contact</h3>
+          <ul>
+            <li><a href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></li>
+            {BIZ.mobile !== BIZ.phone && <li><a href={`tel:${BIZ.mobile_tel}`}>{BIZ.mobile}</a></li>}
+            <li><a href={`mailto:${BIZ.email}`}>{BIZ.email}</a></li>
+            <li><a href={BIZ.whatsapp}>WhatsApp us</a></li>
+            <li><a href={BIZ.facebook}>Facebook</a></li>
+            <li><a href={BIZ.instagram}>Instagram</a></li>
+            <li><a href={BIZ.feedback}>Leave a review</a></li>
+          </ul>
+          {SHOW_ADDRESS && <p class="addr">{BIZ.address}</p>}
+        </div>
+      </div>
+      <div class="legal-band"><div class="wrap"><span>{legalText}</span><span class="legal-links"><a href="/privacy-policy/">Privacy policy</a><a href="/sitemap.xml">Sitemap</a></span></div></div>
+    </footer>
+  </div>
+
+  <Vsw group="footer" labels={['Four columns, rule above legal line', 'Same, with solid full-width copyright bar']} />
+</div>

@@ -1,0 +1,22 @@
+---
+import sharp from 'sharp';
+import PageHero from '../../components/PageHero.astro';
+import Layout from '../../layouts/Layout.astro';
+import Vsw from '../../components/Vsw.astro';
+import WorkGallery from '../../components/WorkGallery.astro';
+import { COPY, GALLERY, vh, vgClass } from '../../data/site';
+// Natural sizes so every photo keeps its own proportions (a true mosaic) with no layout shift.
+const items = await Promise.all(GALLERY.map(async (g) => {
+  const m = await sharp(`public/images/${g.src}`).metadata();
+  return { ...g, w: m.width ?? 4, h: m.height ?? 3 };
+}));
+---
+<Layout title={COPY.work.seoTitle} description={COPY.work.seoDesc} active="work">
+  <PageHero title={COPY.work.heroTitle} sub={COPY.work.heroSub} img={COPY.work.heroImage} />
+  <div class={vgClass('wkgal')} data-vgroup="wkgal">
+    <div class="variant" data-v="a" hidden={vh('wkgal', 'a')}><WorkGallery items={items} cols={2} /></div>
+    <div class="variant" data-v="b" hidden={vh('wkgal', 'b')}><WorkGallery items={items} cols={3} wide /></div>
+    <div class="variant" data-v="c" hidden={vh('wkgal', 'c')}><WorkGallery items={items} cols={3} wide square /></div>
+    <Vsw group="wkgal" labels={['Two columns, photos at natural size', 'Three columns, photos at natural size', 'Three columns, evenly cropped']} />
+  </div>
+</Layout>

@@ -1,0 +1,15 @@
+---
+// One Our Work gallery (filters, balanced columns, "show more"). Props set the number of columns and whether photos are cropped.
+import { COPY } from '../data/site';
+interface Props { items: any[]; cols?: number; square?: boolean; wide?: boolean }
+const { items, cols = 2, square = false, wide = false } = Astro.props;
+---
+<section class="section"><div class="wrap"><div class={'mosaic-wrap' + (wide ? ' wide' : '') + (square ? ' sq' : '')}>
+  <div class="filters" role="group" aria-label="Filter photos">
+    <button class="on" data-f="all">All</button>{COPY.work.filters.map(([k, l]) => <button data-f={k}>{l}</button>)}
+  </div>
+  <div class="mosaic" data-gallery data-step={cols === 3 ? 9 : 8} data-cols={cols}>
+    <div class="mgrid">{items.map((i) => <figure class="mi" data-tags={i.tags} data-r={square ? '0.75' : (i.h / i.w).toFixed(4)}><img src={`/images/${i.src}`} alt={i.alt} width={i.w} height={i.h} loading="lazy" decoding="async" /></figure>)}</div>
+  </div>
+  <div class="more-row"><button class="btn ghost" type="button" data-more>{COPY.work.moreLabel}</button></div>
+</div></div></section>

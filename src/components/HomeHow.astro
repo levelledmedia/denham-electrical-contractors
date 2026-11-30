@@ -1,0 +1,24 @@
+---
+import { vh, vgClass, COPY, CTA } from '../data/site';
+import Vsw from './Vsw.astro';
+const steps = COPY.how.steps;
+const sub = COPY.how.sub;
+---
+<div class={vgClass('how')} data-vgroup="how">
+  <div class="variant" data-v="a" data-flip hidden={vh('how', 'a')}><section class="how-bleed">
+    <div class="hb-img"><img src={`/images/${COPY.how.image}`} alt={COPY.how.alt} loading="lazy" /></div>
+    <div class="hb-txt"><div><h2>{COPY.how.title}</h2><p style="color:var(--muted)">{sub}</p>
+      <ol class="tl">{steps.map(([t, x]) => <li><div><b>{t}</b><span>{x}</span></div></li>)}</ol></div></div>
+  </section></div>
+
+  <div class="variant" data-v="b" data-flip hidden={vh('how', 'b')}><section class="how-d"><div class="wrap">
+    <div><h2>{COPY.how.title}</h2><p class="lead">{sub}</p><a class="btn" href="#quote">{CTA}</a></div>
+    <ol class="how-rows">{steps.map(([t, x]) => <li><div><b>{t}</b><span>{x}</span></div></li>)}</ol></div></section></div>
+
+  <div class="variant" data-v="c" data-flip hidden={vh('how', 'c')}><section class="section"><div class="wrap how">
+    <div class="pic"><img src={`/images/${COPY.how.image}`} alt={COPY.how.alt} loading="lazy" /></div>
+    <div><h2>{COPY.how.title}</h2><p style="color:var(--muted)">{sub}</p>
+      <ol class="tl">{steps.map(([t, x]) => <li><div><b>{t}</b><span>{x}</span></div></li>)}</ol></div></div></section></div>
+
+  <Vsw group="how" labels={['Full-bleed image + timeline', 'Heading left, large step rows', 'Inset image + timeline']} flip />
+</div>

@@ -1,0 +1,26 @@
+---
+// Related photos (group "svphotos", service pages only).
+import Vsw from '../Vsw.astro';
+import { vh, vgClass, COPY } from '../../data/site';
+const { s } = Astro.props;
+// Related photos never repeat a picture shown in the intro or the "more" section above (hidden by site.js whichever variant is chosen). The hero may share its picture.
+const photos = s.photos;
+const alt = `${s.name} example`;
+---
+{s.photos.length > 0 && (
+<div class={vgClass('svphotos')} data-vgroup="svphotos">
+  <div class="variant" data-v="a" hidden={vh('svphotos', 'a')}>
+    <section class="section alt"><div class="wrap"><h2>{COPY.service.photosTitle}</h2>
+      <div class="photo-row">{photos.map((ph) => <img src={`/images/${ph}`} alt={alt} loading="lazy" />)}</div></div></section>
+  </div>
+  <div class="variant" data-v="b" hidden={vh('svphotos', 'b')}>
+    <section class="section alt"><div class="wrap"><h2>{COPY.service.photosTitle}</h2>
+      <div class="ph-feature">{photos.map((ph) => <img src={`/images/${ph}`} alt={alt} loading="lazy" />)}</div></div></section>
+  </div>
+  <div class="variant" data-v="c" hidden={vh('svphotos', 'c')}>
+    <section class="section alt"><div class="wrap ph-split"><div><h2>{COPY.service.photosTitle}</h2><p style="color:var(--muted)">{COPY.service.photosNote}</p></div>
+      <div class="ph-stack">{photos.map((ph) => <img src={`/images/${ph}`} alt={alt} loading="lazy" />)}</div></div></section>
+  </div>
+  <Vsw group="svphotos" labels={['Even row of photos', 'First photo large, the rest beside it', 'Heading left, photos stacked right']} />
+</div>
+)}

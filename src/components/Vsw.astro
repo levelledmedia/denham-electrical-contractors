@@ -1,0 +1,22 @@
+---
+// Design-review switcher. Renders nothing when SHOW_SWITCHERS is false.
+// flip: adds a column-swap pill (shown only for variants marked data-flip). nobtn: adds a pill that hides the buttons (.btn-row) inside the group.
+import { SHOW_SWITCHERS } from '../data/site';
+interface Props { group: string; labels: string[]; flip?: boolean; nobtn?: boolean }
+const { group, labels, flip = false, nobtn = false } = Astro.props;
+const letters = labels.map((l, i) => ({ k: String.fromCharCode(97 + i), n: String.fromCharCode(65 + i), l }));
+---
+{SHOW_SWITCHERS && !flip && !nobtn && (
+  <div class="vsw" data-for={group} aria-label="Design variant">
+    {letters.map((b) => <button data-v={b.k} title={b.l}>{b.n}</button>)}
+  </div>
+)}
+{SHOW_SWITCHERS && (flip || nobtn) && (
+  <div class="vsw-stack">
+    {nobtn && <div class="vsw stacked btnsw" data-btn-for={group}><button data-nobtn title="Hide or show the buttons in this section">Buttons</button></div>}
+    {flip && <div class="vsw stacked flipsw" data-flip-for={group} hidden><button data-flip title="Swap column order">&#8644;</button></div>}
+    <div class="vsw stacked" data-for={group} aria-label="Design variant">
+      {letters.map((b) => <button data-v={b.k} title={b.l}>{b.n}</button>)}
+    </div>
+  </div>
+)}

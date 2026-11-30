@@ -1,0 +1,32 @@
+---
+import Vsw from '../Vsw.astro';
+import { SERVICES, vh, vgClass, COPY, rich, svcPath } from '../../data/site';
+const title = COPY.about.contentTitle;
+const [p1, p2, p3] = COPY.about.content;
+const [h1a, h1b, h1c] = COPY.about.contentHeads;
+---
+<div class={vgClass('abcontent')} data-vgroup="abcontent">
+  <div class="variant" data-v="a" hidden={vh('abcontent', 'a')}>
+    <section class="cont cont-a"><div class="wrap">
+      <div><h2>{title}</h2></div>
+      <div class="prose"><p set:html={rich(p1)} /><p set:html={rich(p2)} /><p set:html={rich(p3)} /></div>
+    </div></section>
+  </div>
+  <div class="variant" data-v="b" hidden={vh('abcontent', 'b')}>
+    <section class="cont cont-b"><div class="wrap">
+      <h2>{title}</h2>
+      <div class="cols3 prose">
+        <div><h3>{h1a}</h3><p set:html={rich(p1)} /></div>
+        <div><h3>{h1b}</h3><p set:html={rich(p2)} /></div>
+        <div><h3>{h1c}</h3><p set:html={rich(p3)} /></div>
+      </div>
+    </div></section>
+  </div>
+  <div class="variant" data-v="c" data-flip hidden={vh('abcontent', 'c')}>
+    <section class="cont cont-c"><div class="wrap">
+      <div><h2>{title}</h2><div class="prose"><p set:html={rich(p1)} /><p set:html={rich(p2)} /><p set:html={rich(p3)} /></div></div>
+      <div><h3 style="margin-bottom:14px">Our services</h3><ul class="svc-links">{SERVICES.map((s) => <li><a href={svcPath(s)}>{s.name}</a></li>)}</ul></div>
+    </div></section>
+  </div>
+  <Vsw group="abcontent" labels={['Heading left, three paragraphs right', 'Three headed columns', 'Paragraphs with a services list']} flip />
+</div>

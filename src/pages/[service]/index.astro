@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import HomeReviews from '../../components/HomeReviews.astro';
+import SvcIntro from '../../components/svc/SvcIntro.astro';
+import SvcMore from '../../components/svc/SvcMore.astro';
+import SvcPhotos from '../../components/svc/SvcPhotos.astro';
+import SvcOther from '../../components/svc/SvcOther.astro';
+import { SERVICES, svcPath } from '../../data/site';
+
+// Service pages live at the site root (/<slug>/), so a slug must never clash with a real page.
+export function getStaticPaths() {
+  const RESERVED = ['services', 'about', 'contact', 'our-work', 'privacy-policy', 'thank-you', '404', 'sitemap'];
+  return SERVICES.map((s) => {
+    const service = svcPath(s).replace(/\//g, '');
+    if (RESERVED.includes(service)) throw new Error(`Service slug "${s.slug}" clashes with the page /${service}/. Rename it.`);
+    return { params: { service }, props: { s } };
+  });
+}
+const { s } = Astro.props;
+const rel = (s.related ?? SERVICES.filter((r) => r.slug !== s.slug).slice(0, 3).map((r) => r.slug)).map((k) => SERVICES.find((r) => r.slug === k)).filter(Boolean) as typeof SERVICES;
+---
+<Layout title={s.seoTitle} description={s.metaDesc} active="services">
+  <PageHero title={s.h1} sub={s.short} img={s.img} />
+  <SvcIntro s={s} />
+  <SvcPhotos s={s} />
+  <SvcMore s={s} />
+  <HomeReviews group="svrev" />
+  <FaqBlock items={s.faq} heading={`Your questions about ${s.name}`} group="svfaq" />
+  <SvcOther rel={rel} />
+</Layout>

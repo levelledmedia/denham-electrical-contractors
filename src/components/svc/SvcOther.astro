@@ -1,0 +1,35 @@
+---
+// Related services (group "svother", service pages only): the three closest services, each a whole-card link.
+import Vsw from '../Vsw.astro';
+import SvcCard from '../SvcCard.astro';
+import { vh, vgClass, COPY, svcPath } from '../../data/site';
+const { rel } = Astro.props;
+const title = COPY.service.otherTitle;
+const arrow = '→';
+---
+<div class={vgClass('svother')} data-vgroup="svother">
+  <div class="variant" data-v="a" hidden={vh('svother', 'a')}>
+    <section class="section alt"><div class="wrap"><h2>{title}</h2><div class="svc-grid">{rel.map((r) => <SvcCard s={r} />)}</div></div></section>
+  </div>
+  <div class="variant" data-v="b" hidden={vh('svother', 'b')}>
+    <section class="section alt"><div class="wrap"><h2>{title}</h2>
+      <div class="oc-inset">{rel.map((s) => <a href={svcPath(s)}><img src={`/images/${s.img}`} alt="" loading="lazy" /><h3>{s.name}</h3><p>{s.short}</p><i aria-hidden="true">{arrow}</i></a>)}</div></div></section>
+  </div>
+  <div class="variant" data-v="c" hidden={vh('svother', 'c')}>
+    <section class="section alt"><div class="wrap"><h2>{title}</h2>
+      <div class="oc-side">{rel.map((s) => <a href={svcPath(s)}><img src={`/images/${s.img}`} alt="" loading="lazy" /><div><h3>{s.name}</h3><p>{s.short}</p></div><i aria-hidden="true">{arrow}</i></a>)}</div></div></section>
+  </div>
+  <div class="variant" data-v="d" hidden={vh('svother', 'd')}>
+    <section class="section"><div class="wrap"><h2>{title}</h2>
+      <div class="oc-tint">{rel.map((s, n) => <a href={svcPath(s)}><b>{String(n + 1).padStart(2, '0')}</b><h3>{s.name}</h3><p>{s.short}</p><i aria-hidden="true">{arrow}</i></a>)}</div></div></section>
+  </div>
+  <div class="variant" data-v="e" hidden={vh('svother', 'e')}>
+    <section class="section alt"><div class="wrap"><h2>{title}</h2>
+      <div class="ds-rows">{rel.map((s) => <div class="ds-row"><img src={`/images/${s.img}`} alt="" loading="lazy" /><div><h3>{s.name}</h3><p>{s.short}</p></div><a class="more" href={svcPath(s)}>Details</a></div>)}</div></div></section>
+  </div>
+  <div class="variant" data-v="f" hidden={vh('svother', 'f')}>
+    <section class="section alt"><div class="wrap"><h2>{title}</h2>
+      <ul class="lpills">{rel.map((s) => <li><a href={svcPath(s)}>{s.name}</a></li>)}<li><a href="/services/">All services</a></li></ul></div></section>
+  </div>
+  <Vsw group="svother" labels={['Photo cards', 'Photo set inside a rounded card', 'Compact cards with a thumbnail', 'Tinted number cards, no photos', 'Ruled rows with photos', 'Link pills']} />
+</div>

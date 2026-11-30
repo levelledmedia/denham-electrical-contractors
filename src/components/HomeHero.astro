@@ -1,0 +1,30 @@
+---
+import Vsw from './Vsw.astro';
+import QuoteForm from './QuoteForm.astro';
+import { BIZ, vh, vgClass, COPY, CTA } from '../data/site';
+const heroStyle = `--hero:url('/images/${COPY.hero.image}');--hero-pos:${(COPY.hero as any).pos ?? 'center 30%'}`;
+---
+<div class={vgClass('hero')} data-vgroup="hero">
+  <div class="variant" data-v="a" hidden={vh('hero', 'a')}>
+    <section class="hero" style={heroStyle}><div class="wrap"><div class="hero-grid">
+      <div><h1>{COPY.hero.h1}</h1></div>
+      <div><p>{COPY.hero.p}</p>
+        <div class="hero-actions"><a class="btn" href={`tel:${BIZ.phone_tel}`}>Call {BIZ.phone}</a><a class="btn ghost-light" href="#quote">{CTA}</a></div></div>
+    </div></div></section>
+  </div>
+  <div class="variant" data-v="b" hidden={vh('hero', 'b')}>
+    <section class="hero one" style={heroStyle}><div class="wrap"><div class="hero-grid"><div>
+      <h1>{COPY.hero.h1}</h1>
+      <p>{COPY.hero.p}</p>
+      <div class="hero-actions"><a class="btn" href={`tel:${BIZ.phone_tel}`}>Call {BIZ.phone}</a><a class="btn ghost-light" href="#quote">{CTA}</a></div>
+    </div></div></div></section>
+  </div>
+  <div class="variant" data-v="c" hidden={vh('hero', 'c')}>
+    <section class="hero hform" style={heroStyle}><div class="wrap"><div class="hero-grid">
+      <div><h1>{COPY.hero.h1}</h1><p>{COPY.hero.p}</p>
+        <div class="hero-actions"><a class="btn ghost-light" href={`tel:${BIZ.phone_tel}`}>Call {BIZ.phone}</a></div></div>
+      <QuoteForm />
+    </div></div></section>
+  </div>
+  <Vsw group="hero" labels={['Heading left, text and buttons right', 'Single column, left', 'Text beside a quote form']} />
+</div>

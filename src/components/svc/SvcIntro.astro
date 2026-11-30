@@ -1,0 +1,34 @@
+---
+// First section under the service hero: three looks behind one switcher (group "svintro", used only on service pages).
+// The heading adds information (never repeats the page title above it): each service has its own `introTitle`.
+import Vsw from '../Vsw.astro';
+import { BIZ, vh, vgClass, CTA, rich } from '../../data/site';
+const { s } = Astro.props;
+const body = [s.intro, ...(s.body ?? [])];
+const title = s.introTitle ?? s.name;
+---
+<div class={vgClass('svintro')} data-vgroup="svintro">
+  <div class="variant" data-v="a" hidden={vh('svintro', 'a')}>
+    <section class="section"><div class="wrap split">
+      <div><h2>{title}</h2>{body.map((p) => <p set:html={rich(p)} />)}
+        <div class="btn-row"><a class="btn" href={`tel:${BIZ.phone_tel}`}>Call {BIZ.phone}</a><a class="btn ghost" href="#quote">{CTA}</a></div></div>
+      <div class="panel"><h3>What's included</h3><ul class="ticks">{s.includes.map((i) => <li>{i}</li>)}</ul></div>
+    </div></section>
+  </div>
+  <div class="variant" data-v="b" hidden={vh('svintro', 'b')}>
+    <section class="section"><div class="wrap split">
+      <div><h2>{title}</h2>{body.map((p) => <p set:html={rich(p)} />)}
+        <div class="btn-row"><a class="btn" href={`tel:${BIZ.phone_tel}`}>Call {BIZ.phone}</a><a class="btn ghost" href="#quote">{CTA}</a></div></div>
+      <div class="incl-card"><h3>What's included</h3><ul class="ticks">{s.includes.map((i) => <li>{i}</li>)}</ul></div>
+    </div></section>
+  </div>
+  <div class="variant" data-v="c" data-flip hidden={vh('svintro', 'c')}>
+    <section class="section"><div class="wrap si-e">
+      <div class="si-img"><img src={`/images/${s.photos[0] ?? s.img}`} alt={s.name} loading="lazy" /></div>
+      <div><h2>{title}</h2>{body.map((p) => <p set:html={rich(p)} />)}
+        <ul class="ticks">{s.includes.map((i) => <li>{i}</li>)}</ul>
+        <div class="btn-row"><a class="btn" href={`tel:${BIZ.phone_tel}`}>Call {BIZ.phone}</a><a class="btn ghost" href="#quote">{CTA}</a></div></div>
+    </div></section>
+  </div>
+  <Vsw group="svintro" labels={['Text beside a What\'s included panel', 'Text beside a What\'s included card', 'Photo beside text and list']} flip nobtn />
+</div>

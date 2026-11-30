@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HomeHero from '../components/HomeHero.astro';
+import HomeTrust from '../components/HomeTrust.astro';
+import HomeServices from '../components/HomeServices.astro';
+import HomeReviews from '../components/HomeReviews.astro';
+import HomeProjects from '../components/HomeProjects.astro';
+import HomeWhy from '../components/HomeWhy.astro';
+import HomeHow from '../components/HomeHow.astro';
+import HomeAreas from '../components/HomeAreas.astro';
+import FaqBlock from '../components/FaqBlock.astro';
+import { COPY } from '../data/site';
+---
+<Layout title={COPY.home.seoTitle} description={COPY.home.seoDesc} active="home" jsonld>
+  <HomeHero />
+  <HomeTrust />
+  <HomeServices />
+  <HomeReviews />
+  <HomeProjects />
+  <HomeWhy />
+  <HomeHow />
+  <HomeAreas />
+  <FaqBlock items={COPY.home.faqs} heading={COPY.home.faqTitle} group="faq" />
+</Layout>

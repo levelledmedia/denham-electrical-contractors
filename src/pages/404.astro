@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { BIZ } from '../data/site';
+---
+<Layout title={`Page not found | ${BIZ.short}`} description="That page could not be found.">
+  <section class="section"><div class="wrap" style="padding-top:150px;padding-bottom:40px;max-width:720px">
+    <h1>Page not found</h1>
+    <p>The page you were looking for does not exist or has moved. You can go back to the <a href="/">home page</a>, see our <a href="/services/">services</a> or <a href={`tel:${BIZ.phone_tel}`}>call {BIZ.phone}</a>.</p>
+  </div></section>
+</Layout>

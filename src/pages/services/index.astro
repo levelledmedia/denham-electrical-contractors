@@ -1,0 +1,11 @@
+---
+// Services overview: every service with a short description, linking to its own page.
+import PageHero from '../../components/PageHero.astro';
+import Layout from '../../layouts/Layout.astro';
+import ServicesDir from '../../components/dir/ServicesDir.astro';
+import { COPY } from '../../data/site';
+---
+<Layout title={COPY.services.seoTitle} description={COPY.services.seoDesc} active="services">
+  <PageHero title={COPY.services.heroTitle} sub={COPY.services.heroSub} img={COPY.services.heroImage} />
+  <ServicesDir />
+</Layout>
