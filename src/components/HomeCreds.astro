@@ -1,0 +1,8 @@
+---
+// White strip of accreditation logos, as on the existing DEC website. Logos are reused from the live site; the unnamed green one still needs identifying (TODO).
+const logos: [string, string][] = [
+  ['city-guilds', 'City & Guilds'], ['esr', 'Electrical Safety Register'], ['iet', 'The Institution of Engineering and Technology'],
+  ['accreditation', 'Industry accreditation logo'], ['niceic-approved', 'NICEIC Approved Contractor'], ['niceic-domestic', 'NICEIC Domestic Installer'],
+];
+---
+<section class="creds" aria-label="Accreditations"><div class="wrap">{logos.map(([f, a]) => <img src={`/images/creds/${f}.png`} alt={a} loading="lazy" />)}</div></section>

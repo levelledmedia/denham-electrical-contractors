@@ -8,20 +8,20 @@ const alt = COPY.why.alt;
   <div class="variant" data-v="a" hidden={vh('why', 'a')}><section class="why-dark"><div class="wrap">
     <div class="statement"><h2>{COPY.why.statement[0]}<span class="hl">{COPY.why.statement[1]}</span></h2></div>
     <div class="why-cols">{items.map(([t, x]) => <div><b>{t}</b><span>{x}</span></div>)}</div>
-    <div class="btn-row"><a class="btn" href="#quote">{CTA}</a><a class="btn ghost-light" href="/about/">More about us</a></div></div></section></div>
+    <div class="btn-row"><a class="btn" href="#quote">{CTA}</a><a class="btn ghost-light" href="/gallery/">See our work</a></div></div></section></div>
 
   <div class="variant" data-v="b" data-flip hidden={vh('why', 'b')}><section class="section alt"><div class="wrap">
     <div class="statement"><h2>{COPY.why.statement[0]}<span class="hl">{COPY.why.statement[1]}</span></h2></div>
     <div class="why2">
       <div class="why-img"><img src={`/images/${COPY.why.image}`} alt={alt} loading="lazy" /><div class="why-stat"><b>{COPY.why.stat[0]}</b><span>{COPY.why.stat[1]}</span></div></div>
       <div><ul class="why-list">{items.map(([t, x]) => <li><b>{t}</b><span>{x}</span></li>)}</ul>
-        <div class="btn-row" style="margin-top:0"><a class="btn" href="#quote">{CTA}</a><a class="btn ghost" href="/about/">More about us</a></div></div>
+        <div class="btn-row" style="margin-top:0"><a class="btn" href="#quote">{CTA}</a><a class="btn ghost" href="/gallery/">See our work</a></div></div>
     </div></div></section></div>
 
   <div class="variant" data-v="c" data-flip hidden={vh('why', 'c')}><section class="why-bleed">
     <div class="wb-txt"><div><h2>{COPY.why.statement[0]}<span class="hl">{COPY.why.statement[1]}</span></h2>
       <ul class="why-list" style="margin-top:32px">{items.map(([t, x]) => <li><b>{t}</b><span>{x}</span></li>)}</ul>
-      <div class="btn-row" style="margin-top:0"><a class="btn" href="#quote">{CTA}</a><a class="btn ghost" href="/about/">More about us</a></div></div></div>
+      <div class="btn-row" style="margin-top:0"><a class="btn" href="#quote">{CTA}</a><a class="btn ghost" href="/gallery/">See our work</a></div></div></div>
     <div class="wb-img"><img src={`/images/${COPY.why.image}`} alt={alt} loading="lazy" /><div class="why-stat"><b>{COPY.why.stat[0]}</b><span>{COPY.why.stat[1]}</span></div></div>
   </section></div>
 

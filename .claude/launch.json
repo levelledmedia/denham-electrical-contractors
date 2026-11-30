@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"dec-dev","runtimeExecutable":"npm","runtimeArgs":["--prefix","/Users/lewisparrott/Documents/DEC Ltd/denham-electrical-contractors","run","dev"],"port":4331}]}

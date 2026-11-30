@@ -1,5 +1,7 @@
 ---
-import { mapSrc } from '../data/site';
+// One map per base (Hornchurch and Halstead). Loaded in the background shortly after the page loads (see site.js).
+import { AREAS, mapFor } from '../data/site';
 ---
-<!-- Loaded in the background shortly after the page loads (see site.js), so the map is already drawn when the visitor scrolls to it. -->
-<div class="map-frame"><iframe title="Map of our service area" data-src={mapSrc} referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><noscript><iframe title="Map of our service area" src={mapSrc} referrerpolicy="no-referrer-when-downgrade"></iframe></noscript></div>
+<div class="map-two">{AREAS.map((a) => (
+  <div class="map-frame"><span class="map-tag">{a.short}</span><iframe title={`Map of our ${a.short} base`} data-src={mapFor(a)} referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><noscript><iframe title={`Map of our ${a.short} base`} src={mapFor(a)} referrerpolicy="no-referrer-when-downgrade"></iframe></noscript></div>
+))}</div>

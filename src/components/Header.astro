@@ -5,7 +5,7 @@ const { active = '' } = Astro.props;
 const cls = (k: string) => (k === active ? 'active' : undefined);
 ---
 <header class="site-header">
-  <div class="topstrip"><div class="in"><span>Open {HOURS_SHORT}</span><span class="ts-links"><a href={`mailto:${BIZ.email}`}><Icon name="mail" size={16} />{BIZ.email}</a><a href={BIZ.whatsapp}><Icon name="whatsapp" size={16} />WhatsApp</a></span></div></div>
+  <div class="topstrip"><div class="in"><span>Call us on <a href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a> or <a href={`tel:${BIZ.mobile_tel}`}>{BIZ.mobile}</a></span><span class="ts-links"><a href={BIZ.facebook} aria-label="Facebook"><Icon name="facebook" size={18} /></a><a href={BIZ.instagram} aria-label="Instagram"><Icon name="instagram" size={18} /></a><a href={BIZ.tiktok} aria-label="TikTok"><Icon name="tiktok" size={18} /></a></span></div></div>
   <div class="bar">
     <a class="brand" href="/"><img src="/images/logo.png" alt={BIZ.logoAlt} width="104" height="104" /></a>
     <a class="mwa" href={BIZ.whatsapp} aria-label="Message us on WhatsApp"><Icon name="whatsapp" size={26} /></a>
@@ -20,8 +20,7 @@ const cls = (k: string) => (k === active ? 'active' : undefined);
           <a href="/services/" class={active === 'services' ? 'active' : ''} aria-haspopup="true">Services</a>
           <div class="dd-menu"><div>{SERVICES.map((x) => <a href={svcPath(x)}>{x.name}</a>)}</div></div>
         </div>
-        <a href="/our-work/" class={cls('work')}>Our Work</a>
-        <a href="/about/" class={cls('about')}>About</a>
+        <a href="/gallery/" class={cls('work')}>Gallery</a>
         <a href="/contact/" class={cls('contact')}>Contact</a>
       </nav>
       <a class="tel" href={`tel:${BIZ.phone_tel}`}><i class="ico"><Icon name="phone" size={18} /></i>{BIZ.phone}</a>

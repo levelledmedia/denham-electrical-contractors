@@ -1,9 +1,9 @@
 ---
 import Vsw from './Vsw.astro';
-import { BIZ, SERVICES, SHOW_ADDRESS, YEAR, vh, vgClass, LOGO_FOOT, svcPath } from '../data/site';
+import { BIZ, SERVICES, SHOW_ADDRESS, YEAR, vh, vgClass, LOGO_FOOT, svcPath, ADDR_HTML } from '../data/site';
 const about = BIZ.about;
 const legalText = `© ${YEAR} ${BIZ.name} · Registered in ${BIZ.registeredIn}, Company No. ${BIZ.company_no}`;
-const pages: [string, string][] = [['Home', '/'], ['Our Work', '/our-work/'], ['About', '/about/'], ['Contact', '/contact/']];
+const pages: [string, string][] = [['Home', '/'], ['Gallery', '/gallery/'], ['Contact', '/contact/']];
 ---
 <div class={vgClass('footer')} data-vgroup="footer">
   <div class="variant" data-v="a" hidden={vh('footer', 'a')}>
@@ -22,7 +22,7 @@ const pages: [string, string][] = [['Home', '/'], ['Our Work', '/our-work/'], ['
             <li><a href={BIZ.instagram}>Instagram</a></li>
             <li><a href={BIZ.feedback}>Leave a review</a></li>
           </ul>
-          {SHOW_ADDRESS && <p class="addr">{BIZ.address}</p>}
+          {SHOW_ADDRESS && <p class="addr"><Fragment set:html={ADDR_HTML} /></p>}
         </div>
       </div>
       <div class="wrap legal"><span>{legalText}</span><span class="legal-links"><a href="/privacy-policy/">Privacy policy</a><a href="/sitemap.xml">Sitemap</a></span></div>
@@ -45,7 +45,7 @@ const pages: [string, string][] = [['Home', '/'], ['Our Work', '/our-work/'], ['
             <li><a href={BIZ.instagram}>Instagram</a></li>
             <li><a href={BIZ.feedback}>Leave a review</a></li>
           </ul>
-          {SHOW_ADDRESS && <p class="addr">{BIZ.address}</p>}
+          {SHOW_ADDRESS && <p class="addr"><Fragment set:html={ADDR_HTML} /></p>}
         </div>
       </div>
       <div class="legal-band"><div class="wrap"><span>{legalText}</span><span class="legal-links"><a href="/privacy-policy/">Privacy policy</a><a href="/sitemap.xml">Sitemap</a></span></div></div>

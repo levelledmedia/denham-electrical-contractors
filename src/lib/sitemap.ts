@@ -1,11 +1,11 @@
 // Builds the XML sitemap tree. Everything comes from the data file and the pages folder, so new pages appear automatically.
 // Hierarchy (same as the breadcrumbs): Home > Main pages > Services > each service.
-import { SERVICES, svcPath } from '../data/site';
+import { PAGES, svcPath } from '../data/site';
 
 export type Entry = { path: string; priority: number; note: string };
 export type Section = { slug: string; title: string; entries: Entry[] };
 
-const TOP: Record<string, string> = { '/': 'Home', '/services/': 'Services', '/our-work/': 'Our Work', '/about/': 'About', '/contact/': 'Contact' };
+const TOP: Record<string, string> = { '/': 'Home', '/services/': 'Services', '/gallery/': 'Gallery', '/contact/': 'Contact' };
 const HIDDEN = ['/404', '/thank-you']; // compared without the trailing slash // utility pages stay out of the sitemap
 
 const pageFiles = Object.keys(import.meta.glob('../pages/**/*.astro'))
@@ -20,7 +20,7 @@ export function sections(): Section[] {
       path: p, priority: p === '/' ? 1.0 : 0.8, note: p === '/' ? 'Home' : (TOP[p] ?? p.replace(/\//g, ' ').trim()),
     })),
   };
-  const services: Section = { slug: 'services', title: 'Services', entries: SERVICES.map((s) => ({ path: svcPath(s), priority: 0.9, note: s.name })) };
+  const services: Section = { slug: 'services', title: 'Services', entries: PAGES.map((s) => ({ path: svcPath(s), priority: 0.9, note: s.name })) };
   return [main, services];
 }
 

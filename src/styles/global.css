@@ -1,14 +1,14 @@
 /* WebGen design system. One brand colour; every other colour is a tint, shade or tinted grey of it (see :root). */
 :root{
- /* Palette generated from #000080 (hue 240). Paste over the palette block. */
- --brand:#000080;--brand-d:#00005c;--brand-rgb:0,0,128;
- --deep:#060635;--deep-rgb:6,6,53;--deepest:#030326;
- --ink:#0b0b2d;--muted:#565681;
- --page:#ededf8;--tint:#f4f4fb;--tint2:#e1e1f4;--line:#d1d1eb;--line-strong:#b4b4d5;
- --mid:#2727b9;--soft:#a4a4ef;
- --on-dark-hi:#e2e2fd;--on-dark:#c9c9f7;--on-dark-2:#b0b0e8;--on-dark-3:#8a8ac7;
+ /* DEC palette, taken from the live decltd.uk: charcoal #353030, orange #FF914D, gold #D8A870 (hand-set, not generated). */
+ --brand:#FF914D;--brand-d:#e97d36;--brand-rgb:255,145,77;
+ --deep:#353030;--deep-rgb:53,48,48;--deepest:#262222;
+ --ink:#2b2626;--muted:#6f6767;
+ --page:#f6f3f0;--tint:#faf8f6;--tint2:#efeae6;--line:#e4ddd8;--line-strong:#d2c8c1;
+ --mid:#b85c1b;--soft:#D8A870;
+ --on-dark-hi:#fafbfc;--on-dark:#eeeaea;--on-dark-2:#cfc7c7;--on-dark-3:#aaa0a0;
  --r:calc(18px*var(--rs,1));--xl:calc(28px*var(--rs,1));--ease:cubic-bezier(.2,.7,.2,1);
- --f-head:Archivo,system-ui,sans-serif;--f-body:Inter,system-ui,sans-serif;--ts:1;--sp:1.12;--rs:1;--pill:99px;
+ --f-head:Poppins,system-ui,sans-serif;--f-body:'Open Sans',system-ui,sans-serif;--ts:1;--sp:1.12;--rs:1;--pill:99px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;font-size:calc(100%*var(--ts))}
@@ -963,8 +963,8 @@ html[data-corners=b]{--rs:.3;--pill:10px}html[data-corners=c]{--rs:1.5}
 .vsw-style .st-row button.on{background:#fff;color:var(--brand)}
 
 /* moods:start */
-html[data-mood=b]{--deep:#0e131b;--deepest:#090c11;--ink:#131820;--deep-rgb:14,19,27}
-html[data-mood=c]{--deep:#052561;--deepest:#03183f;--deep-rgb:5,37,97}
+html[data-mood=b]{--deep:#1d1a1a;--deepest:#121010;--ink:#1f1b1b;--deep-rgb:29,26,26}
+html[data-mood=c]{--deep:#4a3a30;--deepest:#33271f;--deep-rgb:74,58,48}
 /* moods:end */
 
 /* ---------- service page sections ---------- */
@@ -1142,3 +1142,16 @@ html[data-btn=b]{--bs:1.06;--bf:1.015}
 /* service cards (services page and related services): outline and lift on hover */
 .ds-card, .svc-card{transition:border-color .15s,transform .15s}.ds-card:hover, .svc-card:hover{border-color:var(--brand);transform:translateY(-3px)}
 .ds-card a.more, .svc-card .more{text-decoration:underline;text-underline-offset:4px;color:var(--brand);font-weight:600}
+
+/* ---------- DEC additions ---------- */
+.creds{background:#fff;border-top:2px solid var(--brand);border-bottom:2px solid var(--brand)}
+.creds .wrap{display:flex;gap:28px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+.creds img{height:54px;width:auto;max-width:170px;object-fit:contain}
+.ds-bases{display:flex;flex-direction:column;gap:6px;flex:none}
+.ds-bases .more{display:block}
+.al{display:block}.al b{font-weight:600}
+.map-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:100%}
+.map-two .map-frame{position:relative;height:auto;min-height:420px}
+.map-tag{position:absolute;top:10px;left:10px;z-index:2;background:var(--deep);color:#fff;font:600 .85rem var(--f-head);padding:6px 12px;border-radius:99px}
+@media (max-width:760px){.map-two{grid-template-columns:1fr}.map-two .map-frame{min-height:320px}.creds .wrap{justify-content:center}}
+.site-header .topstrip{background:var(--soft);color:var(--deep);font-style:italic}.site-header .topstrip a{color:var(--deep);font-weight:600}.site-header .topstrip .ts-links a{color:var(--deep)}.topstrip .ts-links{gap:14px}.topstrip .ts-links a{font-style:normal}

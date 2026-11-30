@@ -1,44 +1,10 @@
 ---
-// /services/ overview with three layouts behind one switcher.
-import Vsw from '../Vsw.astro';
-import { SERVICES, vh, vgClass, svcPath } from '../../data/site';
+// /services/ directory. Every service has one page per base (Hornchurch and Halstead), so each card links to both.
+import { SERVICES, AREAS, pagePath } from '../../data/site';
 ---
-<div class={vgClass('dirsvc')} data-vgroup="dirsvc">
-  <div class="variant" data-v="a" hidden={vh('dirsvc', 'a')}><section class="section"><div class="wrap">
-    <div class="ds-cards">{SERVICES.map((s) => (
-      <article class="ds-card"><img src={`/images/${s.img}`} alt="" loading="lazy" /><div><h3>{s.name}</h3><p>{s.short}</p><a class="more" href={svcPath(s)}>View service</a></div></article>
-    ))}</div>
-  </div></section></div>
-
-  <div class="variant" data-v="b" hidden={vh('dirsvc', 'b')}><section class="section"><div class="wrap">
-    <div class="ds-rows">{SERVICES.map((s) => (
-      <div class="ds-row"><img src={`/images/${s.img}`} alt="" loading="lazy" /><div><h3>{s.name}</h3><p>{s.short}</p></div><a class="more" href={svcPath(s)}>Details</a></div>
-    ))}</div>
-  </div></section></div>
-
-  <div class="variant" data-v="c" hidden={vh('dirsvc', 'c')}><section class="section tint"><div class="wrap">
-    <div class="ds-cols">{SERVICES.map((s) => (
-      <div><h3><a href={svcPath(s)}>{s.name}</a></h3><p>{s.short}</p></div>
-    ))}</div>
-  </div></section></div>
-
-  <div class="variant" data-v="d" hidden={vh('dirsvc', 'd')}><section class="section"><div class="wrap">
-    <div class="ds-num">{SERVICES.map((s, i) => (
-      <a href={svcPath(s)}><i>{String(i + 1).padStart(2, '0')}</i><div><h3>{s.name}</h3><p>{s.short}</p></div><span class="more">View</span></a>
-    ))}</div>
-  </div></section></div>
-
-  <div class="variant" data-v="e" hidden={vh('dirsvc', 'e')}><section class="section"><div class="wrap">
-    <div class="ds-zig">{SERVICES.map((s) => (
-      <div><img src={`/images/${s.img}`} alt="" loading="lazy" /><div><h3>{s.name}</h3><p>{s.short}</p><a class="more" href={svcPath(s)}>View service</a></div></div>
-    ))}</div>
-  </div></section></div>
-
-  <div class="variant" data-v="f" hidden={vh('dirsvc', 'f')}><section class="section tint"><div class="wrap">
-    <div class="ds-hz">{SERVICES.map((s) => (
-      <article><img src={`/images/${s.img}`} alt="" loading="lazy" /><div><h3>{s.name}</h3><p>{s.short}</p><a class="more" href={svcPath(s)}>Details</a></div></article>
-    ))}</div>
-  </div></section></div>
-
-  <Vsw group="dirsvc" labels={['Photo cards', 'Ruled rows with photos', 'Text columns on a tint', 'Numbered list, no photos', 'Alternating photo and text rows', 'Wide cards with photo beside text']} />
-</div>
+<section class="section"><div class="wrap">
+  <div class="ds-cards">{SERVICES.map((s) => (
+    <article class="ds-card" id={s.slug}><img src={`/images/${s.img}`} alt="" loading="lazy" /><div><h3>{s.name}</h3><p>{s.short}</p>
+      <div class="ds-bases">{AREAS.map((a) => <a class="more" href={pagePath(s, a)}>{s.name} in {a.short}</a>)}</div></div></article>
+  ))}</div>
+</div></section>

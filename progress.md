@@ -1,3 +1,5 @@
 - Phase 0 set-up check done. Phase 1 contact found (not read, per Lewis). Phase 2 gather from live site done: brief.md, _inbox/ (66 photos, page-text.json, site-summary.json, old-urls.txt), ../scrape (raw HTML, REST API, CSS).
 - NEXT: plan gate (Phase 3): present plan, get yes, then Phase 4 build (GitHub repo, palette, site.ts, photos).
 - Lewis decisions recorded in brief.md (Services-page prices, reuse claims, no blog). NEXT: present plan, get yes, build.
+- Phase 4 build under way: repo levelledmedia/denham-electrical-contractors, Cloudflare project denham-electrical-contractors, dev server port 4331 (npm run dev in background). site.ts filled (two bases, 7 services x 2 = 14 pages), DEC palette/fonts, gallery, creds strip, footer/contact two addresses, two maps.
+- TODO: Halstead address/GBP, hours, company no, reviews, form id, redirects file, humanizer pass, verify.js, audit.

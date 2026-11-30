@@ -1,6 +1,6 @@
 ---
 import Vsw from '../Vsw.astro';
-import { BIZ, HOURS, OPEN, SHOW_ADDRESS, vh, vgClass, COPY } from '../../data/site';
+import { BIZ, HOURS, OPEN, SHOW_ADDRESS, vh, vgClass, COPY, ADDR_HTML } from '../../data/site';
 const hoursJson = JSON.stringify(OPEN);
 const addrNote = SHOW_ADDRESS ? 'Please call before visiting.' : 'Call or message us and we will come to you.';
 ---
@@ -15,7 +15,7 @@ const addrNote = SHOW_ADDRESS ? 'Please call before visiting.' : 'Call or messag
       <div><h2>Opening hours <span class="open-pill" data-open-now data-hours={hoursJson}></span></h2>
         <ul class="hours-list">{BIZ.hoursRows.map(([d, h]) => <li><span>{d}</span><b>{h}</b></li>)}</ul>
         <div class="find" style="margin-top:44px"><h2>Where to find us</h2>
-          {SHOW_ADDRESS && <p class="addr-big">{BIZ.address}</p>}
+          {SHOW_ADDRESS && <p class="addr-big"><Fragment set:html={ADDR_HTML} /></p>}
           <p>{COPY.contact.serving} {addrNote}</p>
         </div>
       </div>
@@ -28,7 +28,7 @@ const addrNote = SHOW_ADDRESS ? 'Please call before visiting.' : 'Call or messag
       <div class="col"><h3>Message us</h3><div class="m"><a class="big" href={BIZ.whatsapp}>WhatsApp</a><p><a href={`mailto:${BIZ.email}`}>{BIZ.email}</a></p></div></div>
       <div class="col"><h3>Hours <span class="open-pill" data-open-now data-hours={hoursJson}></span></h3>
         <div class="m"><a class="big" style="color:var(--ink);pointer-events:none">{COPY.contact.hoursBMain}</a><p>{COPY.contact.hoursBNote}</p></div>
-        {SHOW_ADDRESS && <p class="small-hours">{BIZ.address}</p>}
+        {SHOW_ADDRESS && <p class="small-hours"><Fragment set:html={ADDR_HTML} /></p>}
       </div>
     </div></section>
   </div>
@@ -42,7 +42,7 @@ const addrNote = SHOW_ADDRESS ? 'Please call before visiting.' : 'Call or messag
       </div>
       <h2>Opening hours <span class="open-pill" data-open-now data-hours={hoursJson}></span></h2>
       <div class="days">{HOURS.map(([d, h]) => <div data-day={d}><b>{d}</b><span>{h}</span></div>)}</div>
-      {SHOW_ADDRESS && <p style="margin:26px 0 0;color:var(--muted)">{BIZ.address}. {addrNote}</p>}
+      {SHOW_ADDRESS && <p style="margin:26px 0 0;color:var(--muted)"><Fragment set:html={ADDR_HTML} />. {addrNote}</p>}
     </div></section>
   </div>
   <Vsw group="ctdetails" labels={['Reach us beside hours and address', 'Three ruled columns', 'Reach-us row above a seven-day hours strip']} flip />

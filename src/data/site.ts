@@ -1,148 +1,260 @@
 // =====================================================================================================================
 // ALL CLIENT CONTENT LIVES HERE. Components only read from this file.
-// Replace every placeholder in [square brackets] with real, client-confirmed facts. Never invent facts: if something is
-// not known yet, keep it flagged (TODO) and list it in the final report.
+// Denham Electrical Contractors Ltd: TWO BASES (Hornchurch, Greater London / Halstead, Essex), each with its own Google Business Profile.
+// Pattern copied from the TSS Waste two-location build: every service has one page per base (/<service>-<base>/), a /services/ directory
+// links both, the footer and Contact show both addresses. Anything unconfirmed is marked TODO and listed in the final report.
 // =====================================================================================================================
 export const YEAR = new Date().getFullYear();
-export const LOGO_WIDE = false; // true for a wide/landscape logo: shows it as supplied (no circle) and uses logo-light.png on the dark footer
+export const LOGO_WIDE = true; // the DEC wordmark is wide: shown as supplied (no circle) and uses logo-light.png on the dark footer
 export const LOGO_FOOT = LOGO_WIDE ? '/images/logo-light.png' : '/images/logo.png';
-// GoHighLevel form ID for the quote form (embed id from the duplicated form in the L sub-account). Empty = plain placeholder form.
+// GoHighLevel form ID for the quote form. Empty = plain placeholder form. TODO: duplicate the form in the L sub-account and paste its embed id.
 export const FORM_ID = '';
-// Height of the form once drawn (px). The placeholder reserves this much room so nothing jumps when the form arrives. Read it from the live page after changing the form's fields (the frame is this plus 10).
 export const FORM_H = 388;
-// Subtle scroll-reveal on page content (one gentle fade-and-rise, nothing else). Set false to switch all motion off.
 export const ANIMATE = true;
-export const SHOW_ADDRESS = true; // standard: shown (trust signal). Set false only if the owner asks to hide it
+export const SHOW_ADDRESS = true;
 declare const process: { env: Record<string, string | undefined> };
-// Design mode (dev / build:design) shows the switchers; the final build (`npm run build`, WEBGEN_FINAL=1) hides them and scripts/finalize.mjs prunes unchosen variants.
 export const SHOW_SWITCHERS = process.env.WEBGEN_FINAL !== '1';
 
-// Google Business Profile rating and review count, read from the live listing (recheck on every review refresh and before launch). Use these in any text that quotes them.
-// Label for every button that jumps to the quote/call-back form (one place, so buttons and form title always agree). Emergency trades: 'Request a call back'. Quote-after-visit trades: 'Get a free quote'.
-export const CTA = 'Get a quote'; // short and one line (it sits in a narrow hero column): 'Request callback' for emergency trades
-// Service page addresses: /<slug>/ (no /services/ folder). URL_TOWN is the town to add to every service slug when the town is NOT in the domain name
-// (URL_TOWN = 'dorset' gives /driveways-dorset/). Leave it '' when the domain already has the town (dorsetdrivewaycompany.co.uk gives /driveways/).
-export const URL_TOWN = '';
-export const svcPath = (s: string | { slug: string }) => `/${typeof s === 'string' ? s : s.slug}${URL_TOWN ? '-' + URL_TOWN : ''}/`;
-// Turns [text](/path/) in copy into links (everything else is escaped). One or two per paragraph, natural anchors, never the same exact-match phrase repeatedly.
-export const rich = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, a, h) => `<a href="${h.replace(/^\/services\/([^/]+)\/$/, (_x, k) => svcPath(k))}">${a}</a>`);
+// Google Business Profile rating and review count. TODO: read from both live listings. The live site claims "180+ reviews" (Checkatrade).
 export const GOOGLE = { rating: '', count: 0 };
+export const CTA = 'Get a quote';
+
+// ---- Two bases -----------------------------------------------------------------------------------------------------
+export type Area = {
+  slug: string; name: string; short: string; region: string; towns: string[]; address: string; postcode: string;
+  map_ftid: string; map_query: string; mapView: number; mapCentre: [number, number]; gbp: string; todo: boolean;
+};
+export const AREAS: Area[] = [
+  {
+    slug: 'hornchurch', name: 'Hornchurch', short: 'Hornchurch', region: 'Greater London',
+    towns: ['Hornchurch', 'Upminster', 'Romford', 'Elm Park', 'Emerson Park', 'Rainham', 'Harold Wood', 'Dagenham', 'Brentwood'],
+    address: '181-183 Station Lane, Hornchurch, RM12 6LL', postcode: 'RM12 6LL',
+    map_ftid: '0x47d8a34fffffffff:0x90112acb677072c4', map_query: '181-183 Station Lane, Hornchurch, RM12 6LL', mapView: 90000, mapCentre: [51.5589, 0.0862],
+    gbp: 'https://www.google.com/maps/place/Denham+Electrical+Contractors+Ltd+-+Romford', todo: false,
+  },
+  {
+    slug: 'halstead', name: 'Halstead and Braintree', short: 'Halstead', region: 'Essex',
+    towns: ['Halstead', 'Braintree', 'Witham', 'Sudbury', 'Clare', 'Hadleigh', 'Earls Colne', 'Coggeshall', 'Great Notley', 'Kelvedon', 'Chelmsford'],
+    address: 'Halstead, Essex (full address to be confirmed)', postcode: '',
+    map_ftid: '', map_query: 'Halstead, Essex', mapView: 90000, mapCentre: [51.9456, 0.6403], gbp: '', todo: true, // TODO: Halstead address, GBP link and map id
+  },
+];
+export const areaBy = (slug: string) => AREAS.find((a) => a.slug === slug)!;
+export const mapFor = (a: Area) => a.map_ftid
+  ? `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d${a.mapView}!2d${a.mapCentre[1]}!3d${a.mapCentre[0]}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s${a.map_ftid}!2s${encodeURIComponent(BIZ.name)}!5e0!3m2!1sen!2suk!4v1`
+  : `https://www.google.com/maps?q=${encodeURIComponent(a.map_query).replace(/%20/g, '+')}&output=embed`;
+
+// ---- Addresses and links -------------------------------------------------------------------------------------------
+export const rich = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, a, h) => `<a href="${h}">${a}</a>`);
 
 export const BIZ = {
-  name: 'Business Name Ltd',
-  abbr: '', // what customers call the business if it goes by initials (the logo may show them); leave empty if none
-  short: 'Business Name',
-  logoAlt: 'Business Name',
+  name: 'Denham Electrical Contractors Ltd',
+  abbr: 'DEC',
+  short: 'Denham Electrical Contractors',
+  logoAlt: 'DEC Electrical Contractors Ltd',
   registeredIn: 'England',
-  company_no: '00000000', // public on Companies House
-  phone: '01234 567890',
-  phone_tel: '+441234567890',
-  mobile: '07123 456789',
-  mobile_tel: '+447123456789',
-  whatsapp: 'https://wa.me/447123456789', // remove WhatsApp prompts if the client does not use it
-  email: 'info@example.com',
-  facebook: '',
-  instagram: 'https://instagram.com/example',
-  feedback: 'https://example.com/leave-a-review', // where "Leave a review" points (Google review link is ideal)
-  // TODO: replace with the client's Google Business Profile map embed or exact address once confirmed.
-  map_query: 'Your Town, UK',
-  // Google Business Profile id for the exact listing (decimal): take the hex after the colon in the listing link's ftid=0x...:0x<HEX> and convert it, or use the cid from the listing's Share link. Empty = a map of map_query instead.
-  map_ftid: '', // feature id from the listing link (ftid=...): the zoomed-out embed pins to it
+  company_no: 'TODO', // Companies House number to be confirmed
+  phone: '07984 663712',
+  phone_tel: '+447984663712',
+  mobile: '07940 156403',
+  mobile_tel: '+447940156403',
+  whatsapp: 'https://wa.me/447984663712', // WhatsApp is used on the old ad pages; number to be confirmed
+  email: 'steve@decltd.org',
+  facebook: 'https://www.facebook.com/share/1ABELmAYrS/',
+  instagram: 'https://www.instagram.com/declimited1',
+  tiktok: 'https://www.tiktok.com/@decltd1',
+  checkatrade: 'https://www.checkatrade.com/trades/denhamelectricalcontractorsltd',
+  feedback: 'https://www.checkatrade.com/trades/denhamelectricalcontractorsltd', // TODO: swap for the Google review link once the profiles are confirmed
+  map_query: 'Hornchurch, Essex',
+  map_ftid: '0x47d8a34fffffffff:0x90112acb677072c4',
   map_cid: '',
-  // TODO: real address. Shown in the footer and contact page only.
-  address: '1 Example Street, Your Town, AB1 2CD',
-  about: '[Short name or initials] is a [town]-based [trade] company covering [areas], [one more fact]. (Footer line: starts with the name, then "is a".)',
-  hoursShort: 'Mon–Fri 8am–5pm · Sat 9am–1pm', // shown after the word "Open" in the top bar, so do not start it with "Open"
-  hoursLines: ['Mon–Fri 08:00–17:00', 'Sat 09:00–13:00'],
-  hoursRows: [['Monday to Friday', '08:00 – 17:00'], ['Saturday', '09:00 – 13:00']] as [string, string][],
-  areas: ['Area One', 'Area Two', 'Area Three', 'Area Four', 'Area Five'],
+  address: AREAS.map((a) => `${a.short}: ${a.address}`).join(' · '),
+  about: 'DEC (Denham Electrical Contractors Ltd) is an electrical contractor with bases in Hornchurch and Halstead, covering homes, businesses and schools across Greater London and Essex.',
+  hoursShort: '24/7 emergency call-outs', // TODO: real office hours
+  hoursLines: ['Emergency call-outs 24/7', 'Office hours to be confirmed'],
+  hoursRows: [['Emergency call-outs', '24 hours, 7 days'], ['Office hours', 'To be confirmed']] as [string, string][],
+  areas: ['Hornchurch', 'Romford', 'Upminster', 'Halstead', 'Braintree', 'Sudbury', 'Chelmsford'],
 };
 
-// Map: Google's own "share > embed" form. It stays pinned to the business listing (BIZ.map_ftid) but is zoomed out to show the area they serve, no further.
-// MAP_VIEW_M is the width of the view in metres (zoom is roughly 28 minus log2 of it: 300000 is about zoom 9.7). MAP_CENTRE (lat, lng) sits the middle of the service area so the pin stays in view.
-export const MAP_VIEW_M = 300000;
-export const MAP_CENTRE: [number, number] = [51.62, 0.3];
-export const mapSrc = BIZ.map_ftid
-  ? `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d${MAP_VIEW_M}!2d${MAP_CENTRE[1]}!3d${MAP_CENTRE[0]}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s${BIZ.map_ftid}!2s${encodeURIComponent(BIZ.name)}!5e0!3m2!1sen!2suk!4v1730000000000!5m2!1sen!2suk`
-  : `https://www.google.com/maps?q=${encodeURIComponent(BIZ.map_query).replace(/%20/g, '+')}&output=embed`;
+// Address lines for footer and contact: one line per base.
+export const ADDR_HTML = AREAS.map((a) => `<span class="al"><b>${a.short}:</b> ${a.address}</span>`).join('');
+
+// Map (single-map fallback used by components that show one map). Two-base pages use mapFor(area).
+export const MAP_VIEW_M = 90000;
+export const MAP_CENTRE: [number, number] = [51.5589, 0.0862];
+export const mapSrc = mapFor(AREAS[0]);
 
 export type Service = {
   slug: string; name: string; img: string; short: string; intro: string;
   includes: string[]; body?: string[]; photos: string[]; faq: [string, string][];
-  introTitle?: string; // heading above the intro text: adds information, never repeats the page title
-  related?: string[]; // slugs of the 2-3 most closely related services (shown as 'other services' and used for contextual links)
-  h1: string; seoTitle: string; metaDesc: string; h2b: string; more: string[]; // page heading = service + base town; search title; meta description; second text section
+  introTitle?: string; related?: string[];
+  h1: string; seoTitle: string; metaDesc: string; h2b: string; more: string[];
+  area?: string; base?: string; // set on the generated per-base pages
 };
 
-const svc = (n: number, img: string, photos: string[]): Service => ({
-  slug: `service-${['one', 'two', 'three', 'four', 'five', 'six', 'seven'][n - 1]}`,
-  name: `Service ${['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'][n - 1]}`,
-  img,
-  short: '[One sentence on what this service is and who it is for.]',
-  introTitle: '[A heading that adds information, not the service name again]',
-  intro: '[Two or three sentences introducing the service: what the client does, for whom, where, and what makes it easy.]',
-  includes: ['[What is included 1]', '[What is included 2]', '[What is included 3]', '[What is included 4]', '[What is included 5]'],
-  photos,
-  h1: '[Service] in [Base town]',
-  seoTitle: '[Service] [Base town] | [Short business name]', // 65 characters at most; broad service phrase first, then the town
-  metaDesc: '[Service] in [Base town], [County] and [Area]: [what is covered in a few words]. Call 01234 567890.',
-  h2b: '[Second section heading: a related angle, e.g. "Choosing the right ...", with a secondary phrase]',
-  more: ['[Second text section, paragraph 1: useful detail, the main phrase once and a secondary phrase naturally.]', '[Paragraph 2: where you work (base town, county), who for, how to get in touch.]'],
-  faq: [1, 2, 3, 4, 5, 6].map(() => ['[A real question customers ask about this service?]', '[A factual answer.]'] as [string, string]), // five or six per service
-});
-// Main services first (the first five appear as photo tiles on the home page), the rest under "We also do".
 export const SERVICES: Service[] = [
-  svc(1, 'photo-1.jpg', ['photo-1.jpg', 'photo-2.jpg', 'photo-3.jpg']),
-  svc(2, 'photo-2.jpg', ['photo-2.jpg', 'photo-3.jpg', 'photo-4.jpg']),
-  svc(3, 'photo-3.jpg', ['photo-3.jpg', 'photo-4.jpg', 'photo-5.jpg']),
-  svc(4, 'photo-4.jpg', ['photo-4.jpg', 'photo-5.jpg']),
-  svc(5, 'photo-5.jpg', ['photo-5.jpg', 'photo-1.jpg']),
-  svc(6, 'photo-6.jpg', ['photo-6.jpg', 'photo-1.jpg']),
-  svc(7, 'photo-1.jpg', []),
+  {
+    slug: 'electrical-installations', name: 'Electrical Installations', img: 'photo-1.webp', photos: ['photo-1.webp', 'photo-7.webp', 'photo-8.webp'],
+    short: 'New circuits, rewires and full installations for homes, businesses and schools.',
+    introTitle: 'Installations done once, done safely',
+    intro: `Whether it is a new system, an extension or a full rewire, we plan the work around how you use the building and finish it to a safe, tested standard. Our electricians cover homes, offices, shops and schools around {area}.`,
+    includes: ['Full and partial house rewires', 'New circuits, sockets and spurs', 'Commercial and office wiring', 'Schools: installation, planned and reactive maintenance and safety compliance', 'Smart home systems (lighting, security and automation)'],
+    h1: 'Electrical Installations in {area}', seoTitle: 'Electrical Installations in {area} | DEC Electrical',
+    metaDesc: 'Electrical installations and rewiring in {area}, {region}: homes, businesses and schools. Rewires from £1,500. Call 07984 663712.',
+    h2b: 'Rewiring and new installations for homes and businesses',
+    more: ['Rewiring projects start from £1,500 and depend on the size of the property. Smart home system set-up starts from £300. Final costs depend on the job, so we price after we have seen what is involved.', 'We work across {towns}. Tell us what you need and where, and we will come back with a price.'],
+    faq: [['How much does a rewire cost?', 'Rewiring projects start from £1,500 and depend on the size of the property. We quote once we know the job.'], ['Do you work on commercial premises and schools?', 'Yes. We install and maintain electrics for homes, businesses and schools, including planned and reactive maintenance and safety compliance work.'], ['Can you install smart home systems?', 'Yes. Smart lighting, security and automation systems start from £300.'], ['Are your electricians licensed and insured?', 'Yes. Our electricians are fully licensed and insured.'], ['Which areas do you cover from {area}?', 'We cover {towns} and the surrounding area.']],
+    related: ['electrical-inspections', 'fuse-box-upgrades', 'lighting-installation'],
+  },
+  {
+    slug: 'electrical-repairs', name: 'Electrical Repairs and Fault Finding', img: 'photo-2.webp', photos: ['photo-2.webp', 'photo-9.webp'],
+    short: 'Tripping circuits, dead sockets and faults found and fixed.',
+    introTitle: 'Find the fault, fix it properly',
+    intro: `When something stops working we trace the cause rather than patching the symptom. We troubleshoot and repair faults in homes and businesses around {area} and restore power safely.`,
+    includes: ['Tripping circuit breakers and RCDs', 'Dead sockets, lights and circuits', 'Flickering or buzzing lights', 'Burning smells or hot sockets', 'Repairs after storm or water damage'],
+    h1: 'Electrical Repairs and Fault Finding in {area}', seoTitle: 'Electrical Repairs and Fault Finding in {area} | DEC',
+    metaDesc: 'Electrical repairs and troubleshooting in {area}, {region}. Quick, effective fixes that restore power safely. Call 07984 663712.',
+    h2b: 'Troubleshooting that restores function and safety',
+    more: ['A fault that keeps coming back usually has a cause further along the circuit. We test, find it and put it right so the problem stays fixed.', 'We repair electrics across {towns}. If it cannot wait, our emergency number is answered 24/7.'],
+    faq: [['Why does my breaker keep tripping?', 'Common causes are an overloaded circuit, a faulty appliance or damaged wiring. We test the circuit to find which.'], ['Do you do emergency repairs?', 'Yes. Emergency call-outs are available 24/7 on 07984 663712.'], ['What does an emergency call-out cost?', '£100, plus labour and materials.'], ['Can you fix flickering lights?', 'Yes. We trace the cause, whether it is a loose connection, a failing fitting or a wiring fault.'], ['Do you cover {area}?', 'Yes: {towns}.']],
+    related: ['emergency-electrician', 'electrical-inspections', 'fuse-box-upgrades'],
+  },
+  {
+    slug: 'lighting-installation', name: 'Lighting Installation', img: 'photo-3.webp', photos: ['photo-3.webp', 'photo-10.webp', 'photo-11.webp'],
+    short: 'Indoor and outdoor lighting, including garden and driveway schemes.',
+    introTitle: 'Lighting that suits the space',
+    intro: `From classroom and office panel lighting to garden bollards, wall lights and driveway schemes, we supply and fit lighting that looks right and is wired safely. We install indoor and outdoor lighting around {area}.`,
+    includes: ['Indoor lighting and downlights', 'Garden, patio and driveway lighting', 'Wall and security lights', 'LED panel lighting for offices and schools', 'Fitting replacements and upgrades'],
+    h1: 'Lighting Installation in {area}', seoTitle: 'Lighting Installation in {area} | DEC Electrical',
+    metaDesc: 'Indoor and outdoor lighting installation in {area}, {region}. Garden, driveway and commercial lighting from £50 per unit. Call 07984 663712.',
+    h2b: 'Indoor, garden and commercial lighting',
+    more: ['Lighting installation starts from £50 per unit. The final price depends on the type of fitting and the wiring needed.', 'We fit lighting across {towns}. Send us a photo of the space and we will advise.'],
+    faq: [['How much does lighting installation cost?', 'It starts from £50 per unit, depending on the fitting and the wiring involved.'], ['Can you install outdoor lighting?', 'Yes. We fit garden, patio, wall and driveway lighting.'], ['Do you fit lighting in schools and offices?', 'Yes, including LED panel replacements.'], ['Can you add lights to an existing circuit?', 'Often yes, after we check the circuit can take the extra load.'], ['Do you cover {area}?', 'Yes: {towns}.']],
+    related: ['electrical-installations', 'electrical-repairs', 'fuse-box-upgrades'],
+  },
+  {
+    slug: 'fuse-box-upgrades', name: 'Fuse Box Upgrades', img: 'photo-4.webp', photos: ['photo-4.webp', 'photo-12.webp'],
+    short: 'Modern consumer units to take today’s demand and protect your home.',
+    introTitle: 'A safer, modern fuse box',
+    intro: `An old fuse box can struggle with modern demand and offer less protection. We replace and upgrade fuse boxes and consumer units in homes and businesses around {area}.`,
+    includes: ['Fuse box replacement with a modern consumer unit', 'RCD and surge protection', 'Extra circuits for new appliances', 'Testing of the installation after the upgrade', 'Safety certificate on completion'],
+    h1: 'Fuse Box Upgrades in {area}', seoTitle: 'Fuse Box Upgrades in {area} | DEC Electrical',
+    metaDesc: 'Fuse box and consumer unit upgrades in {area}, {region}, from £250. Safer, modern electrical panels. Call 07984 663712.',
+    h2b: 'Upgrading your electrical panel',
+    more: ['Fuse box upgrades start from £250. The final cost depends on the number of circuits and the condition of the existing installation.', 'We upgrade fuse boxes across {towns}.'],
+    faq: [['How much does a fuse box upgrade cost?', 'It starts from £250, depending on the installation.'], ['How do I know I need an upgrade?', 'Frequent tripping, old rewireable fuses or adding major new appliances are common signs.'], ['How long does it take?', 'We confirm the time on the quote, as it depends on the number of circuits.'], ['Will I get a certificate?', 'Yes, you receive paperwork on completion.'], ['Do you cover {area}?', 'Yes: {towns}.']],
+    related: ['electrical-inspections', 'electrical-installations', 'electrical-repairs'],
+  },
+  {
+    slug: 'electrical-inspections', name: 'Safety Inspections and EICR', img: 'photo-4.webp', photos: ['photo-4.webp', 'photo-12.webp'],
+    short: 'Electrical safety inspections and certificates for landlords, homeowners and businesses.',
+    introTitle: 'Know your electrics are safe',
+    intro: `An electrical safety inspection checks the fixed wiring against current standards and tells you what, if anything, needs attention. We carry out inspections and certification for landlords, homeowners and businesses around {area}.`,
+    includes: ['Electrical safety inspections', 'Landlord electrical safety certificates (EICR)', 'Inspections for homes, offices and commercial premises', 'Written report with any recommended work', 'Remedial work carried out by us if you wish'],
+    h1: 'Electrical Safety Inspections and EICR in {area}', seoTitle: 'Electrical Safety Inspections and EICR in {area} | DEC',
+    metaDesc: 'Electrical safety inspections and EICR certificates in {area}, {region}, from £75. Landlords, homes and businesses. Call 07984 663712.',
+    h2b: 'Inspections for landlords, homes and businesses',
+    more: ['An electrical safety inspection starts from £75. The final cost depends on the size of the property and the number of circuits.', 'We inspect properties across {towns}.'],
+    faq: [['How much is an electrical safety inspection?', 'From £75, depending on the property.'], ['Do landlords need an electrical safety certificate?', 'Landlords of rented homes in England need valid electrical safety checks. We can carry them out and issue the certificate.'], ['What happens if the inspection finds faults?', 'The report lists what needs attention. We can do the remedial work.'], ['Do you inspect commercial premises?', 'Yes, including offices and schools.'], ['Do you cover {area}?', 'Yes: {towns}.']],
+    related: ['fuse-box-upgrades', 'electrical-repairs', 'electrical-installations'],
+  },
+  {
+    slug: 'ev-charger-installation', name: 'EV Charger Installation', img: 'photo-5.webp', photos: ['photo-5.webp', 'photo-13.webp', 'photo-14.webp'],
+    short: 'Home and workplace electric vehicle charge points, installed and tested.',
+    introTitle: 'Charge at home or at work',
+    intro: `We install, repair and maintain electric vehicle charge points for homes and businesses around {area}. We fit the charger, make the supply safe and test it before we leave.`,
+    includes: ['Home EV charger installation', 'Commercial and workplace charge points', 'EV charger repair', 'EV charger maintenance and servicing', 'Advice on the right charger for your car and supply'],
+    h1: 'EV Charger Installation in {area}', seoTitle: 'EV Charger Installation in {area} | DEC Electrical',
+    metaDesc: 'Home and commercial EV charger installation in {area}, {region}. Repairs and servicing too. Call 07984 663712.',
+    h2b: 'Home and commercial charge points',
+    more: ['Prices depend on the charger, the cable run and your supply, so we quote after a survey.', 'We install EV chargers across {towns}.'],
+    faq: [['Do you install chargers at home and at work?', 'Yes, both home and commercial or workplace charge points.'], ['Do you repair and service EV chargers?', 'Yes, repairs and maintenance are available.'], ['Can I use any charger brand?', 'We fit a range of well-known units. Tell us which you prefer and we will advise.'], ['How much does it cost?', 'It depends on the charger and the cable run, so we quote after a survey.'], ['Do you cover {area}?', 'Yes: {towns}.']],
+    related: ['electrical-installations', 'fuse-box-upgrades', 'electrical-inspections'],
+  },
+  {
+    slug: 'emergency-electrician', name: 'Emergency Electrician', img: 'photo-6.webp', photos: ['photo-6.webp', 'photo-2.webp'],
+    short: 'Emergency electrical call-outs, 24 hours a day, 7 days a week.',
+    introTitle: 'When it cannot wait',
+    intro: `Power out, burning smell or a dangerous fault: call us. Our emergency electricians cover {area} and the surrounding area and are available 24/7.`,
+    includes: ['Power cuts and tripped supplies', 'Dangerous or damaged wiring', 'Burning smells and hot fittings', 'Emergency repairs at homes, businesses and schools', 'Safe isolation until a full repair can be made'],
+    h1: 'Emergency Electrician in {area}', seoTitle: 'Emergency Electrician in {area} | 24/7 | DEC Electrical',
+    metaDesc: '24/7 emergency electrician in {area}, {region}. Call 07984 663712 for urgent electrical faults and call-outs.',
+    h2b: 'Emergency electrical call-outs',
+    more: ['An emergency call-out costs £100, plus labour and materials. Call 07984 663712, day or night.', 'We attend emergencies across {towns}.'],
+    faq: [['Are you available 24/7?', 'Yes. Call 07984 663712 at any time for emergency call-outs.'], ['What does a call-out cost?', '£100, plus labour and materials.'], ['What counts as an emergency?', 'Power loss, burning smells, sparking, hot sockets or any fault that feels dangerous.'], ['What should I do before you arrive?', 'If it is safe, switch off the affected circuit. If you smell burning or see smoke, leave the building and call 999.'], ['Do you cover {area}?', 'Yes: {towns}.']],
+    related: ['electrical-repairs', 'electrical-inspections', 'fuse-box-upgrades'],
+  },
 ];
 
-// Featured work. Single photos (before/after pairs only if the client asks). `tags` feed the filters on the Our Work page.
+// ---- One page per service per base --------------------------------------------------------------------------------
+const list = (t: string[]) => (t.length > 1 ? t.slice(0, -1).join(', ') + ' and ' + t[t.length - 1] : t[0]);
+export const fill = (t: string, a: Area) => t.replace(/\{area\}/g, a.name).replace(/\{towns\}/g, list(a.towns)).replace(/\{region\}/g, a.region);
+export const PAGES: Service[] = AREAS.flatMap((a) => SERVICES.map((s) => ({
+  ...s,
+  slug: `${s.slug}-${a.slug}`, base: s.slug, area: a.slug,
+  short: fill(s.short, a), introTitle: s.introTitle ? fill(s.introTitle, a) : undefined, intro: fill(s.intro, a),
+  h1: fill(s.h1, a), seoTitle: fill(s.seoTitle, a), metaDesc: fill(s.metaDesc, a), h2b: fill(s.h2b, a),
+  more: s.more.map((m) => fill(m, a)), faq: s.faq.map(([q, an]) => [fill(q, a), fill(an, a)] as [string, string]),
+  related: (s.related ?? []).map((r) => `${r}-${a.slug}`),
+})));
+// Base service (no area) links to its entry on the /services/ directory; a generated page links to itself.
+export const svcPath = (s: string | { slug: string; area?: string }) => {
+  const slug = typeof s === 'string' ? s : s.slug;
+  return typeof s !== 'string' && s.area ? `/${slug}/` : PAGES.some((p) => p.slug === slug) ? `/${slug}/` : `/services/#${slug}`;
+};
+export const pagePath = (s: { slug: string }, a: Area) => `/${s.slug}-${a.slug}/`;
+
+// Featured work. `tags` feed the filters on the Gallery page.
 export const PROJECTS = [
-  { title: 'Project One', tags: 'type-a', single: 'photo-1.jpg', note: '[One line: what was done and where.]' },
-  { title: 'Project Two', tags: 'type-a', single: 'photo-2.jpg', note: '[One line.]' },
-  { title: 'Project Three', tags: 'type-b', single: 'photo-3.jpg', note: '[One line.]' },
-  { title: 'Project Four', tags: 'type-b', single: 'photo-4.jpg', note: '[One line.]' },
-  { title: 'Project Five', tags: 'type-a', single: 'photo-5.jpg', note: '[One line.]' },
+  { title: 'Garden lighting', tags: 'lighting', single: 'photo-3.webp', note: 'Path and wall lighting for a driveway and garden at night.' },
+  { title: 'EV charger', tags: 'ev', single: 'photo-5.webp', note: 'Wall-mounted home charge point, installed and tested.' },
+  { title: 'School classroom lighting', tags: 'schools', single: 'photo-15.webp', note: 'LED panel lighting across classrooms.' },
+  { title: 'Plant room wiring', tags: 'schools', single: 'photo-1.webp', note: 'Isolators and containment fitted for a school plant room.' },
+  { title: 'Garden party lighting', tags: 'lighting', single: 'photo-16.webp', note: 'Festoon and edge lighting for a long garden.' },
 ];
 
-// TODO: replace with real customer reviews (name, town, text). Placeholders are flagged on the page.
-// Each review shows the Google icon and `date` as 'Mon YYYY' (e.g. 'Oct 2026'), never repeated 'Google review' text. Always sorted newest first.
+// TODO: real customer reviews (the live site says 180+ reviews on Checkatrade; Google reviews per profile not yet read). Placeholders are flagged on the page.
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const reviewKey = (d: string) => { const [m, y] = d.split(' '); return Number(y) * 12 + MONTHS.indexOf(m); };
 export const REVIEWS = Array.from({ length: 6 }, () => ({
   text: 'TODO: paste a real customer review here, two or three sentences about the job, the team and the result.',
-  name: 'Customer name', date: 'Oct 2026', todo: true,
+  name: 'Customer name', date: 'Nov 2026', todo: true,
 })).sort((a, b) => reviewKey(b.date) - reviewKey(a.date));
 
-// Our Work mosaic photos: images only (alt text is for accessibility/SEO, nothing is printed on the page). `tags` (space separated)
-// drive the filters. Best photos first: the first block of 8 shows, the rest sit behind "Show more photos".
+// Gallery mosaic. Best photos first: the first block of 8 shows, the rest sit behind "Show more photos".
 export const GALLERY = [
-  { src: 'photo-1.jpg', alt: '[Describe the photo]', tags: 'type-a' },
-  { src: 'photo-7.jpg', alt: '[Describe the photo]', tags: 'type-b' },
-  { src: 'photo-2.jpg', alt: '[Describe the photo]', tags: 'type-a' },
-  { src: 'photo-8.jpg', alt: '[Describe the photo]', tags: 'type-b' },
-  { src: 'photo-3.jpg', alt: '[Describe the photo]', tags: 'type-a' },
-  { src: 'photo-9.jpg', alt: '[Describe the photo]', tags: 'type-b' },
-  { src: 'photo-4.jpg', alt: '[Describe the photo]', tags: 'type-a' },
-  { src: 'photo-5.jpg', alt: '[Describe the photo]', tags: 'type-b' },
-  { src: 'photo-6.jpg', alt: '[Describe the photo]', tags: 'type-a' },
-  { src: 'photo-7.jpg', alt: '[Describe the photo]', tags: 'type-b' },
+  { src: 'photo-3.webp', alt: 'Bollard lighting along a paved driveway at dusk', tags: 'lighting' },
+  { src: 'photo-5.webp', alt: 'Wall-mounted electric vehicle charger on a brick wall', tags: 'ev' },
+  { src: 'photo-16.webp', alt: 'Festoon lighting and blue edge lighting down a long garden at night', tags: 'lighting' },
+  { src: 'photo-15.webp', alt: 'Bright LED panel lighting in a school classroom', tags: 'schools' },
+  { src: 'photo-10.webp', alt: 'Driveway and garage lit with bollards and wall lights', tags: 'lighting' },
+  { src: 'photo-13.webp', alt: 'Electric vehicle charger with its cover removed during installation', tags: 'ev' },
+  { src: 'photo-1.webp', alt: 'Black wiring and red isolators fitted to a school plant room wall', tags: 'schools installations' },
+  { src: 'photo-11.webp', alt: 'Garden fence lit by bollard lights', tags: 'lighting' },
+  { src: 'photo-17.webp', alt: 'Wall light beside a white garage door', tags: 'lighting' },
+  { src: 'photo-18.webp', alt: 'Front door and driveway with step lighting', tags: 'lighting' },
+  { src: 'photo-14.webp', alt: 'Compact EV charger fitted to a rendered wall', tags: 'ev' },
+  { src: 'photo-19.webp', alt: 'Classroom ceiling with new LED panels', tags: 'schools' },
+  { src: 'photo-7.webp', alt: 'Copper pipework and conduit run in a school corridor', tags: 'schools installations' },
+  { src: 'photo-8.webp', alt: 'Cable containment and isolators fitted on a school wall', tags: 'schools installations' },
+  { src: 'photo-20.webp', alt: 'Zappi EV charger on a wall', tags: 'ev' },
+  { src: 'photo-21.webp', alt: 'Classroom with new LED lighting', tags: 'schools' },
+  { src: 'photo-22.webp', alt: 'Air compressor connected to a new electrical supply', tags: 'installations' },
+  { src: 'photo-23.webp', alt: 'Laboratory fume cupboards with new lighting and wiring', tags: 'schools installations' },
+  { src: 'photo-2.webp', alt: 'Electrician up a ladder working on lighting in a room', tags: 'installations' },
+  { src: 'photo-6.webp', alt: 'Electrician tool belt with pliers and cable', tags: 'installations' },
 ];
 
 export const HOURS_SHORT = BIZ.hoursShort;
 
+
 // Current favourite variants (the opening position for a new site; the review switchers still let you explore).
 export const DEFAULTS: Record<string, string> = {
-  hdr: 'b', hero: 'a', trust: 'a', svc: 'f', rev: 'a', proj: 'a', why: 'a', how: 'c', areas: 'd', quote: 'a', footer: 'a', faq: 'a',
+  hdr: 'd', hero: 'a', trust: 'a', svc: 'f', rev: 'a', proj: 'a', why: 'a', how: 'c', areas: 'd', quote: 'a', footer: 'a', faq: 'a',
   abstory: 'a', abfigs: 'a', abvalues: 'a', abcontent: 'a', abcreds: 'a', abquote: 'a', abareas: 'a', abfaq: 'a',
   dirsvc: 'a', pghero: 'a', wkgal: 'a',
   svintro: 'a', svintro2: 'a', svphotos: 'a', svrev: 'a', svfaq: 'a', svother: 'a',
-  font: 'a', corners: 'a', mood: 'a', hicon: 'a', btn: 'a',
+  font: 'm', corners: 'a', mood: 'a', hicon: 'a', btn: 'a',
   ctdetails: 'a', ctmap: 'a', ctfaq: 'a',
 };
 // Global style options (the design-mode panel at the bottom left). Letters run a, b, c... with no gaps; 'a' is the standard.
@@ -160,6 +272,7 @@ export const FONTS: Record<string, { label: string; head: string; body: string; 
   i: { label: '9', head: 'Lexend,system-ui,sans-serif', body: 'Inter,system-ui,sans-serif', google: 'family=Lexend:wght@500;600;700&family=Inter:wght@400;500;600' },
   j: { label: '10', head: "'Barlow Condensed',system-ui,sans-serif", body: 'Barlow,system-ui,sans-serif', google: 'family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600' },
   k: { label: '11', head: 'Figtree,system-ui,sans-serif', body: 'Figtree,system-ui,sans-serif', google: 'family=Figtree:wght@400;500;600;700' },
+  m: { label: '13', head: 'Poppins,system-ui,sans-serif', body: "'Open Sans',system-ui,sans-serif", google: 'family=Poppins:wght@500;600;700&family=Open+Sans:wght@400;500;600;700' },
   l: { label: '12', head: "'Work Sans',system-ui,sans-serif", body: 'Inter,system-ui,sans-serif', google: 'family=Work+Sans:wght@500;600;700&family=Inter:wght@400;500;600' },
 };
 export const STYLE_OPTS: Record<string, [string, string][]> = {
@@ -177,189 +290,182 @@ export const vgClass = (g: string, extra = '') => ['vgroup', extra, FLIPS[g] ? '
 
 // ---- About / Contact content. TODO items need real information from the client.
 export const VALUES: [string, string][] = [
-  ['[Value one]', '[One short line, a fact the client can stand behind.]'],
-  ['[Value two]', '[One short line.]'],
-  ['[Value three]', '[One short line.]'],
-  ['[Value four]', '[One short line.]'],
-  ['[Value five]', '[One short line.]'],
-  ['[Value six]', '[One short line.]'],
+  ['Safety first', 'Every job is wired, tested and signed off to a safe standard.'],
+  ['Clear pricing', 'A price guide on the site and a firm quote once we have seen the job.'],
+  ['Always reachable', 'Emergency call-outs are answered 24/7 on 07984 663712.'],
+  ['Homes, business and schools', 'The same careful approach for a kitchen, a shop or a classroom.'],
+  ['Two local bases', 'Hornchurch and Halstead, so we are close to the job.'],
+  ['Tidy work', 'We leave the site clean and explain what we have done.'],
 ];
-// Only things that are normally public and safe to show: company number (Companies House), relevant public-register
-// registrations for the trade, and a plain "fully insured" statement. Never policy numbers, certificates or personal data.
+// Only things that are normally public and safe to show. Badges reused from the live site (confirmed by Lewis 2026-11-30); TODO: confirm numbers.
 export const CREDENTIALS = [
-  { label: 'Registered company', value: `${BIZ.name}, Company No. ${BIZ.company_no}`, todo: false },
-  { label: '[Trade registration, e.g. waste carrier / Gas Safe / NICEIC]', value: 'Registration number to be added (check it is on a public register).', todo: true }, // TODO
-  { label: 'Fully insured', value: 'Confirm with the client before publishing.', todo: true }, // TODO
+  { label: 'Registered company', value: `${BIZ.name}, Company No. ${BIZ.company_no}`, todo: true },
+  { label: 'NICEIC Approved Contractor and Domestic Installer', value: 'Shown on the existing DEC website.', todo: false },
+  { label: 'City & Guilds, IET and Electrical Safety Register', value: 'Qualifications and registers shown on the existing DEC website.', todo: false },
+  { label: 'DBS checked', value: 'Shown on the existing DEC website.', todo: false },
+  { label: 'Fully licensed and insured', value: 'As stated on the existing DEC website.', todo: false },
 ];
-// Opening hours per weekday (0 = Sunday), 24h; null = closed. Drives the day strip and the "open now" label.
-export const OPEN: Record<number, [number, number] | null> = { 0: null, 1: [8, 17], 2: [8, 17], 3: [8, 17], 4: [8, 17], 5: [8, 17], 6: [9, 13] };
+// Opening hours per weekday (0 = Sunday), 24h; null = closed. TODO: real office hours. Emergency call-outs are 24/7 per the live site.
+export const OPEN: Record<number, [number, number] | null> = { 0: [0, 24], 1: [0, 24], 2: [0, 24], 3: [0, 24], 4: [0, 24], 5: [0, 24], 6: [0, 24] };
 const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const hh = (n: number) => String(n).padStart(2, '0') + ':00';
 export const HOURS: [string, string][] = [1, 2, 3, 4, 5, 6, 0].map((i) => [DAY[i], OPEN[i] ? `${hh(OPEN[i]![0])} – ${hh(OPEN[i]![1])}` : 'Closed'] as [string, string]);
 
 // ---------------------------------------------------------------------------------------------
 // COPY: every piece of client-facing text and the image used in each slot.
-// Image slots refer to files in /public/images. Replace the placeholder images with real photos (same names or update here).
-// "cutout" images are people/objects on a plain white background (they blend into a tinted panel).
 // ---------------------------------------------------------------------------------------------
 export const COPY = {
   hero: {
-    h1: '[Main trade, broad term] in [Base town], serving [County] and [County]',
-    p: '[One or two plain sentences: what you do, for whom, and what makes you easy to deal with.]',
-    image: 'hero.jpg',
-    pos: 'center 30%', // focal point of the hero photo (x y), e.g. '20% 50%' to keep a subject on the left visible on phones
+    h1: 'Reliable electrical solutions for your home and business',
+    p: 'Electricians in Hornchurch and Halstead, covering Greater London and Essex. Installations, repairs, EV chargers, lighting and 24/7 emergency call-outs.',
+    image: 'hero.webp',
+    pos: 'center 55%',
   },
   trust: {
-    items: [['[20+ years]', '[in the trade]'], ['[Family run]', '[a small, experienced team]'], ['[7 days a week]', '[opening times]'], ['[Free quotes]', '[no obligation]']] as [string, string][],
-    stat: [['[20+]', '[years in the trade]'], ['[Family]', '[run, small team]'], ['[7 days]', '[a week]'], ['[Free]', '[quotes]']] as [string, string][],
+    items: [['180+', 'reviews'], ['24/7', 'emergency call-outs'], ['Two bases', 'Hornchurch and Halstead'], ['Licensed', 'and insured']] as [string, string][],
+    stat: [['180+', 'reviews'], ['24/7', 'emergency cover'], ['2', 'local bases'], ['Fully', 'licensed and insured']] as [string, string][],
   },
-  projects: { title: 'Featured projects', more: 'View more' },
+  projects: { title: 'Recent jobs', more: 'View the gallery' },
   services: {
-    seoTitle: '[Trade] Services in [Base town] | Business Name',
-    seoDesc: '[One sentence listing the services and the area, plus the phone number.]',
+    seoTitle: 'Electrician Services in Hornchurch and Halstead | DEC Electrical',
+    seoDesc: 'Electrical installations, repairs, lighting, fuse box upgrades, inspections, EV chargers and 24/7 emergency call-outs in Hornchurch, Halstead, Braintree and Essex. Call 07984 663712.',
     heroTitle: 'Our services',
-    heroSub: '[One sentence on what you do and for whom.]',
-    heroImage: 'hero.jpg',
+    heroSub: 'Skilled electricians for homes, businesses and schools, from our bases in Hornchurch and Halstead.',
+    heroImage: 'hero.webp',
     title: 'What we do',
-    sub: '[Pick the service closest to your job, or call and we will talk it through.]',
-    layout: [['service-one', true], ['service-two', false], ['service-three', false], ['service-four', false], ['service-five', false]] as [string, boolean][],
-    also: ['service-six', 'service-seven'],
+    sub: 'Pick the service closest to your job and choose your nearest base, or call and we will talk it through.',
+    layout: [['electrical-installations', true], ['electrical-repairs', false], ['lighting-installation', false], ['fuse-box-upgrades', false], ['ev-charger-installation', false]] as [string, boolean][],
+    also: ['electrical-inspections', 'emergency-electrician'],
   },
   why: {
-    statement: ['[Business name]: ', '[what they do and for whom, in one short phrase.]'], // names the business; never an educational line such as "X explained plainly"
+    statement: ['Denham Electrical Contractors: ', 'safe, tidy electrical work for homes, businesses and schools.'],
     items: [
-      ['[Reason one]', '[One concrete sentence.]'],
-      ['[Reason two]', '[One concrete sentence.]'],
-      ['[Reason three]', '[One concrete sentence.]'],
-      ['[Reason four]', '[One concrete sentence.]'],
+      ['Fully licensed and insured', 'Our electricians are licensed and insured on every job.'],
+      ['Quality workmanship', 'Careful work with a focus on safety.'],
+      ['Transparent pricing', 'No hidden costs: a guide price up front and a firm quote.'],
+      ['Responsive and reliable', 'Service you can count on, with 24/7 emergency cover.'],
     ] as [string, string][],
-    image: 'cutout.jpg',
-    alt: '[Team member at work]',
-    stat: ['[20+]', '[years in the trade]'],
+    image: 'cutout.webp',
+    alt: 'DEC electrician at work',
+    stat: ['180+', 'reviews'],
   },
   how: {
-    title: '[From first call to finished job]',
-    sub: '[One reassuring sentence about how simple it is.]',
+    title: 'From first call to finished job',
+    sub: 'Call or message us and we will arrange everything from there.',
     steps: [
-      ['[Get in touch]', '[What the customer does first.]'],
-      ['[Get a quote]', '[What you do next.]'],
-      ['[We do the work]', '[What happens on the day.]'],
-      ['[Finished and tidy]', '[How the job is left or followed up.]'],
+      ['Get in touch', 'Call, message or use the form to tell us about the job.'],
+      ['Get a quote', 'We price the work, usually after seeing what is involved.'],
+      ['We do the work', 'Our electricians complete the job safely and test it.'],
+      ['Finished and tidy', 'We leave the site clean and explain what we did.'],
     ] as [string, string][],
-    image: 'photo-1.jpg',
-    alt: '[Finished job]',
+    image: 'photo-1.webp',
+    alt: 'Electrical containment and isolators fitted in a plant room',
   },
   areas: {
-    title: '[Five areas, one phone number]',
-    callLine: '[Short line inviting people unsure of cover to ring, in plain words from the owner]',
-    intro: '[We work across Area One, Area Two, Area Three, Area Four and Area Five, and the towns around them.]',
-    image: 'photo-2.jpg',
+    title: 'Two bases, one team',
+    callLine: 'Not sure we cover you? Call 07984 663712 and we will tell you.',
+    intro: 'We work from Hornchurch in Greater London and from Halstead in Essex, covering Romford, Upminster, Braintree, Sudbury, Chelmsford and the towns around them.',
+    image: 'photo-2.webp',
   },
   quote: {
-    title: '[Tell us about your job]',
-    lead: '[Send the details and we will come back to you with a price.]',
-    placeholder: '[Tell us what it is, roughly how big, and where]',
+    title: 'Tell us about your job',
+    lead: 'Send the details and we will come back to you with a price.',
+    placeholder: 'Tell us what it is, roughly how big, and where',
     formTitle: CTA,
-    privBefore: '[One short line saying what their details are used for, in plain words from the owner. Then: See our ]',
-    label: '[What do you need doing?]',
-    image: 'hero.jpg',
+    privBefore: 'We use your details only to reply to your enquiry. See our ',
+    label: 'What do you need doing?',
+    image: 'hero.webp',
   },
   home: {
-    seoTitle: '[Main trade, broad term] in [Base town] | [County] | Business Name',
-    seoDesc: '[One sentence with the trade and the main towns, plus a call to action and the phone number.]',
+    seoTitle: 'Electricians in Hornchurch and Halstead | Greater London and Essex | DEC',
+    seoDesc: 'Denham Electrical Contractors: electricians in Hornchurch and Halstead for installations, repairs, EV chargers, lighting and 24/7 emergency call-outs. Call 07984 663712.',
     faqTitle: 'Questions and answers',
     faqs: [
-      ['Who is [Business name]?', '[One or two sentences using the full name and the short or abbreviated name customers use, with a link to the About page: [about us](/about/).]'],
-      ['Which areas do you cover?', '[List the areas and say how to check a postcode.]'],
-      ['Do you take small jobs?', '[Answer.]'],
-      ['How do I get a quote?', '[Call, WhatsApp, email or the form: say which, and that it is free if true.]'],
-      ['Can I send photos for a quote?', '[Answer.]'],
-      ['What can you do?', '[Summarise the services.]'],
-      ['How quickly can you start?', '[Answer with a real timescale or leave out.]'],
-      ['Are you insured?', '[Only if the client confirms.]'],
+      ['Who is Denham Electrical Contractors?', 'Denham Electrical Contractors Ltd, known as DEC, is an electrical contractor with bases in Hornchurch and Halstead. We work for homeowners, businesses and schools.'],
+      ['Which areas do you cover?', 'From Hornchurch we cover Romford, Upminster, Elm Park, Rainham and nearby. From Halstead we cover Braintree, Witham, Sudbury, Clare, Chelmsford and the towns around them.'],
+      ['Do you take small jobs?', 'Yes. We take everything from a quick repair to a full installation.'],
+      ['How do I get a quote?', 'Call 07984 663712, email steve@decltd.org or use the form on this page.'],
+      ['Do you do emergency call-outs?', 'Yes, 24/7. An emergency call-out is £100 plus labour and materials.'],
+      ['What can you do?', 'Installations and rewires, repairs and fault finding, lighting, fuse box upgrades, safety inspections, EV chargers, smart home systems and school electrical work.'],
+      ['Are you insured?', 'Yes. Our electricians are fully licensed and insured.'],
     ] as [string, string][],
   },
   about: {
-    seoTitle: 'About Business Name | [Trade] in [Area One]',
-    seoDesc: '[One sentence about the business, how long it has traded and where.]',
-    heroTitle: 'About [Business name]',
-    heroSub: '[One sentence: years, trade, areas.]',
-    heroImage: 'photo-3.jpg',
-    storyTitle: 'The team behind [Business name]',
+    seoTitle: 'About DEC | Electricians in Hornchurch and Halstead',
+    seoDesc: 'About Denham Electrical Contractors Ltd: electricians based in Hornchurch and Halstead.',
+    heroTitle: 'About DEC',
+    heroSub: 'Electricians in Hornchurch and Halstead.',
+    heroImage: 'photo-3.webp',
+    storyTitle: 'The team behind DEC',
     paras: [
-      '[Paragraph 1: who the business is, how long, what it does.]',
-      '[Paragraph 2: how it works: standards, approach, what clients can expect.]',
-      '[Paragraph 3: where it works and how to get in touch.]',
+      'Denham Electrical Contractors Ltd (DEC) delivers electrical services to homes and businesses from two bases: Hornchurch in Greater London and Halstead in Essex.',
+      'Whether it is a small residential job or a large commercial one, the team is committed to safety, precision and customer satisfaction.',
+      'We also look after schools, with installation, reactive and planned maintenance and safety compliance works.',
     ],
-    valuesImage: 'photo-3.jpg',
-    valuesImageAlt: '[Describe the photo: the team or a job in progress.]',
-    storyImageA: 'photo-4.jpg',
-    storyImageAAlt: '[Describe the photo]',
-    storyImageB: 'cutout.jpg',
-    storyImageBAlt: '[Team member at work]',
-    chip: ['[20+]', '[years in the trade]'],
-    figures: [['[20+]', '[years in the trade]'], ['[Family]', '[run, small team]'], ['[7 days]', '[a week]'], ['[Free]', '[quotes]']] as [string, string][],
-    valuesA: ['How we work', '[The same approach on every job, big or small.]'],
+    valuesImage: 'photo-3.webp', valuesImageAlt: 'Garden lighting installed by DEC',
+    storyImageA: 'photo-4.webp', storyImageAAlt: 'Electrical isolators fitted by DEC',
+    storyImageB: 'cutout.webp', storyImageBAlt: 'DEC electrician at work',
+    chip: ['180+', 'reviews'],
+    figures: [['180+', 'reviews'], ['24/7', 'emergency call-outs'], ['2', 'local bases'], ['Fully', 'licensed and insured']] as [string, string][],
+    valuesA: ['How we work', 'The same careful approach on every job, big or small.'],
     valuesB: 'What you can expect from us',
-    valuesC: ['Why customers choose us', '[One line.]'],
-    contentTitle: '[Keyword-rich heading: trade, services and area]',
+    valuesC: ['Why customers choose us', 'Safe work, clear pricing and a team you can reach.'],
+    contentTitle: 'Electricians for homes, businesses and schools',
     content: [
-      '[Long-form paragraph 1 for search: the services, in plain language, naming the types of job.]',
-      '[Long-form paragraph 2: standards, materials or methods, what sets the business apart.]',
-      '[Long-form paragraph 3: the areas covered, hours, and how to get a quote.]',
+      'We install, repair and maintain electrics: rewires, new circuits, lighting, fuse box upgrades, EV chargers, smart home systems and safety inspections.',
+      'Every job is tested before we leave and priced openly, with a guide price on the services page and a firm quote after we have seen the work.',
+      'Call 07984 663712 any time for emergencies, or send us the details for a quote.',
     ],
-    contentHeads: ['[Services]', '[How we work]', '[Where we work]'],
+    contentHeads: ['Services', 'How we work', 'Where we work'],
     credTitle: 'Registered and insured',
-    credIntro: '[One sentence on why this matters to the customer.]',
+    credIntro: 'Customers can check who they are hiring. These are the registrations and checks shown on our existing site.',
     areasTitle: 'Where we work',
     faqTitle: 'Questions and answers',
     faqs: [
-      ['Who is Business Name?', '[Answer.]'],
-      ['How long have you been doing this?', '[Answer.]'],
-      ['What kind of jobs do you take on?', '[Answer.]'],
-      ['Which areas do you cover?', '[Answer.]'],
-      ['Is the company registered?', '[Answer, only with confirmed facts.]'],
+      ['Who is DEC?', 'Denham Electrical Contractors Ltd, an electrical contractor with bases in Hornchurch and Halstead.'],
+      ['What kind of jobs do you take on?', 'Everything from repairs and lighting to rewires, EV chargers, smart home systems and school electrical work.'],
+      ['Which areas do you cover?', 'Greater London and Essex, from our Hornchurch and Halstead bases.'],
+      ['Are you licensed and insured?', 'Yes. Our electricians are fully licensed and insured.'],
     ] as [string, string][],
   },
   contact: {
-    seoTitle: 'Contact Business Name | Get a Free Quote',
-    seoDesc: '[Call, WhatsApp or email for a quote. Hours. Areas served.]',
+    seoTitle: 'Contact DEC | Electricians in Hornchurch and Halstead',
+    seoDesc: 'Call 07984 663712 or 07940 156403, or email steve@decltd.org for a quote. Bases in Hornchurch and Halstead. 24/7 emergency call-outs.',
     heroTitle: 'Get in touch',
-    heroSub: 'Call, message or send us the details below. We will come back to you.',
-    heroImage: 'photo-5.jpg',
-    serving: '[Serving Area One, Area Two and Area Three.]',
+    heroSub: 'We are here to help with all your electrical needs. Call, message or send us the details below.',
+    heroImage: 'photo-5.webp',
+    serving: 'Serving Hornchurch, Halstead and the towns around them.',
     photosHelp: 'Send photos of the job for a faster, more accurate price.',
     emailHelp: 'Tell us what you need and where.',
     emailHelpShort: 'Tell us what you need.',
-    hoursBMain: '08:00 – 17:00',
-    hoursBNote: 'Mon–Fri. Sat 09:00 – 13:00.',
+    hoursBMain: '24/7',
+    hoursBNote: 'Emergency call-outs. Office hours to be confirmed.',
     photosHelpShort: 'Photos help us price faster.',
-    mapNote: '[Covering Area One, Area Two and Area Three and the towns around them.]',
-    mapNoteLong: '[Based locally and covering Area One, Area Two and Area Three.]',
+    mapNote: 'Two bases: Hornchurch and Halstead, covering the towns around them.',
+    mapNoteLong: 'Based in Hornchurch (Greater London) and Halstead (Essex), covering the towns around both.',
     faqTitle: 'Questions and answers',
     faqs: [
-      ['How do I get a quote?', '[Answer.]'],
-      ['Can I send photos?', 'Yes. Photos on WhatsApp help us price faster and more accurately.'],
-      ['What are your opening hours?', '[Hours.]'],
-      ['Which areas do you cover?', '[Areas.]'],
-      ['Is the quote free?', '[Answer, only if true.]'],
+      ['How do I get a quote?', 'Call 07984 663712 or 07940 156403, email steve@decltd.org or use the form on this page.'],
+      ['Can I send photos?', 'Yes. Photos help us price faster and more accurately.'],
+      ['Who do I call out of hours?', 'Our emergency number is 07984 663712, answered 24/7.'],
+      ['Which areas do you cover?', 'Hornchurch, Romford and Upminster from our London base, and Halstead, Braintree, Sudbury and Chelmsford from our Essex base.'],
     ] as [string, string][],
   },
   work: {
-    seoTitle: 'Our Work | Business Name',
-    seoDesc: '[Photos of recent jobs by Business Name across the areas served.]',
-    heroTitle: 'Recent work',
-    heroSub: 'Real jobs from our own camera roll.',
-    heroImage: 'photo-3.jpg',
-    moreLabel: 'Show more photos',
-    filters: [['type-a', 'Type A'], ['type-b', 'Type B']] as [string, string][],
+    seoTitle: 'Gallery | Electrical Work by DEC',
+    seoDesc: 'Photos of recent electrical work by Denham Electrical Contractors: garden lighting, EV chargers and school installations.',
+    heroTitle: 'Gallery',
+    heroSub: 'Recent jobs from our own cameras.',
+    heroImage: 'photo-3.webp',
+    moreLabel: 'Load more',
+    filters: [['lighting', 'Lighting'], ['ev', 'EV chargers'], ['schools', 'Schools'], ['installations', 'Installations']] as [string, string][],
   },
   service: {
-    seoSuffix: 'in [Area One], [Area Two] & [Area Three] | Business Name',
+    seoSuffix: 'in Hornchurch and Halstead | DEC',
     heroImageAlt: '',
     photosTitle: 'Related photos',
     otherTitle: 'Related services',
-    photosNote: '[One short line introducing the photos, in plain words from the owner]',
-    steps: [['Tell us the job', 'Call, WhatsApp or email the details.'], ['Quote', 'We confirm and give you a price.'], ['The work', 'We do the job and leave it tidy.'], ['Finished', 'We check you are happy.']] as [string, string][],
+    photosNote: 'A few jobs from our own cameras.',
+    steps: [['Tell us the job', 'Call, message or email the details.'], ['Quote', 'We confirm and give you a price.'], ['The work', 'We do the job and leave it tidy.'], ['Finished', 'We check you are happy.']] as [string, string][],
   },
 };

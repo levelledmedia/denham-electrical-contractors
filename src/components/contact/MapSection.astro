@@ -1,7 +1,7 @@
 ---
 import Vsw from '../Vsw.astro';
 import MapEmbed from '../MapEmbed.astro';
-import { BIZ, SHOW_ADDRESS, vh, vgClass, COPY } from '../../data/site';
+import { BIZ, SHOW_ADDRESS, vh, vgClass, COPY, ADDR_HTML } from '../../data/site';
 const abg = `--abg:url('/images/${COPY.areas.image}')`; // same photo and dark overlay as the home Areas band, so the section reads as a dark band between white details and the FAQ
 ---
 <div class={vgClass('ctmap')} data-vgroup="ctmap">
@@ -23,7 +23,7 @@ const abg = `--abg:url('/images/${COPY.areas.image}')`; // same photo and dark o
     <section class="ctmap-c ct-dark" style={abg}><div class="wrap">
       <div><h2>Find us on the map</h2><p>{COPY.contact.mapNote}</p>
         <ul class="map-info">
-          {SHOW_ADDRESS && <li><span>Address</span><b>{BIZ.address}</b></li>}
+          {SHOW_ADDRESS && <li><span>Address</span><b><Fragment set:html={ADDR_HTML} /></b></li>}
           <li><span>Call</span><a href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></li>
           
         </ul>
