@@ -58,7 +58,7 @@ export const BIZ = {
   phone_tel: '+447984663712',
   mobile: '07940 156403',
   mobile_tel: '+447940156403',
-  whatsapp: 'https://wa.me/447984663712', // WhatsApp is used on the old ad pages; number to be confirmed
+  whatsapp: 'https://wa.me/447940156403', // WhatsApp is used on the old ad pages; number to be confirmed
   email: 'steve@decltd.org',
   facebook: 'https://www.facebook.com/share/1ABELmAYrS/',
   instagram: 'https://www.instagram.com/declimited1',
