@@ -1,10 +1,13 @@
 ---
-// /services/ directory. Every service has one page per base (Hornchurch and Halstead), so each card links to both.
+// /services/ directory: one row per service, with a photo, a short description and a pill link for each base.
 import { SERVICES, AREAS, pagePath } from '../../data/site';
 ---
 <section class="section"><div class="wrap">
-  <div class="ds-cards">{SERVICES.map((s) => (
-    <article class="ds-card" id={s.slug}><img src={`/images/${s.img}`} alt="" loading="lazy" /><div><h3>{s.name}</h3><p>{s.short}</p>
-      <div class="ds-bases">{AREAS.map((a) => <a class="more" href={pagePath(s, a)}>{s.name} in {a.short}</a>)}</div></div></article>
+  <div class="ds-list">{SERVICES.map((s) => (
+    <div class="ds-row ds-thumb" id={s.slug}>
+      <img src={`/images/${s.img}`} alt="" loading="lazy" />
+      <div><h3>{s.name}</h3><p>{s.short}</p></div>
+      <ul class="lpills">{AREAS.map((a) => <li><a href={pagePath(s, a)}>{a.short}</a></li>)}</ul>
+    </div>
   ))}</div>
 </div></section>

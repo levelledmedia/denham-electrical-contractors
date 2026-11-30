@@ -1,7 +1,6 @@
 ---
-// One map per base (Hornchurch and Halstead). Loaded in the background shortly after the page loads (see site.js).
-import { AREAS, mapFor } from '../data/site';
+// One map for both bases: no pin, centred and zoomed to take in Hornchurch and the Halstead / Braintree area together.
+const { title = 'Map of the area we cover, from Hornchurch to Halstead and Braintree' } = Astro.props;
+const src = 'https://www.google.com/maps?ll=51.75,0.37&z=9&hl=en&output=embed';
 ---
-<div class="map-two">{AREAS.map((a) => (
-  <div class="map-frame"><span class="map-tag">{a.short}</span><iframe title={`Map of our ${a.short} base`} data-src={mapFor(a)} referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><noscript><iframe title={`Map of our ${a.short} base`} src={mapFor(a)} referrerpolicy="no-referrer-when-downgrade"></iframe></noscript></div>
-))}</div>
+<div class="map-frame"><iframe title={title} src={src} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>

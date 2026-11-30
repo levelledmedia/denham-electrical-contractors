@@ -26,5 +26,12 @@ const heroStyle = `--hero:url('/images/${COPY.hero.image}');--hero-pos:${(COPY.h
       <QuoteForm />
     </div></div></section>
   </div>
-  <Vsw group="hero" labels={['Heading left, text and buttons right', 'Single column, left', 'Text beside a quote form']} />
+  <div class="variant" data-v="d" hidden={vh('hero', 'd')}>
+    <section class="hero centre" style={heroStyle}><div class="wrap"><div class="hero-grid"><div>
+      <h1>{COPY.hero.h1}</h1>
+      <p>{COPY.hero.p}</p>
+      <div class="hero-actions"><a class="btn" href={`tel:${BIZ.phone_tel}`}>Call {BIZ.phone}</a><a class="btn ghost-light" href="#quote">{CTA}</a></div>
+    </div></div></div></section>
+  </div>
+  <Vsw group="hero" labels={['Heading left, text and buttons right', 'Single column, left', 'Text beside a quote form', 'Centred, as on the old site']} />
 </div>

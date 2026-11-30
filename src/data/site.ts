@@ -250,7 +250,7 @@ export const HOURS_SHORT = BIZ.hoursShort;
 
 // Current favourite variants (the opening position for a new site; the review switchers still let you explore).
 export const DEFAULTS: Record<string, string> = {
-  hdr: 'd', hero: 'a', trust: 'a', svc: 'f', rev: 'a', proj: 'a', why: 'a', how: 'c', areas: 'd', quote: 'a', footer: 'a', faq: 'a',
+  hdr: 'd', hero: 'd', trust: 'a', svc: 'f', rev: 'a', proj: 'a', why: 'a', how: 'c', areas: 'd', quote: 'a', footer: 'a', faq: 'a',
   abstory: 'a', abfigs: 'a', abvalues: 'a', abcontent: 'a', abcreds: 'a', abquote: 'a', abareas: 'a', abfaq: 'a',
   dirsvc: 'a', pghero: 'a', wkgal: 'a',
   svintro: 'a', svintro2: 'a', svphotos: 'a', svrev: 'a', svfaq: 'a', svother: 'a',
