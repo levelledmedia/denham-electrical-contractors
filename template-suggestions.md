@@ -1,0 +1,2 @@
+- Services carousel click cues: variants g-j (arrow button, "View service" link, coloured caption bar, lift + outline pill) exist only in the Dorset Driveway Company build, never in the core template. Worth promoting: components/HomeServices.astro (variants g-j) and the `.clk-*` rules at the end of global.css. Files touched here: HomeServices.astro, global.css.
+- Home trust band variant e (brand band with reviews button and emergency number) added in this build.

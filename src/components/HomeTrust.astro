@@ -1,5 +1,5 @@
 ---
-import { vh, vgClass, COPY } from '../data/site';
+import { vh, vgClass, COPY, BIZ } from '../data/site';
 import Vsw from './Vsw.astro';
 const items = COPY.trust.items;
 const stat = COPY.trust.stat;
@@ -9,5 +9,9 @@ const stat = COPY.trust.stat;
   <div class="variant" data-v="b" hidden={vh('trust', 'b')}><section class="trust tintb"><div class="wrap">{items.map(([b, s]) => <div><b>{b}</b><span>{s}</span></div>)}</div></section></div>
   <div class="variant" data-v="c" hidden={vh('trust', 'c')}><section class="trust line"><div class="wrap">{items.map(([b, s]) => <div><b>{b}</b><span>{s}</span></div>)}</div></section></div>
   <div class="variant" data-v="d" hidden={vh('trust', 'd')}><section class="trust stat"><div class="wrap">{stat.map(([b, s]) => <div><b>{b}</b><span>{s}</span></div>)}</div></section></div>
-  <Vsw group="trust" labels={['Ruled columns on white', 'Tinted band', 'Compact single line', 'Large figures']} />
+  <div class="variant" data-v="e" hidden={vh('trust', 'e')}><section class="trust band"><div class="wrap">
+    <div><b>{COPY.trust.band.reviews}</b><a class="btn" href={BIZ.feedback}>{COPY.trust.band.reviewsBtn}</a></div>
+    <div><b>{COPY.trust.band.emergency}</b><a class="tb" href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></div>
+  </div></section></div>
+  <Vsw group="trust" labels={['Ruled columns on white', 'Tinted band', 'Compact single line', 'Large figures', 'Brand band: reviews and emergency number']} />
 </div>

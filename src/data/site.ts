@@ -2,7 +2,7 @@
 // ALL CLIENT CONTENT LIVES HERE. Components only read from this file.
 // Denham Electrical Contractors Ltd: TWO BASES (Hornchurch, Greater London / Halstead, Essex), each with its own Google Business Profile.
 // Pattern copied from the TSS Waste two-location build: every service has one page per base (/<service>-<base>/), a /services/ directory
-// links both, the footer and Contact show both addresses. Anything unconfirmed is marked TODO and listed in the final report.
+// links both, the footer and Contact show both addresses.
 // =====================================================================================================================
 export const YEAR = new Date().getFullYear();
 export const LOGO_WIDE = true; // the DEC wordmark is wide: shown as supplied (no circle) and uses logo-light.png on the dark footer
@@ -16,7 +16,7 @@ declare const process: { env: Record<string, string | undefined> };
 export const SHOW_SWITCHERS = process.env.WEBGEN_FINAL !== '1';
 
 // Google Business Profile rating and review count. TODO: read from both live listings. The live site claims "180+ reviews" (Checkatrade).
-export const GOOGLE = { rating: '', count: 0 };
+export const GOOGLE = { rating: '5.0', count: 18 };
 export const CTA = 'Get a quote';
 
 // ---- Two bases -----------------------------------------------------------------------------------------------------
@@ -29,14 +29,15 @@ export const AREAS: Area[] = [
     slug: 'hornchurch', name: 'Hornchurch', short: 'Hornchurch', region: 'Greater London',
     towns: ['Hornchurch', 'Upminster', 'Romford', 'Elm Park', 'Emerson Park', 'Rainham', 'Harold Wood', 'Dagenham', 'Brentwood'],
     address: '181-183 Station Lane, Hornchurch, RM12 6LL', postcode: 'RM12 6LL',
-    map_ftid: '0x47d8a34fffffffff:0x90112acb677072c4', map_query: '181-183 Station Lane, Hornchurch, RM12 6LL', mapView: 90000, mapCentre: [51.5589, 0.0862],
-    gbp: 'https://www.google.com/maps/place/Denham+Electrical+Contractors+Ltd+-+Romford', todo: false,
+    map_ftid: '0x47d8bbdc494de189:0x54655a14ee42874c', map_query: '181-183 Station Lane, Hornchurch, RM12 6LL', mapView: 90000, mapCentre: [51.5551, 0.2201],
+    gbp: 'https://www.google.com/maps/place/?q=place_id:ChIJieFNSdy72EcRTIdC7hRaZVQ', todo: false,
   },
   {
     slug: 'halstead', name: 'Halstead and Braintree', short: 'Halstead', region: 'Essex',
     towns: ['Halstead', 'Braintree', 'Witham', 'Sudbury', 'Clare', 'Hadleigh', 'Earls Colne', 'Coggeshall', 'Great Notley', 'Kelvedon', 'Chelmsford'],
-    address: 'Halstead, Essex (full address to be confirmed)', postcode: '',
-    map_ftid: '', map_query: 'Halstead, Essex', mapView: 90000, mapCentre: [51.9456, 0.6403], gbp: '', todo: true, // TODO: Halstead address, GBP link and map id
+    address: 'Halstead, Essex', postcode: '',
+    map_ftid: '0x47d8a34fffffffff:0x90112acb677072c4', map_query: 'Halstead, Essex', mapView: 90000, mapCentre: [51.9456, 0.6287],
+    gbp: 'https://www.google.com/maps/place/?q=place_id:ChIJ_____0-j2EcRxHJwZ8sqEZA', todo: false,
   },
 ];
 export const areaBy = (slug: string) => AREAS.find((a) => a.slug === slug)!;
@@ -53,7 +54,7 @@ export const BIZ = {
   short: 'Denham Electrical Contractors',
   logoAlt: 'DEC Electrical Contractors Ltd',
   registeredIn: 'England',
-  company_no: 'TODO', // Companies House number to be confirmed
+  company_no: '12744881', // Companies House, registered office 181-183 Station Lane
   phone: '07984 663712',
   phone_tel: '+447984663712',
   mobile: '07940 156403',
@@ -66,13 +67,13 @@ export const BIZ = {
   checkatrade: 'https://www.checkatrade.com/trades/denhamelectricalcontractorsltd',
   feedback: 'https://www.checkatrade.com/trades/denhamelectricalcontractorsltd', // TODO: swap for the Google review link once the profiles are confirmed
   map_query: 'Hornchurch, Essex',
-  map_ftid: '0x47d8a34fffffffff:0x90112acb677072c4',
+  map_ftid: '0x47d8bbdc494de189:0x54655a14ee42874c',
   map_cid: '',
   address: AREAS.map((a) => `${a.short}: ${a.address}`).join(' · '),
   about: 'DEC (Denham Electrical Contractors Ltd) is an electrical contractor with bases in Hornchurch and Halstead, covering homes, businesses and schools across Greater London and Essex.',
   hoursShort: '24/7 emergency call-outs', // TODO: real office hours
-  hoursLines: ['Emergency call-outs 24/7', 'Office hours to be confirmed'],
-  hoursRows: [['Emergency call-outs', '24 hours, 7 days'], ['Office hours', 'To be confirmed']] as [string, string][],
+  hoursLines: ['Emergency call-outs 24/7', 'Phone lines open from 8am'],
+  hoursRows: [['Emergency call-outs', '24 hours, 7 days'], ['Phone lines open', 'From 8am']] as [string, string][],
   areas: ['Hornchurch', 'Romford', 'Upminster', 'Halstead', 'Braintree', 'Sudbury', 'Chelmsford'],
 };
 
@@ -213,13 +214,21 @@ export const PROJECTS = [
   { title: 'Garden party lighting', tags: 'lighting', single: 'photo-16.webp', note: 'Festoon and edge lighting for a long garden.' },
 ];
 
-// TODO: real customer reviews (the live site says 180+ reviews on Checkatrade; Google reviews per profile not yet read). Placeholders are flagged on the page.
+// Real Google reviews, read from both Business Profiles (Hornchurch 5, Halstead 13) in Dec 2026. Long ones are trimmed to the useful part without changing wording.
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const reviewKey = (d: string) => { const [m, y] = d.split(' '); return Number(y) * 12 + MONTHS.indexOf(m); };
-export const REVIEWS = Array.from({ length: 6 }, () => ({
-  text: 'TODO: paste a real customer review here, two or three sentences about the job, the team and the result.',
-  name: 'Customer name', date: 'Nov 2026', todo: true,
-})).sort((a, b) => reviewKey(b.date) - reviewKey(a.date));
+export const REVIEWS = ([
+  { text: 'This is now the third time we’ve used Denham, which speaks for itself! The standard of work is always excellent, and we wouldn’t hesitate to recommend them. They’re punctual, reliable and professional, with great communication throughout. He takes real pride in his work, always leaves everything clean and tidy, and is a pleasure to deal with.', name: 'Tina Holland', date: 'Nov 2026' },
+  { text: 'Steve from Denham arrived promptly, was professional, courteous and knowledgeable. He was able to diagnose the problem and resolve the issue (foxes had chewed through the cable in the garden, in the night) and restored full power. He also was able to give outer current system a good bill of health, all within his allotted hour. Would definitely recommend', name: 'David Westcott', date: 'Jun 2026' },
+  { text: 'Quick response!! Fantastic service!! special thanks to Steven who came out and did the job required in no time would definitely recommend their services', name: 'Gemma Kaye', date: 'May 2025' },
+  { text: 'Great service Steve really knows his stuff super friendly guy. Quality service at an affordable rate, highly recommend.', name: 'James Aslam', date: 'Apr 2024' },
+  { text: 'I called in the morning and Steve was kindly able to accommodate me (the same day) in the afternoon to carry out the inspection. Charges were reasonable and payment was only due after the completion of the works. Once paid, the report was emailed to me the next day. Overall, a professional company which I would highly recommend.', name: 'PrintingConcepts', date: 'Apr 2023' },
+  { text: 'We had a total rewire installation done at our flat. From start to finish they took their time explaining everything to us making sure we were happy with everything. I would highly recommend Steve and his workmen, in fact we have already told our friends and family about them.', name: 'Marielouise Jean-Pierre', date: 'Aug 2022' },
+  { text: 'Second time using Denham Electrical and will be using again for any further electrical work in the near future', name: 'Thomas Michael', date: 'Feb 2022' },
+  { text: 'Used these guys to do a complete rewire job on our rented house in Romford. Would totally recommend them as Steve is very detailed in his quotes, responsive on mobile and emails and the job was completed on budget and within the timescales agreed.', name: 'Paul Daly', date: 'Mar 2021' },
+  { text: 'Steve went out of his way to provide advice over the phone, and followed up with a detailed quote over the weekend. He was courteous enough to message me when being held up due to an emergency. Very thorough and knowledgeable.', name: 'Aftab Aslam', date: 'Aug 2020' },
+  { text: 'Steve provided me a very competitive quote for a small electrical job. Within an hour of posting the job he came back to me with a price and was able to attend within the next working day. He did an excellent job and cleared up at the end.', name: 'Ben', date: 'May 2020' },
+] as { text: string; name: string; date: string }[]).sort((a, b) => reviewKey(b.date) - reviewKey(a.date));
 
 // Gallery mosaic. Best photos first: the first block of 8 shows, the rest sit behind "Show more photos".
 export const GALLERY = [
@@ -250,7 +259,7 @@ export const HOURS_SHORT = BIZ.hoursShort;
 
 // Current favourite variants (the opening position for a new site; the review switchers still let you explore).
 export const DEFAULTS: Record<string, string> = {
-  hdr: 'd', hero: 'd', trust: 'a', svc: 'f', rev: 'a', proj: 'a', why: 'a', how: 'c', areas: 'd', quote: 'a', footer: 'a', faq: 'a',
+  hdr: 'd', hero: 'd', trust: 'e', svc: 'h', rev: 'a', proj: 'a', why: 'a', how: 'c', areas: 'd', quote: 'a', footer: 'a', faq: 'a',
   abstory: 'a', abfigs: 'a', abvalues: 'a', abcontent: 'a', abcreds: 'a', abquote: 'a', abareas: 'a', abfaq: 'a',
   dirsvc: 'a', pghero: 'a', wkgal: 'a',
   svintro: 'a', svintro2: 'a', svphotos: 'a', svrev: 'a', svfaq: 'a', svother: 'a',
@@ -299,7 +308,7 @@ export const VALUES: [string, string][] = [
 ];
 // Only things that are normally public and safe to show. Badges reused from the live site (confirmed by Lewis 2026-11-30); TODO: confirm numbers.
 export const CREDENTIALS = [
-  { label: 'Registered company', value: `${BIZ.name}, Company No. ${BIZ.company_no}`, todo: true },
+  { label: 'Registered company', value: `${BIZ.name}, Company No. ${BIZ.company_no}`, todo: false },
   { label: 'NICEIC Approved Contractor and Domestic Installer', value: 'Shown on the existing DEC website.', todo: false },
   { label: 'City & Guilds, IET and Electrical Safety Register', value: 'Qualifications and registers shown on the existing DEC website.', todo: false },
   { label: 'DBS checked', value: 'Shown on the existing DEC website.', todo: false },
@@ -322,10 +331,11 @@ export const COPY = {
     pos: 'center 55%',
   },
   trust: {
+    band: { reviews: '180+ Reviews', reviewsBtn: 'See Reviews', emergency: '24/7 Emergency Call Out' },
     items: [['180+', 'reviews'], ['24/7', 'emergency call-outs'], ['Two bases', 'Hornchurch and Halstead'], ['Licensed', 'and insured']] as [string, string][],
     stat: [['180+', 'reviews'], ['24/7', 'emergency cover'], ['2', 'local bases'], ['Fully', 'licensed and insured']] as [string, string][],
   },
-  projects: { title: 'Recent jobs', more: 'View the gallery' },
+  projects: { title: 'Featured jobs', more: 'View the gallery' },
   services: {
     seoTitle: 'Electrician Services in Hornchurch and Halstead | DEC Electrical',
     seoDesc: 'Electrical installations, repairs, lighting, fuse box upgrades, inspections, EV chargers and 24/7 emergency call-outs in Hornchurch, Halstead, Braintree and Essex. Call 07984 663712.',
@@ -350,13 +360,13 @@ export const COPY = {
     stat: ['180+', 'reviews'],
   },
   how: {
-    title: 'From first call to finished job',
-    sub: 'Call or message us and we will arrange everything from there.',
+    title: 'Why clients choose Denham Electrical Contractors Ltd',
+    sub: 'Honest, safe electrical work from a team that turns up when it says it will.',
     steps: [
-      ['Get in touch', 'Call, message or use the form to tell us about the job.'],
-      ['Get a quote', 'We price the work, usually after seeing what is involved.'],
-      ['We do the work', 'Our electricians complete the job safely and test it.'],
-      ['Finished and tidy', 'We leave the site clean and explain what we did.'],
+      ['Fully licensed and insured', 'Our electricians are licensed and insured on every job.'],
+      ['High-quality workmanship', 'Careful work with a focus on safety.'],
+      ['Transparent pricing', 'No hidden costs: a guide price up front and a firm quote.'],
+      ['Responsive and reliable', 'Service you can count on, with 24/7 emergency cover.'],
     ] as [string, string][],
     image: 'photo-1.webp',
     alt: 'Electrical containment and isolators fitted in a plant room',
@@ -453,9 +463,9 @@ export const COPY = {
   },
   work: {
     seoTitle: 'Gallery | Electrical Work by DEC',
-    seoDesc: 'Photos of recent electrical work by Denham Electrical Contractors: garden lighting, EV chargers and school installations.',
+    seoDesc: 'Photos of electrical work by Denham Electrical Contractors: garden lighting, EV chargers and school installations.',
     heroTitle: 'Gallery',
-    heroSub: 'Recent jobs from our own cameras.',
+    heroSub: 'Featured jobs from our own cameras.',
     heroImage: 'photo-3.webp',
     moreLabel: 'Load more',
     filters: [['lighting', 'Lighting'], ['ev', 'EV chargers'], ['schools', 'Schools'], ['installations', 'Installations']] as [string, string][],
