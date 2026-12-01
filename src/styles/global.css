@@ -1131,7 +1131,7 @@ body[data-header=c] .site-header .tel .ico, body[data-header=d] .site-header .te
 .legal-links{display:inline-flex;gap:8px 22px;flex-wrap:wrap}
 
 /* hero overlay: one standard dark tint, shared by the home hero and every page hero */
-html{--ov:linear-gradient(rgba(var(--deep-rgb),.78),rgba(var(--deep-rgb),.78))}
+html{--ov:linear-gradient(rgba(var(--deep-rgb),.85),rgba(var(--deep-rgb),.85))}
 /* button size (design panel): Standard, or Large */
 html[data-btn=b]{--bs:1.06;--bf:1.015}
 
@@ -1203,3 +1203,9 @@ nav>a, .dd>a{text-transform:uppercase;letter-spacing:.09em;font:500 .95rem var(-
 .trust.band .btn{background:transparent;box-shadow:inset 0 0 0 2px #fff}
 .trust.band .btn:hover{background:rgba(255,255,255,.16)}
 @media(max-width:760px){.trust.band .wrap{grid-template-columns:1fr}.trust.band .wrap>div{border-left:0;border-top:1px solid rgba(255,255,255,.35);padding:24px 0}.trust.band .wrap>div:first-child{border-top:0}}
+
+.trust.intro{background:var(--deep);color:#fff;border:0;text-align:center;padding:72px 0 76px}
+.trust.intro .wrap{display:block;max-width:1000px}
+.trust.intro h2{color:#fff;font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:26px}
+.trust.intro .btn-row{justify-content:center;margin:0 0 30px}
+.trust.intro p{color:var(--on-dark-hi);font-size:1.08rem;line-height:1.75;max-width:880px;margin:0 auto 1.2em}

@@ -13,5 +13,10 @@ const stat = COPY.trust.stat;
     <div><b>{COPY.trust.band.reviews}</b><a class="btn" href={BIZ.feedback}>{COPY.trust.band.reviewsBtn}</a></div>
     <div><b>{COPY.trust.band.emergency}</b><a class="tb" href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></div>
   </div></section></div>
-  <Vsw group="trust" labels={['Ruled columns on white', 'Tinted band', 'Compact single line', 'Large figures', 'Brand band: reviews and emergency number']} />
+  <div class="variant" data-v="f" hidden={vh('trust', 'f')}><section class="trust intro"><div class="wrap">
+    <h2>{COPY.trust.intro.title}</h2>
+    <div class="btn-row"><a class="btn" href="#quote">{COPY.trust.intro.cta}</a><a class="btn ghost-light" href="/services/">{COPY.trust.intro.more}</a></div>
+    {COPY.trust.intro.paras.map((t) => <p>{t}</p>)}
+  </div></section></div>
+  <Vsw group="trust" labels={['Ruled columns on white', 'Tinted band', 'Compact single line', 'Large figures', 'Brand band: reviews and emergency number', 'Intro text under the hero, as on the old site']} />
 </div>

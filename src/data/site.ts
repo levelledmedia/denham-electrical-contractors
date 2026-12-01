@@ -259,7 +259,7 @@ export const HOURS_SHORT = BIZ.hoursShort;
 
 // Current favourite variants (the opening position for a new site; the review switchers still let you explore).
 export const DEFAULTS: Record<string, string> = {
-  hdr: 'd', hero: 'd', trust: 'e', svc: 'h', rev: 'a', proj: 'a', why: 'a', how: 'c', areas: 'd', quote: 'a', footer: 'a', faq: 'a',
+  hdr: 'd', hero: 'd', trust: 'f', svc: 'h', rev: 'a', proj: 'a', why: 'a', how: 'c', areas: 'd', quote: 'a', footer: 'a', faq: 'a',
   abstory: 'a', abfigs: 'a', abvalues: 'a', abcontent: 'a', abcreds: 'a', abquote: 'a', abareas: 'a', abfaq: 'a',
   dirsvc: 'a', pghero: 'a', wkgal: 'a',
   svintro: 'a', svintro2: 'a', svphotos: 'a', svrev: 'a', svfaq: 'a', svother: 'a',
@@ -331,6 +331,14 @@ export const COPY = {
     pos: 'center 55%',
   },
   trust: {
+    intro: {
+      title: 'Professional and Experienced',
+      cta: 'Get a quote', more: 'View services',
+      paras: [
+        'At Denham Electrical Contractors Ltd, we pride ourselves on delivering top-quality electrical services to homes and businesses from our bases in Hornchurch and Halstead, across Greater London and Essex. With years of experience in the industry, we specialise in installations, repairs and maintenance tailored to your needs.',
+        'Whether it’s a small residential project or a large commercial job, our team is committed to safety, precision and customer satisfaction every step of the way.',
+      ],
+    },
     band: { reviews: '180+ Reviews', reviewsBtn: 'See Reviews', emergency: '24/7 Emergency Call Out' },
     items: [['180+', 'reviews'], ['24/7', 'emergency call-outs'], ['Two bases', 'Hornchurch and Halstead'], ['Licensed', 'and insured']] as [string, string][],
     stat: [['180+', 'reviews'], ['24/7', 'emergency cover'], ['2', 'local bases'], ['Fully', 'licensed and insured']] as [string, string][],
