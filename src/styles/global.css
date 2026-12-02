@@ -1320,3 +1320,24 @@ html[data-hicon=a] body[data-header=c] .site-header .tel .ico, html[data-hicon=a
 
 /* review popup: source logo and date right-aligned, as on the cards */
 #rev-dlg cite{flex-wrap:nowrap;justify-content:space-between;gap:14px}#rev-dlg cite .rsrc{margin-left:auto;white-space:nowrap;flex:none}
+
+/* ---------- mobile polish (max-width:1020px only; desktop untouched) ---------- */
+@media (max-width:1020px){
+ html[data-hicon] .site-header .mwa, html[data-hicon] .site-header .mtel .mt-ico{color:#fff}
+ html[data-hicon] .site-header .mwa{width:34px;margin-right:0}
+ html[data-hicon] .site-header .mwa+.mtel{margin-left:0}
+ html[data-hicon] .site-header .mtel{width:34px;margin-right:2px}
+ html[data-hicon=b] .site-header .mtel .mt-ico{padding:4px;width:34px;height:34px}
+ html .dd-menu, html[data-ddm=a] .dd-menu, html[data-ddm=b] .dd-menu, html[data-ddm=c] .dd-menu{min-width:0;width:100%}
+ html[data-ddm=a] .ddm-a{grid-template-columns:1fr;gap:4px}
+ .ddm-a .ddm-col+.ddm-col{margin-top:10px}
+ .ddm-row{flex-wrap:wrap;gap:8px}
+ .ddm-pills{flex-wrap:wrap}
+ .dd-menu>div{padding:0 0 0 8px}
+ .site-footer .foot-logo, body[data-logo=wide] .site-footer .foot-logo{width:58px;height:58px;margin-bottom:14px}
+ body[data-logo=wide] .site-footer .foot-logo{width:auto;height:46px}
+}
+@media (max-width:760px){
+ .creds .wrap{gap:18px 22px;padding-top:28px;padding-bottom:28px}
+ .creds img{height:44px;max-width:120px}
+}

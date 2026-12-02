@@ -23,10 +23,6 @@ jobs:
       - run: npm run build
         env:
           WEBGEN_SITE: https://decltd.uk
-      # test-only step: delete this step once decltd.uk is live
-      - run: node scripts/prefix.mjs
-        env:
-          PREVIEW_BASE: /denham-electrical-contractors
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
