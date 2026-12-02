@@ -30,8 +30,8 @@ export const AREAS: Area[] = [
     slug: 'halstead', name: 'Halstead & Braintree', short: 'Halstead', region: 'Essex',
     towns: ['Halstead', 'Braintree', 'Witham', 'Sudbury', 'Clare', 'Hadleigh', 'Earls Colne', 'Coggeshall', 'Great Notley', 'Kelvedon', 'Chelmsford'],
     address: 'Halstead, Essex', postcode: '',
-    map_ftid: '', map_query: 'Halstead, Essex', mapView: 90000, mapCentre: [51.9456, 0.6287],
-    gbp: 'https://www.google.com/maps/place/?q=place_id:ChIJ_____0-j2EcRxHJwZ8sqEZA', review: 'https://search.google.com/local/writereview?placeid=ChIJ_____0-j2EcRxHJwZ8sqEZA', todo: false, // TODO: confirm this place id against the live Halstead profile
+    map_ftid: '0x47d8a34fffffffff:0x90112acb677072c4', map_query: 'Halstead, Essex', mapView: 90000, mapCentre: [51.9456, 0.6287],
+    gbp: 'https://www.google.com/maps/place/?q=place_id:ChIJ_____0-j2EcRxHJwZ8sqEZA', review: 'https://search.google.com/local/writereview?placeid=ChIJ_____0-j2EcRxHJwZ8sqEZA', todo: false,
   },
   {
     slug: 'hornchurch', name: 'Hornchurch & Havering', short: 'Hornchurch', region: 'Greater London',
@@ -209,14 +209,15 @@ const EXTRA: Record<string, { more: string; faq: [string, string][] }> = {
   'ev-charger-installation': { more: 'Tell us which car you drive and where you would like the charger, and we will advise on the right charger for your car and your supply.', faq: [['Can you advise which charger to buy?', 'Yes. We advise on the right charger for your car and your supply.'], ['Can you install a charger at a business?', 'Yes. We fit commercial and workplace charge points as well as home chargers.']] },
   'emergency-electrician': { more: 'If you are not sure whether it counts as an emergency, call and describe what is happening. We will tell you whether it needs a call-out now or can wait for a booked visit.', faq: [['Will you make it safe if you cannot fix it straight away?', 'Yes. We offer safe isolation until a full repair can be made.'], ['Do you attend businesses and schools as well as homes?', 'Yes. Our emergency number is answered 24/7 and we cover homes, businesses and schools.']] },
 };
+const pr = (t: string) => t.replace(/ & /g, ' and ');
 export const PAGES: Service[] = AREAS.flatMap((a) => SERVICES.map((s) => ({
   ...s,
   slug: `${s.slug}-${a.slug}`, base: s.slug, area: a.slug,
-  short: fill(s.short, a), introTitle: s.introTitle ? fill(s.introTitle, a) : undefined, intro: fill(s.intro, a),
+  short: fill(s.short, a), introTitle: s.introTitle ? fill(s.introTitle, a) : undefined, intro: pr(fill(s.intro, a)),
   h1: fill(s.h1, a), seoTitle: fill(s.seoTitle, a), metaDesc: fill(s.metaDesc, a), h2b: fill(s.h2b, a),
-  body: (s.body ?? []).map((m) => fill(m, a)),
-  more: [s.more[0], EXTRA[s.slug].more, ...s.more.slice(1)].map((m) => fill(m, a)).concat([`This page is part of our [electricians in ${a.name}](/electricians-${a.slug}/) service.`]),
-  faq: [...s.faq.slice(0, -1), ...EXTRA[s.slug].faq, s.faq[s.faq.length - 1]].map(([q, an]) => [fill(q, a), fill(an, a)] as [string, string]),
+  body: (s.body ?? []).map((m) => pr(fill(m, a))),
+  more: [s.more[0], EXTRA[s.slug].more, ...s.more.slice(1)].map((m) => pr(fill(m, a))).concat([`This page is part of our [electricians in ${a.name}](/electricians-${a.slug}/) service.`].map(pr)),
+  faq: [...s.faq.slice(0, -1), ...EXTRA[s.slug].faq, s.faq[s.faq.length - 1]].map(([q, an]) => [pr(fill(q, a)), pr(fill(an, a))] as [string, string]),
   related: (s.related ?? []).map((r) => `${r}-${a.slug}`),
 })));
 // Base service (no area) links to its entry on the /services/ directory; a generated page links to itself.
@@ -233,7 +234,7 @@ export const hubFaqs = (a: Area): [string, string][] => [
   ['Do you take small jobs?', 'Yes. We take everything from a quick repair to a full installation.'],
   ['Do you work for businesses and schools?', 'Yes. We work for homes and businesses, and for schools: installation, reactive and planned maintenance and safety compliance works.'],
   ['Are your electricians licensed and insured?', 'Yes. Our electricians are fully licensed and insured.'],
-  ['How much do your services cost?', 'Our price guide starts from £75 for a safety inspection, £250 for a fuse box upgrade, £50 per unit for lighting, £1,500 for a rewire and £300 for smart home set-up. Final costs depend on the project.'],
+  ['How much do your services cost?', 'Guide prices start from £75 for a safety inspection, £250 for a fuse box upgrade, £50 per unit for lighting, £1,500 for a rewire and £300 for smart home set-up. Final costs depend on the project.'],
   ['What kind of work do you do?', 'Installations and rewires, repairs and fault finding, lighting, fuse box upgrades, safety inspections, EV chargers and emergency call-outs, for homes, businesses and schools.'],
 ];
 
@@ -251,7 +252,7 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const reviewKey = (d: string) => { const [m, y] = d.split(' '); return Number(y) * 12 + MONTHS.indexOf(m); };
 export const REVIEWS = ([
   { src: 'google', text: 'This is now the third time we’ve used Denham, which speaks for itself! The standard of work is always excellent, and we wouldn’t hesitate to recommend them. They’re punctual, reliable and professional, with great communication throughout. He takes real pride in his work, always leaves everything clean and tidy, and is a pleasure to deal with.', name: 'Tina Holland', date: 'Nov 2026' },
-  { text: 'Steve from Denham arrived promptly, was professional, courteous and knowledgeable. He was able to diagnose the problem and resolve the issue (foxes had chewed through the cable in the garden, in the night) and restored full power. He also was able to give outer current system a good bill of health, all within his allotted hour. Would definitely recommend', name: 'David Westcott', date: 'Jun 2026' },
+  { text: 'Steve from Denham arrived promptly, was professional, courteous and knowledgeable. He was able to diagnose the problem and resolve the issue (foxes had chewed through the cable in the garden, in the night) and restored full power. He also was able to give our current system a good bill of health, all within his allotted hour. Would definitely recommend', name: 'David Westcott', date: 'Jun 2026' },
   { text: 'Quick response!! Fantastic service!! special thanks to Steven who came out and did the job required in no time would definitely recommend their services', name: 'Gemma Kaye', date: 'May 2025' },
   { text: 'I called in the morning and Steve was kindly able to accommodate me (the same day) in the afternoon to carry out the inspection. Charges were reasonable and payment was only due after the completion of the works. Once paid, the report was emailed to me the next day. Overall, a professional company which I would highly recommend.', name: 'PrintingConcepts', date: 'Apr 2023' },
   { text: 'We had a total rewire installation done at our flat. From start to finish they took their time explaining everything to us making sure we were happy with everything. I would highly recommend Steve and his workmen, in fact we have already told our friends and family about them.', name: 'Marielouise Jean-Pierre', date: 'Aug 2022' },
@@ -340,9 +341,9 @@ export const vgClass = (g: string, extra = '') => ['vgroup', extra, FLIPS[g] ? '
 // ---- About / Contact content. TODO items need real information from the client.
 export const VALUES: [string, string][] = [
   ['Safety first', 'High-quality workmanship with a focus on safety on every job.'],
-  ['Clear pricing', 'A price guide on the site and a firm quote once we have seen the job.'],
+  ['Clear pricing', 'No hidden costs, and a firm quote once we have seen the job.'],
   ['Always reachable', 'Emergency call-outs are answered 24/7 on 07984 663712.'],
-  ['Homes, business and schools', 'The same careful approach for a kitchen, a shop or a classroom.'],
+  ['Homes, businesses and schools', 'The same careful approach for a kitchen, a shop or a classroom.'],
   ['Two local bases', 'Halstead and Hornchurch, so we are close to the job.'],
   ['Tidy work', 'We leave the site clean and explain what we have done.'],
 ];
@@ -386,7 +387,7 @@ export const COPY = {
   projects: { title: 'Featured jobs', more: 'View the gallery' },
   services: {
     seoTitle: 'Electrician Services in Essex & Greater London | DEC Electrical',
-    seoDesc: 'Electrical installations, repairs, lighting, fuse box upgrades, inspections, EV chargers and 24/7 emergency call-outs in Halstead, Braintree, Hornchurch and Essex. Call 07984 663712.',
+    seoDesc: 'Installations, repairs, lighting, fuse box upgrades, inspections, EV chargers and 24/7 emergency call-outs in Essex and Greater London. Call 07984 663712.',
     heroTitle: 'Our services',
     heroSub: 'Skilled electricians for homes, businesses and schools, from our bases in Halstead and Hornchurch.',
     heroImage: 'hero.webp',
@@ -404,7 +405,7 @@ export const COPY = {
     items: [
       ['Fully licensed and insured', 'Our electricians are licensed and insured on every job.'],
       ['Quality workmanship', 'Careful work with a focus on safety.'],
-      ['Transparent pricing', 'No hidden costs: a guide price up front and a firm quote.'],
+      ['Transparent pricing', 'No hidden costs: a clear, firm quote before any work starts.'],
       ['Responsive and reliable', 'Service you can count on, with 24/7 emergency cover.'],
     ] as [string, string][],
     image: 'cutout.webp',
@@ -426,7 +427,7 @@ export const COPY = {
   areas: {
     title: 'Areas we cover',
     callLine: 'Not sure we cover you? Call 07984 663712 and we will tell you.',
-    intro: 'We work from [Halstead & Braintree](/electricians-halstead/) in Essex and from [Hornchurch & Havering](/electricians-hornchurch/) in Greater London.',
+    intro: 'We work from [Halstead and Braintree](/electricians-halstead/) in Essex and from [Hornchurch and Havering](/electricians-hornchurch/) in Greater London.',
     image: 'photo-2.webp',
   },
   quote: {
@@ -439,8 +440,8 @@ export const COPY = {
     image: 'hero.webp',
   },
   home: {
-    seoTitle: 'Electricians in Essex & Greater London | Halstead, Braintree & Hornchurch | DEC',
-    seoDesc: 'Denham Electrical Contractors: electricians in Halstead, Braintree and Hornchurch for installations, repairs, EV chargers, lighting and 24/7 emergency call-outs. Call 07984 663712.',
+    seoTitle: 'Electricians in Essex & Greater London | Halstead & Hornchurch | DEC',
+    seoDesc: 'Electricians in Halstead, Braintree and Hornchurch: installations, repairs, EV chargers, lighting and 24/7 emergency call-outs. Call 07984 663712.',
     faqTitle: 'Questions and answers',
     faqs: [
       ['Who is Denham Electrical Contractors?', 'Denham Electrical Contractors Ltd, known as DEC, is an electrical contractor with bases in Halstead and Hornchurch. We work for homeowners, businesses and schools.'],
@@ -476,7 +477,7 @@ export const COPY = {
     content: [
       'We install, repair and maintain electrics: rewires, new circuits, lighting, fuse box upgrades, EV chargers, smart home systems and safety inspections.',
       'Our electricians are fully licensed and insured, and we are DBS checked. Our work comes with a focus on safety and quality, and our customers have left us over 180 reviews.',
-      'Pricing is transparent, with no hidden costs. There is a guide price on the services page, and final costs depend on the project, so we give you a tailored quote.',
+      'Pricing is transparent, with no hidden costs. Final costs depend on the project, so we give you a tailored quote.',
       'We also look after schools, from installation to reactive and planned maintenance and safety compliance works.',
       'Call 07984 663712 any time for emergencies, or send us the details for a free quote.',
     ],
@@ -534,7 +535,7 @@ export const COPY = {
   hub: {
     title: 'Electricians in {area}',
     seoTitle: 'Electricians in {area} | DEC Electrical',
-    seoDesc: 'Local electricians in {area}, {region}: installations, repairs, lighting, fuse box upgrades, inspections, EV chargers and 24/7 emergency call-outs. Call 07984 663712.',
+    seoDesc: 'Local electricians in {area}: installations, repairs, lighting, fuse boxes, inspections, EV chargers and 24/7 emergency call-outs. Call 07984 663712.',
     sub: 'Homes, businesses and schools in {area} and the towns around it.',
     servicesTitle: 'Electrical services in {area}',
     servicesLead: 'Choose a service to see what we do and what it costs in {area}.',

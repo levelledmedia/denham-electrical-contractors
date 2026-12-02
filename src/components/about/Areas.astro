@@ -1,20 +1,20 @@
 ---
 import Vsw from '../Vsw.astro';
-import { BIZ, vh, vgClass, COPY } from '../../data/site';
+import { BIZ, vh, vgClass, COPY, rich } from '../../data/site';
 const abg = `--abg:url('/images/${COPY.areas.image}')`;
 const intro = COPY.areas.intro;
 ---
 <div class={vgClass('abareas')} data-vgroup="abareas">
   <div class="variant" data-v="a" hidden={vh('abareas', 'a')}>
     <section class="areas-band" style={abg}><div class="wrap">
-      <div class="ahead"><div><h2>{COPY.about.areasTitle}</h2></div><p>{intro}</p></div>
+      <div class="ahead"><div><h2>{COPY.about.areasTitle}</h2></div><p set:html={rich(intro)} /></div>
       <div class="area-strip">{BIZ.areas.map((a) => <span>{a}</span>)}</div>
       <p class="aphone">{COPY.areas.callLine}<a href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></p>
     </div></section>
   </div>
   <div class="variant" data-v="b" hidden={vh('abareas', 'b')}>
     <section class="aac"><div class="wrap">
-      <h2>{COPY.about.areasTitle}</h2><p>{intro}</p>
+      <h2>{COPY.about.areasTitle}</h2><p set:html={rich(intro)} />
       <div class="pills">{BIZ.areas.map((a) => <span>{a}</span>)}</div>
       <p style="margin:0">{COPY.areas.callLine} <a class="link" href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></p>
     </div></section>

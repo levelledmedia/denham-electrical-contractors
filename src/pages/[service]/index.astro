@@ -31,14 +31,14 @@ const other = AREAS.find((a) => a.slug !== area.slug)!;
 // The town hub is built like a service page (same intro, photos, reviews, FAQ). Its service list is a plain link list in the side panel, not a paragraph of links and not cards.
 const hubPage = hub ? {
   name: `Electricians in ${hub.name}`, img: 'photo-2.webp', area: hub.slug,
-  short: fill(H.sub, hub), introTitle: `Local electricians in ${hub.short}`,
-  intro: `DEC is an electrical contractor with a base in ${hub.name}. We work for homeowners, businesses and schools across ${hub.towns.slice(0, 5).join(', ')} and the towns around them.`,
+  short: fill(H.sub, hub).replace(/ & /g, ' and '), introTitle: `Local electricians in ${hub.short}`,
+  intro: `DEC is an electrical contractor with a base in ${hub.short}. We work for homeowners, businesses and schools across ${hub.towns.slice(0, 5).join(', ')} and the towns around them.`,
   h2b: `Electrical work for homes, businesses and schools in ${hub.short}`,
   more: [`From new circuits, rewires and fuse box upgrades to lighting, EV chargers and safety inspections, our electricians cover the full range of electrical work around ${hub.towns.slice(0, 3).join(', ')} and further afield.`, `Faults and power cuts cannot always wait, so our emergency number is answered 24/7. For anything else, tell us what you need and where, and we will come back with a free quote.`],
   body: [`Whether you need a quick repair or a full electrical installation, we are here to help. Call ${BIZ.phone} or send us the details and we will come back with a free, tailored quote.`],
   panelTitle: `Our services in ${hub.short}`,
   includes: mine.map((p) => ({ t: p.name, href: svcPath(p) })), photos: ['photo-3.webp', 'photo-5.webp', 'photo-15.webp'],
-  faq: hubFaqs(hub), related: [],
+  faq: hubFaqs(hub).map(([q, an]) => [q.replace(/ & /g, ' and '), an.replace(/ & /g, ' and ')] as [string, string]), related: [],
 } : null;
 const s = svcPage ?? hubPage!;
 const rel = svcPage ? (svcPage.related ?? []).map((k: string) => PAGES.find((r) => r.slug === k)).filter(Boolean) as typeof PAGES : mine;
@@ -52,6 +52,7 @@ const faqHead = svcPage ? `Your questions about ${svcPage.name} in ${area.short}
   <PageHero title={h1} sub={s.short} img={s.img} crumbs={crumbs} />
   <SvcIntro s={s} />
   <SvcPhotos s={s} />
+  {hub && <HomeCreds />}
   <SvcMore s={s} />
   {hub && <HubCover a={hub} />}
   {svcPage && <HomeCreds />}
