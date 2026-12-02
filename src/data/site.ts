@@ -242,24 +242,20 @@ export const REVIEWS = ([
   { src: 'google', text: 'This is now the third time we’ve used Denham, which speaks for itself! The standard of work is always excellent, and we wouldn’t hesitate to recommend them. They’re punctual, reliable and professional, with great communication throughout. He takes real pride in his work, always leaves everything clean and tidy, and is a pleasure to deal with.', name: 'Tina Holland', date: 'Nov 2026' },
   { text: 'Steve from Denham arrived promptly, was professional, courteous and knowledgeable. He was able to diagnose the problem and resolve the issue (foxes had chewed through the cable in the garden, in the night) and restored full power. He also was able to give outer current system a good bill of health, all within his allotted hour. Would definitely recommend', name: 'David Westcott', date: 'Jun 2026' },
   { text: 'Quick response!! Fantastic service!! special thanks to Steven who came out and did the job required in no time would definitely recommend their services', name: 'Gemma Kaye', date: 'May 2025' },
-  { text: 'Great service Steve really knows his stuff super friendly guy. Quality service at an affordable rate, highly recommend.', name: 'James Aslam', date: 'Apr 2024' },
   { text: 'I called in the morning and Steve was kindly able to accommodate me (the same day) in the afternoon to carry out the inspection. Charges were reasonable and payment was only due after the completion of the works. Once paid, the report was emailed to me the next day. Overall, a professional company which I would highly recommend.', name: 'PrintingConcepts', date: 'Apr 2023' },
   { text: 'We had a total rewire installation done at our flat. From start to finish they took their time explaining everything to us making sure we were happy with everything. I would highly recommend Steve and his workmen, in fact we have already told our friends and family about them.', name: 'Marielouise Jean-Pierre', date: 'Aug 2022' },
-  { text: 'Second time using Denham Electrical and will be using again for any further electrical work in the near future', name: 'Thomas Michael', date: 'Feb 2022' },
   { text: 'Used these guys to do a complete rewire job on our rented house in Romford. Would totally recommend them as Steve is very detailed in his quotes, responsive on mobile and emails and the job was completed on budget and within the timescales agreed.', name: 'Paul Daly', date: 'Mar 2021' },
   { text: 'Steve went out of his way to provide advice over the phone, and followed up with a detailed quote over the weekend. He was courteous enough to message me when being held up due to an emergency. Very thorough and knowledgeable.', name: 'Aftab Aslam', date: 'Aug 2020' },
   { text: 'Steve provided me a very competitive quote for a small electrical job. Within an hour of posting the job he came back to me with a price and was able to attend within the next working day. He did an excellent job and cleared up at the end.', name: 'Ben', date: 'May 2020' },
-  // Checkatrade: the ten most recent reviews not already shown from Google, copied word for word from the public profile (Dec 2026). Two Checkatrade reviews (Nov and Jun 2026) are the same ones as the Google reviews above, so they are not repeated.
-  { src: 'checkatrade', text: 'Steve was very helpful explained everything so we knew what was happening', name: 'Customer', date: 'Nov 2026' },
-  { src: 'checkatrade', text: 'Steve was really good sorted everything for us', name: 'Linda J', date: 'Nov 2026' },
+  // Checkatrade: eight recent, positive reviews with substance, copied word for word from the public profile (Dec 2026). Reviews also on Google, and very short ones, are left out.
   { src: 'checkatrade', text: 'Very professional and efficient. Finished the job early and cleared everything up. Friendly interactions. Will use again.', name: 'Customer', date: 'Sep 2026' },
-  { src: 'checkatrade', text: 'Very professional', name: 'Ian R', date: 'Aug 2026' },
   { src: 'checkatrade', text: 'Very good service and communication from Steve in providing an EICR for a rental property. Looking forward to working with you again.', name: 'Doram G', date: 'Feb 2026' },
-  { src: 'checkatrade', text: 'Fast response, reasonable price, got the job done quickly and efficiently', name: 'Jackie P', date: 'Feb 2026' },
   { src: 'checkatrade', text: 'We were so grateful to Steven for coming into our nursery at such short notice to fix our smoke alarms. He was incredibly professional, efficient, and reassuring exactly what you want when it comes to safety in an early years setting. What really stood out was how kind and engaging he was with the children. It was “occupations” week at the nursery, and Steven took the time to explain what electricians do, showing the children his tools and talking about how he keeps buildings safe. The children were fascinated, and it was such a lovely real-life learning opportunity for them.', name: 'Customer', date: 'Feb 2026' },
   { src: 'checkatrade', text: 'Came the next day, very impressed with the work. Very tidy and polite and super quick! Good pricing would happily book them again for future work', name: 'Lily R', date: 'Jan 2026' },
-  { src: 'checkatrade', text: 'Came next day, great job.', name: 'Customer', date: 'Jan 2026' },
-  { src: 'checkatrade', text: 'Outstanding. Great communication, on time, competitive price, high quality work', name: 'Charlie D', date: 'Jan 2026' },
+  { src: 'checkatrade', text: 'We were really pleased with Steve’s service. He managed to fit us in on the same day, charged a very reasonable price, and he and his colleague were professional, helpful and friendly. Great service all round — highly recommended.', name: 'Customer', date: 'Dec 2025' },
+  { src: 'checkatrade', text: 'I have used Denham Electrical Contactors a few times now and I can honestly say that they are very good at what they do. They are very professional, friendly, with very good communication and reasonably priced. I would recommend them to anybody.', name: 'Customer', date: 'Dec 2025' },
+  { src: 'checkatrade', text: 'Amazing company. They came to do the work on the same day that I’d posted the job and were friendly, efficient and helpful. Definitely will use Denham Electrical Contractors again when we need work done! Thank you!', name: 'Brenna', date: 'Dec 2025' },
+  { src: 'checkatrade', text: 'Immediate response to call and booked in for following morning. Pricing and planned action very clear. Polite, knowledgeable and effectively resolved issue. Would use again.', name: 'Customer', date: 'Dec 2025' },
 ] as { text: string; name: string; date: string; src?: string }[]).sort((a, b) => reviewKey(b.date) - reviewKey(a.date));
 
 // Gallery mosaic. Best photos first: the first block of 8 shows, the rest sit behind "Show more photos".
@@ -384,6 +380,7 @@ export const COPY = {
     heroSub: 'Skilled electricians for homes, businesses and schools, from our bases in Halstead and Hornchurch.',
     heroImage: 'hero.webp',
     dirTitle: 'Electrical services',
+    hubBlurb: 'Start here for our local electricians in Halstead & Braintree and in Hornchurch & Havering.',
     dirBlurb: 'Skilled electricians for homes, businesses and schools. Pick a service and your area to see the details for your town.',
     dirImage: 'photo-1.webp',
     title: 'What we do',
@@ -448,7 +445,7 @@ export const COPY = {
     seoTitle: 'About DEC | Electricians in Halstead & Hornchurch',
     seoDesc: 'About Denham Electrical Contractors Ltd: electricians based in Halstead and Hornchurch.',
     heroTitle: 'About DEC',
-    heroSub: 'Denham Electrical Contractors Ltd delivers top-quality electrical services to homes, businesses and schools from our bases in Halstead and Hornchurch, with a focus on safety, precision and customer satisfaction.',
+    heroSub: '',
     heroImage: 'photo-3.webp',
     storyTitle: 'The team behind DEC',
     paras: [

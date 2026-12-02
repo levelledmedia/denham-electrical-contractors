@@ -9,8 +9,11 @@ const C = COPY.services;
     <section class="section"><div class="wrap dk">
       <div class="dk-side"><h2>{C.dirTitle}</h2><p>{C.dirBlurb}</p>
         <div class="dk-pic"><img src={`/images/${C.dirImage}`} alt="Electrical installation work by DEC" loading="lazy" /></div>
-        <ul class="lpills">{AREAS.map((a) => <li><a href={hubPath(a)}>Electricians in {a.short}</a></li>)}</ul></div>
-      <div class="dk-rows">{SERVICES.map((s) => (
+</div>
+      <div class="dk-rows">
+        <div class="dk-row" id="electricians"><div><h3>Electricians</h3><p>{C.hubBlurb}</p></div>
+          <ul class="lpills">{AREAS.map((a) => <li><a href={hubPath(a)}>{a.short}</a></li>)}</ul></div>
+        {SERVICES.map((s) => (
         <div class="dk-row" id={s.slug}><div><h3>{s.name}</h3><p>{s.short}</p></div>
           <ul class="lpills">{AREAS.map((a) => <li><a href={pagePath(s, a)}>{a.short}</a></li>)}</ul></div>
       ))}</div>
@@ -18,7 +21,13 @@ const C = COPY.services;
   </div>
 
   <div class="variant" data-v="b" hidden={vh('dirsvc', 'b')}>
-    <section class="section"><div class="wrap"><div class="ds-list">{SERVICES.map((s) => (
+    <section class="section"><div class="wrap"><div class="ds-list">
+      <div class="ds-row ds-thumb" id="b-electricians">
+        <img src={`/images/${C.dirImage}`} alt="" loading="lazy" />
+        <div><h3>Electricians</h3><p>{C.hubBlurb}</p></div>
+        <ul class="lpills">{AREAS.map((a) => <li><a href={hubPath(a)}>{a.short}</a></li>)}</ul>
+      </div>
+      {SERVICES.map((s) => (
       <div class="ds-row ds-thumb" id={`b-${s.slug}`}>
         <img src={`/images/${s.img}`} alt="" loading="lazy" />
         <div><h3>{s.name}</h3><p>{s.short}</p></div>
@@ -31,6 +40,7 @@ const C = COPY.services;
     <section class="section"><div class="wrap">
       <div class="dk-matrix">
         <div class="dkm-h"><span>Service</span>{AREAS.map((a) => <a href={hubPath(a)}>{a.name}</a>)}</div>
+        <div class="dkm-r" id="c-electricians"><span><b>Electricians</b><i>{C.hubBlurb}</i></span>{AREAS.map((a) => <a href={hubPath(a)}>Electricians in {a.short}</a>)}</div>
         {SERVICES.map((s) => (
           <div class="dkm-r" id={`c-${s.slug}`}><span><b>{s.name}</b><i>{s.short}</i></span>{AREAS.map((a) => <a href={pagePath(s, a)}>{s.name} in {a.short}</a>)}</div>
         ))}

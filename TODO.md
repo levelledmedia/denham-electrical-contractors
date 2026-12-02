@@ -8,6 +8,8 @@ Repo: levelledmedia/denham-electrical-contractors (main). Build: `npm run build`
 - After live: Search Console, submit /sitemap.xml.
 
 ## Open
+- Reviews: 8 Google + 8 Checkatrade (recent, positive, 20+ words). Anonymous Checkatrade reviews have no name available, so 'Customer'.
+- GHL phone field defaults to Thailand flag: set default country to United Kingdom in the form builder.
 - GHL form: DONE (DEC Website Form, id in site.ts, copper button, notifies steve@decltd.org only). Lewis sends the final test submission; Steve confirms receipt.
 - Verify Halstead Google place ID/address (review link unverified, map_ftid empty), opening hours, towns list (Halstead area), "180+ reviews" (Checkatrade shows 213, 9.91/10).
 - Page-by-page review with Lewis: home + gallery signed off; next: hub, service, about, contact, services, privacy.
