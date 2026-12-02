@@ -12,7 +12,7 @@ const C = COPY.services;
 </div>
       <div class="dk-rows">
                 {SERVICES.map((s) => (
-        <div class="dk-row" id={s.slug}><div><h3>{s.name}</h3><p>{s.short}</p></div>
+        <div class="dk-row" id={`a-${s.slug}`}><div><h3>{s.name}</h3><p>{s.short}</p></div>
           <ul class="lpills">{AREAS.map((a) => <li><a href={pagePath(s, a)}>{a.short}</a></li>)}</ul></div>
       ))}</div>
     </div></section>
@@ -21,7 +21,7 @@ const C = COPY.services;
   <div class="variant" data-v="b" hidden={vh('dirsvc', 'b')}>
     <section class="section"><div class="wrap"><div class="ds-list">
       {SERVICES.map((s) => (
-      <div class="ds-row ds-thumb" id={`b-${s.slug}`}>
+      <div class="ds-row ds-thumb" id={s.slug}>
         <img src={`/images/${s.img}`} alt="" loading="lazy" />
         <div><h3>{s.name}</h3><p>{s.short}</p></div>
         <ul class="lpills">{AREAS.map((a) => <li><a href={pagePath(s, a)}>{a.short}</a></li>)}</ul>

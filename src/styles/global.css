@@ -1355,3 +1355,4 @@ html[data-hicon=a] body[data-header=c] .site-header .tel .ico, html[data-hicon=a
  html body[data-header] .site-header .dd-menu a:not(.ddm-h){color:var(--ink);background:none;padding:12px 12px;font:500 .95rem var(--f-body);text-transform:none;letter-spacing:0;border-radius:calc(8px*var(--rs))}
  html body[data-header] .site-header .dd-menu a:not(.ddm-h):active{background:rgba(var(--brand-rgb),.1);color:var(--brand)}
 }
+.ds-row[id], .dk-row[id], .dkm-r[id]{scroll-margin-top:calc(var(--hdr-h) + 16px)}
