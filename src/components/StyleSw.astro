@@ -3,7 +3,7 @@
 import { FONTS, STYLE_OPTS, SHOW_SWITCHERS } from '../data/site';
 const rows: [string, string, [string, string][]][] = [
   ['font', 'Fonts', Object.entries(FONTS).map(([k, f]) => [k, f.label] as [string, string])],
-  ['corners', 'Corners', STYLE_OPTS.corners], ['mood', 'Colour mood', STYLE_OPTS.mood], ['btn', 'Button size', STYLE_OPTS.btn], ['hicon', 'Header icons', STYLE_OPTS.hicon],
+  ['corners', 'Corners', STYLE_OPTS.corners], ['mood', 'Colour mood', STYLE_OPTS.mood], ['btn', 'Button size', STYLE_OPTS.btn], ['hicon', 'Header icons', STYLE_OPTS.hicon], ['ddm', 'Services menu', STYLE_OPTS.ddm],
 ];
 ---
 {SHOW_SWITCHERS && (

@@ -8,20 +8,20 @@ const slides = REVIEWS;
   <div class="variant" data-v="a" hidden={vh('abquote', 'a')}>
     <section class="rev-r1"><div class="wrap">
       <div class="head"><div><h2>Customer reviews</h2></div></div>
-      <div class="rot" data-rot>{slides.map((r) => <div class={'rev-slide' + (r.todo ? ' todo' : '')}><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>{r.text}</blockquote><cite>{r.name}<ReviewSrc date={r.date ?? r.where} /></cite></div>)}</div>
-      <div class="rc-foot"><div class="rot-dots"></div><a class="link" href={BIZ.feedback}>Leave a review</a></div>
+      <div class="rot" data-rot>{slides.map((r) => <div class={'rev-slide' + (r.todo ? ' todo' : '')}><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>{r.text}</blockquote><cite>{r.name}<ReviewSrc date={r.date} src={r.src} /></cite></div>)}</div>
+      <div class="rc-foot"><div class="rot-dots"></div><a class="link" href={BIZ.feedback} data-review>Leave a review</a></div>
     </div></section>
   </div>
   <div class="variant" data-v="b" hidden={vh('abquote', 'b')}>
     <section class="rev-r3 bgT"><div class="wrap">
-      <div><h2>Customer reviews</h2><div class="rot-dots"></div><a class="link" href={BIZ.feedback}>Leave a review</a></div>
-      <div class="rot" data-rot>{slides.map((r) => <div class={'rev-slide' + (r.todo ? ' todo' : '')}><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>{r.text}</blockquote><cite>{r.name}<ReviewSrc date={r.date ?? r.where} /></cite></div>)}</div>
+      <div><h2>Customer reviews</h2><div class="rot-dots"></div><a class="link" href={BIZ.feedback} data-review>Leave a review</a></div>
+      <div class="rot" data-rot>{slides.map((r) => <div class={'rev-slide' + (r.todo ? ' todo' : '')}><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>{r.text}</blockquote><cite>{r.name}<ReviewSrc date={r.date} src={r.src} /></cite></div>)}</div>
     </div></section>
   </div>
   <div class="variant" data-v="c" hidden={vh('abquote', 'c')}>
     <section class="rev-r4"><div class="wrap">
-      <div class="rot" data-rot>{slides.map((r) => <div class={'rev-slide' + (r.todo ? ' todo' : '')}><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>{r.text}</blockquote><cite>{r.name}<ReviewSrc date={r.date ?? r.where} /></cite></div>)}</div>
-      <div class="rc-foot"><div class="rot-dots"></div><a class="link" href={BIZ.feedback}>Leave a review</a></div>
+      <div class="rot" data-rot>{slides.map((r) => <div class={'rev-slide' + (r.todo ? ' todo' : '')}><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>{r.text}</blockquote><cite>{r.name}<ReviewSrc date={r.date} src={r.src} /></cite></div>)}</div>
+      <div class="rc-foot"><div class="rot-dots"></div><a class="link" href={BIZ.feedback} data-review>Leave a review</a></div>
     </div></section>
   </div>
   <Vsw group="abquote" labels={['Quote in a tinted band', 'Heading and dots beside a quote panel', 'One large quote, no heading']} />

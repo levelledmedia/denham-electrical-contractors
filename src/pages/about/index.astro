@@ -1,0 +1,22 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Story from '../../components/about/Story.astro';
+import Figures from '../../components/about/Figures.astro';
+import Values from '../../components/about/Values.astro';
+import Content from '../../components/about/Content.astro';
+import Quote from '../../components/about/Quote.astro';
+import Areas from '../../components/about/Areas.astro';
+import PageHero from '../../components/PageHero.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import { COPY } from '../../data/site';
+---
+<Layout title={COPY.about.seoTitle} description={COPY.about.seoDesc} active="about">
+  <PageHero title={COPY.about.heroTitle} sub={COPY.about.heroSub} img={COPY.about.heroImage} />
+  <Story />
+  <Figures />
+  <Values />
+  <Content />
+  <Quote />
+  <Areas />
+  <FaqBlock items={COPY.about.faqs} heading={COPY.about.faqTitle} group="abfaq" />
+</Layout>

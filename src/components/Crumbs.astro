@@ -1,0 +1,9 @@
+---
+// Breadcrumb trail shown above the title inside a page hero. Items are [label, href?]; the last one has no link.
+const { items = [] } = Astro.props;
+---
+{items.length > 0 && (
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb">
+    {items.map(([label, href], i) => <>{i > 0 && <span>/</span>}{href ? <a href={href}>{label}</a> : <b>{label}</b>}</>)}
+  </div>
+)}

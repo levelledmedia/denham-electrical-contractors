@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { BIZ, SERVICES, SHOW_SWITCHERS, HOURS_SHORT, CTA, svcPath } from '../data/site';
+import { BIZ, SERVICES, AREAS, SHOW_SWITCHERS, CTA_HDR, pagePath, hubPath } from '../data/site';
 const { active = '' } = Astro.props;
 const cls = (k: string) => (k === active ? 'active' : undefined);
 ---
@@ -18,13 +18,25 @@ const cls = (k: string) => (k === active ? 'active' : undefined);
         <a href="/" class={cls('home')}>Home</a>
         <div class="dd">
           <a href="/services/" class={active === 'services' ? 'active' : ''} aria-haspopup="true">Services</a>
-          <div class="dd-menu"><div>{SERVICES.map((x) => <a href={svcPath(x)}>{x.name}</a>)}</div></div>
+          <div class="dd-menu"><div>
+            <div class="ddm ddm-a">
+              {AREAS.map((a) => <div class="ddm-col"><a class="ddm-h" href={hubPath(a)}>{a.region}</a>{SERVICES.map((x) => <a href={pagePath(x, a)}>{x.name}</a>)}</div>)}
+            </div>
+            <div class="ddm ddm-b">
+              {SERVICES.map((x) => <div class="ddm-row"><span>{x.name}</span><span class="ddm-pills">{AREAS.map((a) => <a href={pagePath(x, a)}>{a.short}</a>)}</span></div>)}
+            </div>
+            <div class="ddm ddm-c">
+              <div class="ddm-tabs" role="tablist">{AREAS.map((a, i) => <button type="button" role="tab" class={i === 0 ? 'on' : ''} data-tab={a.slug}>{a.region}</button>)}</div>
+              {AREAS.map((a, i) => <div class="ddm-pane" data-pane={a.slug} hidden={i !== 0}>{SERVICES.map((x) => <a href={pagePath(x, a)}>{x.name}</a>)}</div>)}
+            </div>
+          </div></div>
         </div>
         <a href="/gallery/" class={cls('work')}>Gallery</a>
+        <a href="/about/" class={cls('about')}>About</a>
         <a href="/contact/" class={cls('contact')}>Contact</a>
       </nav>
       <a class="tel" href={`tel:${BIZ.phone_tel}`}><i class="ico"><Icon name="phone" size={18} /></i>{BIZ.phone}</a>
-      <a class="btn" href="#quote">{CTA}</a>
+      <a class="btn" href="#quote">{CTA_HDR}</a>
       <button class="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
     </div>
   </div>

@@ -3,3 +3,4 @@
 - Lewis decisions recorded in brief.md (Services-page prices, reuse claims, no blog). NEXT: present plan, get yes, build.
 - Phase 4 build under way: repo levelledmedia/denham-electrical-contractors, Cloudflare project denham-electrical-contractors, dev server port 4331 (npm run dev in background). site.ts filled (two bases, 7 services x 2 = 14 pages), DEC palette/fonts, gallery, creds strip, footer/contact two addresses, two maps.
 - TODO: Halstead address/GBP, hours, company no, reviews, form id, redirects file, humanizer pass, verify.js, audit.
+- 2026-12-02 round: Braintree-first (slug braintree), free-quote CTA, About page restored, services menu switch (Style panel > Services menu), review location popup, steps section, footer Pages column, intro/creds/logo/phone tweaks. Old-site audit: nothing missed (no About/privacy/blog needed). OPEN: Halstead place id + address unverified, hours, GHL form id.

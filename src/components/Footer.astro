@@ -1,17 +1,17 @@
 ---
 import Vsw from './Vsw.astro';
-import { BIZ, SERVICES, SHOW_ADDRESS, YEAR, vh, vgClass, LOGO_FOOT, svcPath, ADDR_HTML } from '../data/site';
+import { BIZ, AREAS, hubPath, SERVICES, SHOW_ADDRESS, YEAR, vh, vgClass, LOGO_FOOT, svcPath, ADDR_HTML } from '../data/site';
 const about = BIZ.about;
 const legalText = `© ${YEAR} ${BIZ.name} · Registered in ${BIZ.registeredIn}, Company No. ${BIZ.company_no}`;
-const pages: [string, string][] = [['Home', '/'], ['Gallery', '/gallery/'], ['Contact', '/contact/']];
+const pages: [string, string][] = [['Home', '/'], ['Services', '/services/'], ['Gallery', '/gallery/'], ['About', '/about/'], ['Contact', '/contact/']];
 ---
 <div class={vgClass('footer')} data-vgroup="footer">
   <div class="variant" data-v="a" hidden={vh('footer', 'a')}>
     <footer class="site-footer">
       <div class="wrap cols">
         <div><img class="foot-logo" src={LOGO_FOOT} alt={BIZ.logoAlt} /><p>{about}</p><p>Company No. {BIZ.company_no}</p></div>
-        <div><h3>Services</h3><ul>{SERVICES.map((x) => <li><a href={svcPath(x)}>{x.name}</a></li>)}</ul></div>
-        <div><h3>Opening hours</h3><ul class="hours-ul">{BIZ.hoursRows.map(([d, h]) => <li><span>{d}</span><b>{h}</b></li>)}</ul></div>
+        <div><h3>Pages</h3><ul>{pages.map(([n, h]) => <li><a href={h}>{n}</a></li>)}</ul></div>
+        <div><h3>Services</h3><ul>{SERVICES.map((x) => <li><a href={svcPath(x)}>{x.name}</a></li>)}</ul><h3 class="f-sub">Areas</h3><ul>{AREAS.map((a) => <li><a href={hubPath(a)}>Electricians in {a.short}</a></li>)}</ul></div>
         <div><h3>Contact</h3>
           <ul>
             <li><a href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></li>
@@ -20,7 +20,7 @@ const pages: [string, string][] = [['Home', '/'], ['Gallery', '/gallery/'], ['Co
             <li><a href={BIZ.whatsapp}>WhatsApp us</a></li>
             <li><a href={BIZ.facebook}>Facebook</a></li>
             <li><a href={BIZ.instagram}>Instagram</a></li>
-            <li><a href={BIZ.feedback}>Leave a review</a></li>
+            <li><a href={BIZ.feedback} data-review>Leave a review</a></li>
           </ul>
           {SHOW_ADDRESS && <p class="addr"><Fragment set:html={ADDR_HTML} /></p>}
         </div>
@@ -33,8 +33,8 @@ const pages: [string, string][] = [['Home', '/'], ['Gallery', '/gallery/'], ['Co
     <footer class="site-footer">
       <div class="wrap cols">
         <div><img class="foot-logo" src={LOGO_FOOT} alt={BIZ.logoAlt} /><p>{about}</p><p>Company No. {BIZ.company_no}</p></div>
-        <div><h3>Services</h3><ul>{SERVICES.map((x) => <li><a href={svcPath(x)}>{x.name}</a></li>)}</ul></div>
-        <div><h3>Opening hours</h3><ul class="hours-ul">{BIZ.hoursRows.map(([d, h]) => <li><span>{d}</span><b>{h}</b></li>)}</ul></div>
+        <div><h3>Pages</h3><ul>{pages.map(([n, h]) => <li><a href={h}>{n}</a></li>)}</ul></div>
+        <div><h3>Services</h3><ul>{SERVICES.map((x) => <li><a href={svcPath(x)}>{x.name}</a></li>)}</ul><h3 class="f-sub">Areas</h3><ul>{AREAS.map((a) => <li><a href={hubPath(a)}>Electricians in {a.short}</a></li>)}</ul></div>
         <div><h3>Contact</h3>
           <ul>
             <li><a href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></li>
@@ -43,7 +43,7 @@ const pages: [string, string][] = [['Home', '/'], ['Gallery', '/gallery/'], ['Co
             <li><a href={BIZ.whatsapp}>WhatsApp us</a></li>
             <li><a href={BIZ.facebook}>Facebook</a></li>
             <li><a href={BIZ.instagram}>Instagram</a></li>
-            <li><a href={BIZ.feedback}>Leave a review</a></li>
+            <li><a href={BIZ.feedback} data-review>Leave a review</a></li>
           </ul>
           {SHOW_ADDRESS && <p class="addr"><Fragment set:html={ADDR_HTML} /></p>}
         </div>

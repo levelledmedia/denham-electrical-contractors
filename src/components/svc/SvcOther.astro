@@ -3,7 +3,7 @@
 import Vsw from '../Vsw.astro';
 import SvcCard from '../SvcCard.astro';
 import { vh, vgClass, COPY, svcPath } from '../../data/site';
-const { rel } = Astro.props;
+const { rel, all = rel } = Astro.props;
 const title = COPY.service.otherTitle;
 const arrow = '→';
 ---
@@ -29,7 +29,7 @@ const arrow = '→';
   </div>
   <div class="variant" data-v="f" hidden={vh('svother', 'f')}>
     <section class="section alt"><div class="wrap"><h2>{title}</h2>
-      <ul class="lpills">{rel.map((s) => <li><a href={svcPath(s)}>{s.name}</a></li>)}<li><a href="/services/">All services</a></li></ul></div></section>
+      <ul class="lpills">{all.map((s) => <li><a href={svcPath(s)}>{s.name}</a></li>)}</ul></div></section>
   </div>
-  <Vsw group="svother" labels={['Photo cards', 'Photo set inside a rounded card', 'Compact cards with a thumbnail', 'Tinted number cards, no photos', 'Ruled rows with photos', 'Link pills']} />
+  <Vsw group="svother" labels={['Photo cards', 'Photo set inside a rounded card', 'Compact cards with a thumbnail', 'Tinted number cards, no photos', 'Ruled rows with photos', 'Link pills (every other service)']} />
 </div>

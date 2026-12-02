@@ -10,13 +10,12 @@ const stat = COPY.trust.stat;
   <div class="variant" data-v="c" hidden={vh('trust', 'c')}><section class="trust line"><div class="wrap">{items.map(([b, s]) => <div><b>{b}</b><span>{s}</span></div>)}</div></section></div>
   <div class="variant" data-v="d" hidden={vh('trust', 'd')}><section class="trust stat"><div class="wrap">{stat.map(([b, s]) => <div><b>{b}</b><span>{s}</span></div>)}</div></section></div>
   <div class="variant" data-v="e" hidden={vh('trust', 'e')}><section class="trust band"><div class="wrap">
-    <div><b>{COPY.trust.band.reviews}</b><a class="btn" href={BIZ.feedback}>{COPY.trust.band.reviewsBtn}</a></div>
+    <div><b>{COPY.trust.band.reviews}</b><a class="btn" href={BIZ.feedback} data-review>{COPY.trust.band.reviewsBtn}</a></div>
     <div><b>{COPY.trust.band.emergency}</b><a class="tb" href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></div>
   </div></section></div>
   <div class="variant" data-v="f" hidden={vh('trust', 'f')}><section class="trust intro"><div class="wrap">
     <h2>{COPY.trust.intro.title}</h2>
-    <div class="btn-row"><a class="btn" href="#quote">{COPY.trust.intro.cta}</a><a class="btn ghost-light" href="/services/">{COPY.trust.intro.more}</a></div>
-    {COPY.trust.intro.paras.map((t) => <p>{t}</p>)}
+    <p>{COPY.trust.intro.paras.join(' ')}</p>
   </div></section></div>
-  <Vsw group="trust" labels={['Ruled columns on white', 'Tinted band', 'Compact single line', 'Large figures', 'Brand band: reviews and emergency number', 'Intro text under the hero, as on the old site']} />
+  <Vsw group="trust" labels={['Ruled columns on white', 'Tinted band', 'Compact single line', 'Large figures', 'Brand band: reviews and emergency number', 'Intro text: heading left, one paragraph right']} />
 </div>

@@ -2,32 +2,54 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import FaqBlock from '../../components/FaqBlock.astro';
-import HomeReviews from '../../components/HomeReviews.astro';
+import SvcCard from '../../components/SvcCard.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
 import SvcIntro from '../../components/svc/SvcIntro.astro';
+import HubCover from '../../components/hub/HubCover.astro';
 import SvcMore from '../../components/svc/SvcMore.astro';
 import SvcPhotos from '../../components/svc/SvcPhotos.astro';
 import SvcOther from '../../components/svc/SvcOther.astro';
-import { PAGES, svcPath, areaBy } from '../../data/site';
+import { PAGES, AREAS, BIZ, COPY, svcPath, areaBy, hubPath, hubFaqs, fill, mapFor, ADDR_HTML } from '../../data/site';
 
-// Service pages live at the site root (/<slug>/), so a slug must never clash with a real page.
+// Pages live at the site root. Two levels under the home page: a town hub (/electricians-<town>/) and the service pages beneath it (/<service>-<town>/).
 export function getStaticPaths() {
   const RESERVED = ['services', 'about', 'contact', 'gallery', 'privacy-policy', 'thank-you', '404', 'sitemap'];
-  return PAGES.map((s) => {
+  const svc = PAGES.map((s) => {
     const service = svcPath(s).replace(/\//g, '');
     if (RESERVED.includes(service)) throw new Error(`Service slug "${s.slug}" clashes with the page /${service}/. Rename it.`);
-    return { params: { service }, props: { s } };
+    return { params: { service }, props: { s, hub: null } };
   });
+  const hubs = AREAS.map((a) => ({ params: { service: `electricians-${a.slug}` }, props: { s: null, hub: a } }));
+  return [...svc, ...hubs];
 }
-const { s } = Astro.props;
-const rel = (s.related ?? []).map((k) => PAGES.find((r) => r.slug === k)).filter(Boolean) as typeof PAGES;
-const area = areaBy(s.area);
+const { s: svcPage, hub } = Astro.props;
+const H = COPY.hub;
+const area = areaBy(svcPage ? svcPage.area : hub.slug);
+const mine = PAGES.filter((p) => p.area === area.slug);
+const other = AREAS.find((a) => a.slug !== area.slug)!;
+// The town hub is built like a service page (same intro, photos, reviews, FAQ). Its service list is a plain link list in the side panel, not a paragraph of links and not cards.
+const hubPage = hub ? {
+  name: `Electricians in ${hub.name}`, img: 'photo-2.webp', area: hub.slug,
+  short: fill(H.sub, hub), introTitle: `Local electricians in ${hub.short}`,
+  intro: `DEC is an electrical contractor with a base in ${hub.name}. We work for homeowners, businesses and schools across ${hub.towns.slice(0, 5).join(', ')} and the towns around them.`,
+  body: [`Whether you need a quick repair or a full electrical installation, we are here to help. Call ${BIZ.phone} or send us the details and we will come back with a free, tailored quote.`],
+  panelTitle: `Our services in ${hub.short}`,
+  includes: mine.map((p) => ({ t: p.name, href: svcPath(p) })), photos: ['photo-3.webp', 'photo-5.webp', 'photo-15.webp'],
+  faq: hubFaqs(hub), related: [],
+} : null;
+const s = svcPage ?? hubPage!;
+const rel = svcPage ? (svcPage.related ?? []).map((k: string) => PAGES.find((r) => r.slug === k)).filter(Boolean) as typeof PAGES : mine;
+const title = svcPage ? svcPage.seoTitle : fill(H.seoTitle, hub);
+const desc = svcPage ? svcPage.metaDesc : fill(H.seoDesc, hub);
+const h1 = svcPage ? svcPage.h1 : fill(H.title, hub);
+const crumbs: [string, string?][] = svcPage ? [['Home', '/'], [`Electricians in ${area.short}`, hubPath(area)], [svcPage.name]] : [['Home', '/'], [`Electricians in ${area.short}`]];
+const faqHead = svcPage ? `Your questions about ${svcPage.name} in ${area.short}` : `Your questions about electricians in ${area.short}`;
 ---
-<Layout title={s.seoTitle} description={s.metaDesc} active="services">
-  <PageHero title={s.h1} sub={s.short} img={s.img} />
+<Layout title={title} description={desc} active="services">
+  <PageHero title={h1} sub={s.short} img={s.img} crumbs={crumbs} />
   <SvcIntro s={s} />
   <SvcPhotos s={s} />
-  <SvcMore s={s} />
-  <HomeReviews group="svrev" />
-  <FaqBlock items={s.faq} heading={`Your questions about ${s.name} in ${area.short}`} group="svfaq" />
-  <SvcOther rel={rel} />
+  {svcPage ? <SvcMore s={s} /> : <HubCover a={hub} />}
+  <FaqBlock items={s.faq} heading={faqHead} group="svfaq" />
+  {svcPage && <SvcOther rel={rel} all={mine.filter((p) => p.slug !== svcPage.slug)} />}
 </Layout>

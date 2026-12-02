@@ -6,24 +6,24 @@ const { group = 'rev' } = Astro.props;
 ---
 <div class={vgClass(group)} data-vgroup={group}>
   <div class="variant" data-v="a" hidden={vh(group, 'a')}><section class="rev-band">
-    <div class="wrap"><div class="head"><div><h2>Customer reviews</h2></div><a class="link" href={BIZ.feedback}>Leave a review</a></div></div>
+    <div class="wrap"><div class="head"><div><h2>Customer reviews</h2></div><a class="link" href={BIZ.feedback} data-review>Leave a review</a></div></div>
     <div class="marquee"><div class="track">
-      {REVIEWS.map((r) => <figure class={'review'}><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>{r.text}</blockquote><cite>{r.name}<ReviewSrc date={r.date ?? r.where} /></cite></figure>)}
+      {REVIEWS.map((r) => <figure class={'review'}><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>{r.text}</blockquote><cite>{r.name}<ReviewSrc date={r.date} src={r.src} /></cite></figure>)}
       <div style="display:contents" aria-hidden="true">
-        {REVIEWS.map((r) => <figure class={'review'}><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>{r.text}</blockquote><cite>{r.name}<ReviewSrc date={r.date ?? r.where} /></cite></figure>)}
+        {REVIEWS.map((r) => <figure class={'review'}><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>{r.text}</blockquote><cite>{r.name}<ReviewSrc date={r.date} src={r.src} /></cite></figure>)}
       </div>
     </div></div>
   </section></div>
 
   <div class="variant" data-v="b" hidden={vh(group, 'b')}><section class="rev-r1"><div class="wrap">
     <div class="head"><div><h2>Customer reviews</h2></div></div>
-    <div class="rot" data-rot>{REVIEWS.map((r) => <div class={'rev-slide'}><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>{r.text}</blockquote><cite>{r.name}<ReviewSrc date={r.date ?? r.where} /></cite></div>)}</div>
-    <div class="rc-foot"><div class="rot-dots"></div><a class="link" href={BIZ.feedback}>Leave a review</a></div>
+    <div class="rot" data-rot>{REVIEWS.map((r) => <div class={'rev-slide'}><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>{r.text}</blockquote><cite>{r.name}<ReviewSrc date={r.date} src={r.src} /></cite></div>)}</div>
+    <div class="rc-foot"><div class="rot-dots"></div><a class="link" href={BIZ.feedback} data-review>Leave a review</a></div>
   </div></section></div>
 
   <div class="variant" data-v="c" hidden={vh(group, 'c')}><section class="rev-r3"><div class="wrap">
-    <div><h2>Customer reviews</h2><div class="rot-dots"></div><a class="link" href={BIZ.feedback}>Leave a review</a></div>
-    <div class="rot" data-rot>{REVIEWS.map((r) => <div class={'rev-slide'}><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>{r.text}</blockquote><cite>{r.name}<ReviewSrc date={r.date ?? r.where} /></cite></div>)}</div>
+    <div><h2>Customer reviews</h2><div class="rot-dots"></div><a class="link" href={BIZ.feedback} data-review>Leave a review</a></div>
+    <div class="rot" data-rot>{REVIEWS.map((r) => <div class={'rev-slide'}><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>{r.text}</blockquote><cite>{r.name}<ReviewSrc date={r.date} src={r.src} /></cite></div>)}</div>
   </div></section></div>
 
   <Vsw group={group} labels={['Scrolling cards', 'One quote, light band, auto', 'One quote in a panel beside heading, auto']} />

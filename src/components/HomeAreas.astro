@@ -1,36 +1,36 @@
 ---
 import Vsw from './Vsw.astro';
 import MapEmbed from './MapEmbed.astro';
-import { BIZ, vh, vgClass, COPY } from '../data/site';
+import { BIZ, vh, vgClass, COPY, rich } from '../data/site';
 const abg = `--abg:url('/images/${COPY.areas.image}')`;
 const intro = COPY.areas.intro;
 ---
 <div class={vgClass('areas')} data-vgroup="areas">
   <div class="variant" data-v="a" data-flip hidden={vh('areas', 'a')}><section class="areas-band" style={abg}><div class="wrap aA">
-    <div><h2>{COPY.areas.title}</h2><p class="lead">{intro}</p>
+    <div><h2>{COPY.areas.title}</h2><p class="lead" set:html={rich(intro)} />
       <div class="alist">{BIZ.areas.map((a) => <span>{a}</span>)}</div>
       <p class="aphone">{COPY.areas.callLine}<a href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></p></div>
     <MapEmbed /></div></section></div>
 
   <div class="variant" data-v="b" data-flip hidden={vh('areas', 'b')}><section class="areas-band" style={abg}><div class="wrap">
-    <div class="ahead"><div><h2>{COPY.areas.title}</h2></div><p>{intro}</p></div>
+    <div class="ahead"><div><h2>{COPY.areas.title}</h2></div><p set:html={rich(intro)} /></div>
     <div class="amap"><div class="alist">{BIZ.areas.map((a) => <span>{a}</span>)}</div><MapEmbed /></div>
     <p class="aphone">{COPY.areas.callLine}<a href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></p></div></section></div>
 
   <div class="variant" data-v="c" hidden={vh('areas', 'c')}><section class="areas-band" style={abg}><div class="wrap">
-    <div class="ahead"><div><h2>{COPY.areas.title}</h2></div><p>{intro}</p></div>
+    <div class="ahead"><div><h2>{COPY.areas.title}</h2></div><p set:html={rich(intro)} /></div>
     <div class="area-strip">{BIZ.areas.map((a) => <span>{a}</span>)}</div>
     <div class="map-wide-a"><MapEmbed /></div>
     <p class="aphone">{COPY.areas.callLine}<a href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></p></div></section></div>
 
   <div class="variant" data-v="d" data-flip hidden={vh('areas', 'd')}><section class="areas-d" style={abg}>
-    <div class="ad-txt"><h2>{COPY.areas.title}</h2><p class="lead">{intro}</p>
+    <div class="ad-txt"><h2>{COPY.areas.title}</h2><p class="lead" set:html={rich(intro)} />
       <div class="alist">{BIZ.areas.map((a) => <span>{a}</span>)}</div>
       <p class="aphone">{COPY.areas.callLine}<a href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></p></div>
     <div class="ad-map"><MapEmbed /></div></section></div>
 
   <div class="variant" data-v="e" hidden={vh('areas', 'e')}><section class="areas-band" style={abg}><div class="wrap">
-    <div class="ahead"><div><h2>{COPY.areas.title}</h2></div><p>{intro}</p></div>
+    <div class="ahead"><div><h2>{COPY.areas.title}</h2></div><p set:html={rich(intro)} /></div>
     <div class="area-strip">{BIZ.areas.map((a) => <span>{a}</span>)}</div>
     <p class="aphone">{COPY.areas.callLine}<a href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></p></div></section>
     <div class="map-bleed"><MapEmbed /></div></div>

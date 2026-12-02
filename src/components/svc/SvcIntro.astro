@@ -6,27 +6,29 @@ import { BIZ, vh, vgClass, CTA, rich } from '../../data/site';
 const { s } = Astro.props;
 const body = [s.intro, ...(s.body ?? [])];
 const title = s.introTitle ?? s.name;
+const panel = s.panelTitle ?? "What's included";
+const items = s.includes.map((i: any) => (typeof i === 'string' ? { t: i } : i));
 ---
 <div class={vgClass('svintro')} data-vgroup="svintro">
   <div class="variant" data-v="a" hidden={vh('svintro', 'a')}>
     <section class="section"><div class="wrap split">
       <div><h2>{title}</h2>{body.map((p) => <p set:html={rich(p)} />)}
         <div class="btn-row"><a class="btn" href={`tel:${BIZ.phone_tel}`}>Call {BIZ.phone}</a><a class="btn ghost" href="#quote">{CTA}</a></div></div>
-      <div class="panel"><h3>What's included</h3><ul class="ticks">{s.includes.map((i) => <li>{i}</li>)}</ul></div>
+      <div class="panel"><h3>{panel}</h3><ul class="ticks">{items.map((i) => <li>{i.href ? <a href={i.href}>{i.t}</a> : i.t}</li>)}</ul></div>
     </div></section>
   </div>
   <div class="variant" data-v="b" hidden={vh('svintro', 'b')}>
     <section class="section"><div class="wrap split">
       <div><h2>{title}</h2>{body.map((p) => <p set:html={rich(p)} />)}
         <div class="btn-row"><a class="btn" href={`tel:${BIZ.phone_tel}`}>Call {BIZ.phone}</a><a class="btn ghost" href="#quote">{CTA}</a></div></div>
-      <div class="incl-card"><h3>What's included</h3><ul class="ticks">{s.includes.map((i) => <li>{i}</li>)}</ul></div>
+      <div class="incl-card"><h3>{panel}</h3><ul class="ticks">{items.map((i) => <li>{i.href ? <a href={i.href}>{i.t}</a> : i.t}</li>)}</ul></div>
     </div></section>
   </div>
   <div class="variant" data-v="c" data-flip hidden={vh('svintro', 'c')}>
     <section class="section"><div class="wrap si-e">
       <div class="si-img"><img src={`/images/${s.photos[0] ?? s.img}`} alt={s.name} loading="lazy" /></div>
       <div><h2>{title}</h2>{body.map((p) => <p set:html={rich(p)} />)}
-        <ul class="ticks">{s.includes.map((i) => <li>{i}</li>)}</ul>
+        <ul class="ticks">{items.map((i) => <li>{i.href ? <a href={i.href}>{i.t}</a> : i.t}</li>)}</ul>
         <div class="btn-row"><a class="btn" href={`tel:${BIZ.phone_tel}`}>Call {BIZ.phone}</a><a class="btn ghost" href="#quote">{CTA}</a></div></div>
     </div></section>
   </div>

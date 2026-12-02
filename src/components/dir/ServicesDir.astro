@@ -1,13 +1,41 @@
 ---
-// /services/ directory: one row per service, with a photo, a short description and a pill link for each base.
-import { SERVICES, AREAS, pagePath } from '../../data/site';
+// /services/ directory. Three layouts behind one switcher (group "dirsvc"): A photo beside the heading with service rows (as on the TSS Waste hub), B thumbnail rows, C matrix.
+import Vsw from '../Vsw.astro';
+import { SERVICES, AREAS, COPY, pagePath, hubPath, vh, vgClass } from '../../data/site';
+const C = COPY.services;
 ---
-<section class="section"><div class="wrap">
-  <div class="ds-list">{SERVICES.map((s) => (
-    <div class="ds-row ds-thumb" id={s.slug}>
-      <img src={`/images/${s.img}`} alt="" loading="lazy" />
-      <div><h3>{s.name}</h3><p>{s.short}</p></div>
-      <ul class="lpills">{AREAS.map((a) => <li><a href={pagePath(s, a)}>{a.short}</a></li>)}</ul>
-    </div>
-  ))}</div>
-</div></section>
+<div class={vgClass('dirsvc')} data-vgroup="dirsvc">
+  <div class="variant" data-v="a" hidden={vh('dirsvc', 'a')}>
+    <section class="section"><div class="wrap dk">
+      <div class="dk-side"><h2>{C.dirTitle}</h2><p>{C.dirBlurb}</p>
+        <div class="dk-pic"><img src={`/images/${C.dirImage}`} alt="Electrical installation work by DEC" loading="lazy" /></div>
+        <ul class="lpills">{AREAS.map((a) => <li><a href={hubPath(a)}>Electricians in {a.short}</a></li>)}</ul></div>
+      <div class="dk-rows">{SERVICES.map((s) => (
+        <div class="dk-row" id={s.slug}><div><h3>{s.name}</h3><p>{s.short}</p></div>
+          <ul class="lpills">{AREAS.map((a) => <li><a href={pagePath(s, a)}>{a.short}</a></li>)}</ul></div>
+      ))}</div>
+    </div></section>
+  </div>
+
+  <div class="variant" data-v="b" hidden={vh('dirsvc', 'b')}>
+    <section class="section"><div class="wrap"><div class="ds-list">{SERVICES.map((s) => (
+      <div class="ds-row ds-thumb" id={`b-${s.slug}`}>
+        <img src={`/images/${s.img}`} alt="" loading="lazy" />
+        <div><h3>{s.name}</h3><p>{s.short}</p></div>
+        <ul class="lpills">{AREAS.map((a) => <li><a href={pagePath(s, a)}>{a.short}</a></li>)}</ul>
+      </div>
+    ))}</div></div></section>
+  </div>
+
+  <div class="variant" data-v="c" hidden={vh('dirsvc', 'c')}>
+    <section class="section"><div class="wrap">
+      <div class="dk-matrix">
+        <div class="dkm-h"><span>Service</span>{AREAS.map((a) => <a href={hubPath(a)}>{a.name}</a>)}</div>
+        {SERVICES.map((s) => (
+          <div class="dkm-r" id={`c-${s.slug}`}><span><b>{s.name}</b><i>{s.short}</i></span>{AREAS.map((a) => <a href={pagePath(s, a)}>{s.name} in {a.short}</a>)}</div>
+        ))}
+      </div>
+    </div></section>
+  </div>
+  <Vsw group="dirsvc" labels={['Photo beside the heading, service rows', 'Thumbnail rows', 'Matrix: services down, areas across']} />
+</div>

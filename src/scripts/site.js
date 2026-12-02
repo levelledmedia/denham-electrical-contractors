@@ -135,7 +135,7 @@
     ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(function (ev) { m.addEventListener(ev, stop, { passive: true }); });
     function tick(t) {
       if (stopped) return;
-      if (last) { pos += Math.min(t - last, 60) * 0.035; if (pos >= half) pos -= half; m.scrollLeft = pos; }
+      if (last) { pos += Math.min(t - last, 60) * 0.018; if (pos >= half) pos -= half; m.scrollLeft = pos; }
       last = t;
       requestAnimationFrame(tick);
     }
@@ -342,27 +342,29 @@
 
 
   /* ---------- reviews: clamp long text, click opens the full review ---------- */
-  var dlg = document.getElementById('rev-dlg');
+  var dlg = document.getElementById('rev-dlg'), ldlg = document.getElementById('loc-dlg');
   var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
   function initReviews() {
     document.querySelectorAll('.review, .rev-slide').forEach(function (card) {
       var q = card.querySelector('blockquote');
       if (!q) return;
+      card.classList.add('clk');
       if (!q.dataset.full) q.dataset.full = q.textContent.trim();
       var full = q.dataset.full;
+      q.style.flex = 'none';                                    // measure the text itself, not the stretched flex box
       q.classList.remove('fit'); q.textContent = full;
       var cs = getComputedStyle(q), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5;
       var max = Math.round(lh * (card.classList.contains('review') ? 6 : 5)) + 2;
       q.classList.add('fit');                                   // measure unclamped
-      if (q.scrollHeight <= max) { card.classList.remove('trunc'); return; }
+      if (q.scrollHeight <= max) { card.classList.remove('trunc'); q.style.flex = ''; return; }
       var words = full.split(/\s+/), lo = 1, hi = words.length - 1;
-      while (lo < hi) {                                         // longest text that fits with "... more" appended
+      while (lo < hi) {                                         // longest text that fits
         var mid = (lo + hi + 1) >> 1;
-        q.innerHTML = esc(words.slice(0, mid).join(' ')) + '\u2026 <span class="rv-more">more</span>';
+        q.innerHTML = esc(words.slice(0, mid).join(' '));
         if (q.scrollHeight <= max) lo = mid; else hi = mid - 1;
       }
-      q.innerHTML = esc(words.slice(0, lo).join(' ')) + '\u2026 <span class="rv-more">more</span>';
-      card.classList.add('trunc');
+      q.innerHTML = esc(words.slice(0, lo).join(' '));
+      card.classList.add('trunc'); q.style.flex = '';
     });
   }
   function openReview(card) {
@@ -372,9 +374,13 @@
     dlg.showModal();
   }
   document.addEventListener('click', function (e) {
-    var card = e.target.closest && e.target.closest('.review.trunc, .rev-slide.trunc');
+    var card = e.target.closest && e.target.closest('.review.clk, .rev-slide.clk');
     if (card) { openReview(card); return; }
-    if (dlg && dlg.open && (e.target === dlg || e.target.closest('.rev-x'))) dlg.close();
+    var rv = e.target.closest && e.target.closest('[data-review]');
+    if (rv && ldlg && ldlg.showModal) { e.preventDefault(); ldlg.showModal(); return; }
+    [dlg, ldlg].forEach(function (d) { if (d && d.open && (e.target === d || e.target.closest('.rev-x'))) d.close(); });
+    var tb = e.target.closest && e.target.closest('.ddm-tabs button');
+    if (tb) { var m = tb.closest('.ddm-c'); m.querySelectorAll('.ddm-tabs button').forEach(function (b) { b.classList.toggle('on', b === tb); }); m.querySelectorAll('.ddm-pane').forEach(function (p) { p.hidden = p.dataset.pane !== tb.dataset.tab; }); }
   });
   initReviews();
   window.addEventListener('load', initReviews);
@@ -449,7 +455,7 @@
   /* ---------- global style panel (design mode only) ---------- */
   var stp = document.querySelector('.vsw-style');
   if (stp) {
-    var SK = ['font', 'corners', 'mood', 'hicon', 'btn'];
+    var SK = ['font', 'corners', 'mood', 'hicon', 'btn', 'ddm'];
     SK.forEach(function (k) { var v = ld('style2-' + k); if (v) html.dataset[k] = v; });
     var stRead = function () {
       stp.querySelectorAll('.st-row button').forEach(function (b) { b.classList.toggle('on', html.dataset[b.dataset.k] === b.dataset.v); });
