@@ -11,7 +11,7 @@ const pages: [string, string][] = [['Home', '/'], ['Services', '/services/'], ['
       <div class="wrap cols">
         <div><img class="foot-logo" src={LOGO_FOOT} alt={BIZ.logoAlt} /><p>{about}</p><p>Company No. {BIZ.company_no}</p></div>
         <div><h3>Pages</h3><ul>{pages.map(([n, h]) => <li><a href={h}>{n}</a></li>)}</ul></div>
-        <div><h3>Services</h3><ul>{SERVICES.map((x) => <li><a href={svcPath(x)}>{x.name}</a></li>)}</ul><h3 class="f-sub">Areas</h3><ul>{AREAS.map((a) => <li><a href={hubPath(a)}>Electricians in {a.short}</a></li>)}</ul></div>
+        <div><h3>Services</h3><ul>{SERVICES.map((x) => <li><a href={svcPath(x)}>{x.name}</a></li>)}</ul></div>
         <div><h3>Contact</h3>
           <ul>
             <li><a href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></li>
@@ -34,7 +34,7 @@ const pages: [string, string][] = [['Home', '/'], ['Services', '/services/'], ['
       <div class="wrap cols">
         <div><img class="foot-logo" src={LOGO_FOOT} alt={BIZ.logoAlt} /><p>{about}</p><p>Company No. {BIZ.company_no}</p></div>
         <div><h3>Pages</h3><ul>{pages.map(([n, h]) => <li><a href={h}>{n}</a></li>)}</ul></div>
-        <div><h3>Services</h3><ul>{SERVICES.map((x) => <li><a href={svcPath(x)}>{x.name}</a></li>)}</ul><h3 class="f-sub">Areas</h3><ul>{AREAS.map((a) => <li><a href={hubPath(a)}>Electricians in {a.short}</a></li>)}</ul></div>
+        <div><h3>Services</h3><ul>{SERVICES.map((x) => <li><a href={svcPath(x)}>{x.name}</a></li>)}</ul></div>
         <div><h3>Contact</h3>
           <ul>
             <li><a href={`tel:${BIZ.phone_tel}`}>{BIZ.phone}</a></li>

@@ -96,7 +96,7 @@ export type Service = {
 
 export const SERVICES: Service[] = [
   {
-    slug: 'electrical-installations', name: 'Electrical Installations', img: 'photo-1.webp', photos: ['photo-1.webp', 'photo-7.webp', 'photo-8.webp'],
+    panelTitle: 'What we install', slug: 'electrical-installations', name: 'Electrical Installations', img: 'photo-1.webp', photos: ['photo-1.webp', 'photo-7.webp', 'photo-8.webp'],
     short: 'New circuits, rewires and full installations for homes, businesses and schools.',
     introTitle: 'Installations done once, done safely',
     intro: `Whether it is a new system, an extension or a full rewire, we plan the work around how you use the building and finish it with a focus on safety. Our electricians cover homes, offices, shops and schools around {area}.`,
@@ -110,7 +110,7 @@ export const SERVICES: Service[] = [
     related: ['electrical-inspections', 'fuse-box-upgrades', 'lighting-installation'],
   },
   {
-    slug: 'electrical-repairs', name: 'Electrical Repairs and Fault Finding', img: 'photo-2.webp', photos: ['photo-2.webp', 'photo-9.webp'],
+    panelTitle: 'What we repair', slug: 'electrical-repairs', name: 'Electrical Repairs and Fault Finding', img: 'photo-2.webp', photos: ['photo-2.webp', 'photo-9.webp'],
     short: 'Tripping circuits, dead sockets and faults found and fixed.',
     introTitle: 'Find the fault, fix it properly',
     intro: `When something stops working we trace the cause rather than patching the symptom. We troubleshoot and repair faults in homes and businesses around {area} and restore power safely.`,
@@ -124,7 +124,7 @@ export const SERVICES: Service[] = [
     related: ['emergency-electrician', 'electrical-inspections', 'fuse-box-upgrades'],
   },
   {
-    slug: 'lighting-installation', name: 'Lighting Installation', img: 'photo-3.webp', photos: ['photo-3.webp', 'photo-10.webp', 'photo-11.webp'],
+    panelTitle: 'What we fit', slug: 'lighting-installation', name: 'Lighting Installation', img: 'photo-3.webp', photos: ['photo-3.webp', 'photo-10.webp', 'photo-11.webp'],
     short: 'Indoor and outdoor lighting, including garden and driveway schemes.',
     introTitle: 'Lighting that suits the space',
     intro: `From classroom and office panel lighting to garden bollards, wall lights and driveway schemes, we supply and fit lighting that looks right and is wired safely. We install indoor and outdoor lighting around {area}.`,
@@ -138,7 +138,7 @@ export const SERVICES: Service[] = [
     related: ['electrical-installations', 'electrical-repairs', 'fuse-box-upgrades'],
   },
   {
-    slug: 'fuse-box-upgrades', name: 'Fuse Box Upgrades', img: 'photo-4.webp', photos: ['photo-4.webp', 'photo-12.webp'],
+    panelTitle: 'What is included', slug: 'fuse-box-upgrades', name: 'Fuse Box Upgrades', img: 'photo-4.webp', photos: ['photo-4.webp', 'photo-12.webp'],
     short: 'Modern consumer units to take today’s demand and protect your home.',
     introTitle: 'A safer, modern fuse box',
     intro: `An old fuse box can struggle with modern demand and offer less protection. We replace and upgrade fuse boxes and consumer units in homes and businesses around {area}.`,
@@ -152,7 +152,7 @@ export const SERVICES: Service[] = [
     related: ['electrical-inspections', 'electrical-installations', 'electrical-repairs'],
   },
   {
-    slug: 'electrical-inspections', name: 'Safety Inspections and EICR', img: 'photo-4.webp', photos: ['photo-4.webp', 'photo-12.webp'],
+    panelTitle: 'What an inspection covers', slug: 'electrical-inspections', name: 'Safety Inspections and EICR', img: 'photo-4.webp', photos: ['photo-4.webp', 'photo-12.webp'],
     short: 'Electrical safety inspections and certificates for landlords, homeowners and businesses.',
     introTitle: 'Know your electrics are safe',
     intro: `An electrical safety inspection checks the fixed wiring against current standards and tells you what, if anything, needs attention. We carry out inspections and certification for landlords, homeowners and businesses around {area}.`,
@@ -166,7 +166,7 @@ export const SERVICES: Service[] = [
     related: ['fuse-box-upgrades', 'electrical-repairs', 'electrical-installations'],
   },
   {
-    slug: 'ev-charger-installation', name: 'EV Charger Installation', img: 'photo-5.webp', photos: ['photo-5.webp', 'photo-13.webp', 'photo-14.webp'],
+    panelTitle: 'What we install and service', slug: 'ev-charger-installation', name: 'EV Charger Installation', img: 'photo-5.webp', photos: ['photo-5.webp', 'photo-13.webp', 'photo-14.webp'],
     short: 'Home and workplace electric vehicle charge points, installed.',
     introTitle: 'Charge at home or at work',
     intro: `We install, repair and maintain electric vehicle charge points for homes and businesses around {area}.`,
@@ -180,7 +180,7 @@ export const SERVICES: Service[] = [
     related: ['electrical-installations', 'fuse-box-upgrades', 'electrical-inspections'],
   },
   {
-    slug: 'emergency-electrician', name: 'Emergency Electrician', img: 'photo-6.webp', photos: ['photo-6.webp', 'photo-2.webp'],
+    panelTitle: 'What we deal with', slug: 'emergency-electrician', name: 'Emergency Electrician', img: 'photo-6.webp', photos: ['photo-6.webp', 'photo-2.webp'],
     short: 'Emergency electrical call-outs, 24 hours a day, 7 days a week.',
     introTitle: 'When it cannot wait',
     intro: `Power out, burning smell or a dangerous fault: call us. Our emergency electricians cover {area} and the surrounding area and are available 24/7.`,
@@ -198,14 +198,25 @@ export const SERVICES: Service[] = [
 // ---- One page per service per base --------------------------------------------------------------------------------
 const list = (t: string[]) => (t.length > 1 ? t.slice(0, -1).join(', ') + ' and ' + t[t.length - 1] : t[0]);
 export const fill = (t: string, a: Area) => t.replace(/\{area\}/g, a.name).replace(/\{towns\}/g, list(a.towns)).replace(/\{region\}/g, a.region);
+
+// Extra copy per base service: one more paragraph and two more questions on every service page. Everything restates what the old site and client sources already say.
+const EXTRA: Record<string, { more: string; faq: [string, string][] }> = {
+  'electrical-installations': { more: 'Before any work starts we talk through the scope, the price and the timing with you, so there are no surprises once we are on site.', faq: [['Do you give free quotes?', 'Yes. Quotes are free. Tell us what you need and where, and we will come back with a price.'], ['Can you do a small job as well as a full rewire?', 'Yes. We take everything from a single new circuit to a full rewire.']] },
+  'electrical-repairs': { more: 'Tell us what is happening, when it started and what was running at the time. That helps us narrow down the cause before we arrive.', faq: [['Can you repair electrics in a school or business?', 'Yes. We repair and maintain electrics for homes, businesses and schools, including reactive maintenance.'], ['Is it safe to keep using a socket that smells of burning?', 'No. Switch the circuit off at the consumer unit, leave the socket alone and call us.']] },
+  'lighting-installation': { more: 'Whether it is a few downlights in a kitchen, a lit driveway or LED panels across a classroom, we plan the layout with you so the lighting suits how the space is used.', faq: [['Can you replace old light fittings?', 'Yes. Fitting replacements and upgrades are part of our lighting work.'], ['Do you fit wall and security lights?', 'Yes. Wall and security lights are part of what we install.']] },
+  'fuse-box-upgrades': { more: 'A modern consumer unit also gives you room to add circuits for new appliances, which makes it a sensible time to plan any other electrical work.', faq: [['What is a consumer unit?', 'It is the modern name for a fuse box: the panel that splits your supply into circuits and protects them.'], ['Can you add extra circuits when you upgrade my fuse box?', 'Yes. Extra circuits for new appliances are part of what we do.']] },
+  'electrical-inspections': { more: 'An inspection checks the condition of the installation and reports on anything that needs attention, so you know where you stand. Landlords, homeowners and businesses all use them.', faq: [['Can you inspect a rental property?', 'Yes. We provide landlord electrical safety certificates (EICR) for rental properties.'], ['What happens if the inspection finds a problem?', 'We explain what we found and what needs doing, and we can quote for the repair work.']] },
+  'ev-charger-installation': { more: 'Tell us which car you drive and where you would like the charger, and we will advise on the right charger for your car and your supply.', faq: [['Can you advise which charger to buy?', 'Yes. We advise on the right charger for your car and your supply.'], ['Can you install a charger at a business?', 'Yes. We fit commercial and workplace charge points as well as home chargers.']] },
+  'emergency-electrician': { more: 'If you are not sure whether it counts as an emergency, call and describe what is happening. We will tell you whether it needs a call-out now or can wait for a booked visit.', faq: [['Will you make it safe if you cannot fix it straight away?', 'Yes. We offer safe isolation until a full repair can be made.'], ['Do you attend businesses and schools as well as homes?', 'Yes. Our emergency number is answered 24/7 and we cover homes, businesses and schools.']] },
+};
 export const PAGES: Service[] = AREAS.flatMap((a) => SERVICES.map((s) => ({
   ...s,
   slug: `${s.slug}-${a.slug}`, base: s.slug, area: a.slug,
   short: fill(s.short, a), introTitle: s.introTitle ? fill(s.introTitle, a) : undefined, intro: fill(s.intro, a),
   h1: fill(s.h1, a), seoTitle: fill(s.seoTitle, a), metaDesc: fill(s.metaDesc, a), h2b: fill(s.h2b, a),
   body: (s.body ?? []).map((m) => fill(m, a)),
-  more: [...s.more.map((m) => fill(m, a)), `This page is part of our [electricians in ${a.name}](/electricians-${a.slug}/) service.`],
-  faq: s.faq.map(([q, an]) => [fill(q, a), fill(an, a)] as [string, string]),
+  more: [s.more[0], EXTRA[s.slug].more, ...s.more.slice(1)].map((m) => fill(m, a)).concat([`This page is part of our [electricians in ${a.name}](/electricians-${a.slug}/) service.`]),
+  faq: [...s.faq.slice(0, -1), ...EXTRA[s.slug].faq, s.faq[s.faq.length - 1]].map(([q, an]) => [fill(q, a), fill(an, a)] as [string, string]),
   related: (s.related ?? []).map((r) => `${r}-${a.slug}`),
 })));
 // Base service (no area) links to its entry on the /services/ directory; a generated page links to itself.
@@ -444,10 +455,10 @@ export const COPY = {
   about: {
     seoTitle: 'About DEC | Electricians in Halstead & Hornchurch',
     seoDesc: 'About Denham Electrical Contractors Ltd: electricians based in Halstead and Hornchurch.',
-    heroTitle: 'About DEC',
-    heroSub: '',
+    heroTitle: 'Denham Electrical Contractors Ltd',
+    heroSub: 'Electrical contractors for homes, businesses and schools across Essex and Greater London, from our bases in Halstead and Hornchurch.',
     heroImage: 'photo-3.webp',
-    storyTitle: 'The team behind DEC',
+    storyTitle: 'Meet DEC',
     paras: [
       'Denham Electrical Contractors Ltd (DEC) delivers electrical services to homes and businesses from two bases: Halstead and Braintree in Essex and Hornchurch in Greater London.',
       'Whether it is a small residential job or a large commercial one, the team is committed to safety, precision and customer satisfaction.',
@@ -507,6 +518,8 @@ export const COPY = {
       ['Can I send photos?', 'Yes. Photos help us price faster and more accurately.'],
       ['Who do I call out of hours?', 'Our emergency number is 07984 663712, answered 24/7.'],
       ['Which areas do you cover?', 'Halstead, Braintree, Sudbury and Chelmsford from our Essex base, and Hornchurch, Romford and Upminster from our London base.'],
+      ['Can I message you on WhatsApp?', 'Yes. Message us on WhatsApp on 07940 156403 with the job details and a photo or two.'],
+      ['Do you take small jobs?', 'Yes. We take everything from a quick repair to a full installation, for homes, businesses and schools.'],
     ] as [string, string][],
   },
   work: {

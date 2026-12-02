@@ -2,7 +2,7 @@
 Repo: levelledmedia/denham-electrical-contractors (main). Build: `npm run build`. Data: `src/data/site.ts`. Details: brief.md.
 
 ## Deploy state
-- Pushed; workflow `.github/workflows/pages.yml` deploys dist via GitHub Pages. Test URL: https://levelledmedia.github.io/denham-electrical-contractors/ (needs Settings > Pages > Source = GitHub Actions).
+- Pushed; workflow `.github/workflows/pages.yml` deploys dist via GitHub Pages. Test URLs (both auto-update on push to main): https://denham-electrical-contractors.pages.dev/ (Cloudflare, share this with Steve) and https://levelledmedia.github.io/denham-electrical-contractors/ (GitHub Pages, repo now public). Keep pushing; remove both at launch.
 - Go-live: delete PREVIEW_BASE step in workflow; set custom domain decltd.uk (non-www) + Enforce HTTPS; GoDaddy A records @ -> 185.199.108.153/.109.153/.110.153/.111.153, CNAME www -> levelledmedia.github.io, remove old A 160.153.0.49. DO NOT touch DNS until Lewis says.
 - Redirects: `scripts/redirects.mjs` makes static pages from `public/_redirects` (+404.html for wildcards).
 - After live: Search Console, submit /sitemap.xml.

@@ -1317,3 +1317,6 @@ html[data-hicon=a] body[data-header=c] .site-header .tel .ico, html[data-hicon=a
 /* a little more room between the nav and the phone number */
 .pillnav .tel{margin-left:18px}
 @media (min-width:1021px) and (max-width:1219px){.pillnav .tel{margin-left:8px}}
+
+/* review popup: source logo and date right-aligned, as on the cards */
+#rev-dlg cite{flex-wrap:nowrap;justify-content:space-between;gap:14px}#rev-dlg cite .rsrc{margin-left:auto;white-space:nowrap;flex:none}

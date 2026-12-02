@@ -8,6 +8,7 @@ import SvcIntro from '../../components/svc/SvcIntro.astro';
 import HubCover from '../../components/hub/HubCover.astro';
 import SvcMore from '../../components/svc/SvcMore.astro';
 import SvcPhotos from '../../components/svc/SvcPhotos.astro';
+import HomeCreds from '../../components/HomeCreds.astro';
 import SvcOther from '../../components/svc/SvcOther.astro';
 import { PAGES, AREAS, BIZ, COPY, svcPath, areaBy, hubPath, hubFaqs, fill, mapFor, ADDR_HTML } from '../../data/site';
 
@@ -32,6 +33,8 @@ const hubPage = hub ? {
   name: `Electricians in ${hub.name}`, img: 'photo-2.webp', area: hub.slug,
   short: fill(H.sub, hub), introTitle: `Local electricians in ${hub.short}`,
   intro: `DEC is an electrical contractor with a base in ${hub.name}. We work for homeowners, businesses and schools across ${hub.towns.slice(0, 5).join(', ')} and the towns around them.`,
+  h2b: `Electrical work for homes, businesses and schools in ${hub.short}`,
+  more: [`From new circuits, rewires and fuse box upgrades to lighting, EV chargers and safety inspections, our electricians cover the full range of electrical work around ${hub.towns.slice(0, 3).join(', ')} and further afield.`, `Faults and power cuts cannot always wait, so our emergency number is answered 24/7. For anything else, tell us what you need and where, and we will come back with a free quote.`],
   body: [`Whether you need a quick repair or a full electrical installation, we are here to help. Call ${BIZ.phone} or send us the details and we will come back with a free, tailored quote.`],
   panelTitle: `Our services in ${hub.short}`,
   includes: mine.map((p) => ({ t: p.name, href: svcPath(p) })), photos: ['photo-3.webp', 'photo-5.webp', 'photo-15.webp'],
@@ -42,14 +45,16 @@ const rel = svcPage ? (svcPage.related ?? []).map((k: string) => PAGES.find((r) 
 const title = svcPage ? svcPage.seoTitle : fill(H.seoTitle, hub);
 const desc = svcPage ? svcPage.metaDesc : fill(H.seoDesc, hub);
 const h1 = svcPage ? svcPage.h1 : fill(H.title, hub);
-const crumbs: [string, string?][] = svcPage ? [['Home', '/'], [`Electricians in ${area.short}`, hubPath(area)], [svcPage.name]] : [['Home', '/'], [`Electricians in ${area.short}`]];
+const crumbs: [string, string?][] = svcPage ? [['Home', '/'], [area.short, hubPath(area)], [svcPage.name]] : [['Home', '/'], [area.short]];
 const faqHead = svcPage ? `Your questions about ${svcPage.name} in ${area.short}` : `Your questions about electricians in ${area.short}`;
 ---
 <Layout title={title} description={desc} active="services">
   <PageHero title={h1} sub={s.short} img={s.img} crumbs={crumbs} />
   <SvcIntro s={s} />
   <SvcPhotos s={s} />
-  {svcPage ? <SvcMore s={s} /> : <HubCover a={hub} />}
+  <SvcMore s={s} />
+  {hub && <HubCover a={hub} />}
+  {svcPage && <HomeCreds />}
   <FaqBlock items={s.faq} heading={faqHead} group="svfaq" />
   {svcPage && <SvcOther rel={rel} all={mine.filter((p) => p.slug !== svcPage.slug)} />}
 </Layout>
