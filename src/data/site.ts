@@ -72,9 +72,9 @@ export const BIZ = {
   map_cid: '',
   address: AREAS.map((a) => `${a.name}: ${a.address}`).join(' · '),
   about: 'DEC (Denham Electrical Contractors Ltd) is an electrical contractor with bases in Halstead and Hornchurch, covering homes, businesses and schools across Essex and Greater London.',
-  hoursShort: '24/7 emergency call-outs', // TODO: real office hours
-  hoursLines: ['Emergency call-outs 24/7'],
-  hoursRows: [['Emergency call-outs', '24 hours, 7 days']] as [string, string][],
+  hoursShort: '8am to 5pm, 7 days a week',
+  hoursLines: ['8am to 5pm, 7 days a week', 'Emergency call-outs 24/7'],
+  hoursRows: [['Monday to Sunday', '8am to 5pm'], ['Emergency call-outs', '24 hours, 7 days']] as [string, string][],
   areas: ['Halstead', 'Braintree', 'Witham', 'Sudbury', 'Chelmsford', 'Clare', 'Hadleigh', 'Hornchurch', 'Romford', 'Upminster', 'Elm Park', 'Rainham'],
 };
 
@@ -300,10 +300,10 @@ export const HOURS_SHORT = BIZ.hoursShort;
 // Current favourite variants (the opening position for a new site; the review switchers still let you explore).
 export const DEFAULTS: Record<string, string> = {
   hdr: 'd', hero: 'd', trust: 'f', svc: 'h', rev: 'a', proj: 'a', why: 'a', how: 'c', areas: 'd', quote: 'a', footer: 'a', faq: 'a',
-  abstory: 'a', abfigs: 'a', abvalues: 'a', abcontent: 'a', abcreds: 'a', abquote: 'a', abareas: 'a', abfaq: 'a',
-  dirsvc: 'a', pghero: 'a', wkgal: 'a',
-  svintro: 'a', svintro2: 'a', svphotos: 'a', svrev: 'a', svfaq: 'a', svother: 'a',
-  font: 'm', corners: 'a', mood: 'a', hicon: 'a', btn: 'a', ddm: 'a',
+  abstory: 'a', abfigs: 'a', abvalues: 'a', abcontent: 'b', abcreds: 'a', abquote: 'a', abareas: 'a', abfaq: 'a',
+  dirsvc: 'b', pghero: 'c', wkgal: 'a',
+  svintro: 'a', svintro2: 'a', svphotos: 'a', svrev: 'a', svfaq: 'a', svother: 'f',
+  font: 'm', corners: 'a', mood: 'a', hicon: 'b', btn: 'a', ddm: 'a',
   ctdetails: 'a', ctmap: 'a', ctfaq: 'a',
 };
 // Global style options (the design-mode panel at the bottom left). Letters run a, b, c... with no gaps; 'a' is the standard.
@@ -355,8 +355,8 @@ export const CREDENTIALS = [
   { label: 'DBS checked', value: 'Shown on the existing DEC website.', todo: false },
   { label: 'Fully licensed and insured', value: 'As stated on the existing DEC website.', todo: false },
 ];
-// Opening hours per weekday (0 = Sunday), 24h; null = closed. TODO: real office hours. Emergency call-outs are 24/7 per the live site.
-export const OPEN: Record<number, [number, number] | null> = { 0: [0, 24], 1: [0, 24], 2: [0, 24], 3: [0, 24], 4: [0, 24], 5: [0, 24], 6: [0, 24] };
+// Opening hours per weekday (0 = Sunday), 24h; null = closed. 8am to 5pm, 7 days (confirmed by Lewis 2026-12-02). Emergency call-outs are 24/7 per the live site.
+export const OPEN: Record<number, [number, number] | null> = { 0: [8, 17], 1: [8, 17], 2: [8, 17], 3: [8, 17], 4: [8, 17], 5: [8, 17], 6: [8, 17] };
 const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const hh = (n: number) => String(n).padStart(2, '0') + ':00';
 export const HOURS: [string, string][] = [1, 2, 3, 4, 5, 6, 0].map((i) => [DAY[i], OPEN[i] ? `${hh(OPEN[i]![0])} – ${hh(OPEN[i]![1])}` : 'Closed'] as [string, string]);
@@ -475,11 +475,9 @@ export const COPY = {
     valuesC: ['Why customers choose us', 'Safe work, clear pricing and a team you can reach.'],
     contentTitle: 'Electricians for homes, businesses and schools',
     content: [
-      'We install, repair and maintain electrics: rewires, new circuits, lighting, fuse box upgrades, EV chargers, smart home systems and safety inspections.',
-      'Our electricians are fully licensed and insured, and we are DBS checked. Our work comes with a focus on safety and quality, and our customers have left us over 180 reviews.',
-      'Pricing is transparent, with no hidden costs. Final costs depend on the project, so we give you a tailored quote.',
-      'We also look after schools, from installation to reactive and planned maintenance and safety compliance works.',
-      'Call 07984 663712 any time for emergencies, or send us the details for a free quote.',
+      'We install, repair and maintain electrics for homes, businesses and schools: rewires, new circuits, lighting, fuse box upgrades, EV chargers, smart home systems and safety inspections. We also look after schools, from installation to reactive and planned maintenance and safety compliance works.',
+      'Our electricians are fully licensed and insured, and we are DBS checked. Our work comes with a focus on safety and quality, and our customers have left us over 180 reviews. Pricing is transparent, with no hidden costs. Final costs depend on the project, so we give you a tailored quote.',
+      'We work from [Halstead and Braintree](/electricians-halstead/) in Essex and from [Hornchurch and Havering](/electricians-hornchurch/) in Greater London. Call 07984 663712 any time for emergencies, or send us the details for a free quote.',
     ],
     contentImage: 'photo-2.webp', contentImageAlt: 'DEC electrician working on lighting from a ladder',
     contentList: 'What we cover',
@@ -508,8 +506,8 @@ export const COPY = {
     photosHelp: 'Send photos of the job for a faster, more accurate price.',
     emailHelp: 'Tell us what you need and where.',
     emailHelpShort: 'Tell us what you need.',
-    hoursBMain: '24/7',
-    hoursBNote: 'Emergency call-outs. Office hours to be confirmed.',
+    hoursBMain: '8am to 5pm, 7 days',
+    hoursBNote: 'Emergency call-outs are answered 24/7.',
     photosHelpShort: 'Photos help us price faster.',
     mapNote: 'Two bases: Halstead and Hornchurch, covering the towns around them.',
     mapNoteLong: 'Based in Halstead and Braintree (Essex) and Hornchurch (Greater London), covering the towns around both.',
