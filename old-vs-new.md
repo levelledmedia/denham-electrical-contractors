@@ -6,5 +6,6 @@
 - New About page and FAQs on the hub and service pages.
 - Gallery with lightbox, new "See our work" layout.
 - Every page links to the next one (breadcrumbs, related services, "other services"), so Google and visitors can find everything.
+- More conversion points: call and quote buttons above the fold on every page (phone number, "Get a free quote", sticky header), a quote form on every page, and a clear call to action at the end of each section. The old site only had a contact CTA near the bottom.
 - Mobile-first redesign: sticky header with tap-to-call, quick quote form on every page, faster loading.
 - Proper SEO setup: titles/descriptions per page, sitemap, structured data for both locations.
