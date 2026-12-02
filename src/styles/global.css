@@ -1341,3 +1341,17 @@ html[data-hicon=a] body[data-header=c] .site-header .tel .ico, html[data-hicon=a
  .creds .wrap{gap:18px 22px;padding-top:28px;padding-bottom:28px}
  .creds img{height:44px;max-width:120px}
 }
+
+/* ---------- mobile menu: plain, readable accordion (max-width:1020px only) ---------- */
+@media (max-width:1020px){
+ html body[data-header] .site-header nav>a, html body[data-header] .site-header nav .dd>a{color:var(--ink);background:none;padding:15px 12px;font-size:.92rem}
+ html body[data-header] .site-header nav>a.active, html body[data-header] .site-header nav .dd>a.active{color:var(--brand);background:none}
+ html body[data-header] .site-header nav .dd.open>a{color:var(--brand)}
+ html body[data-header] .site-header .dd-menu{position:static;min-width:0;width:100%;padding:0;margin:0 0 6px}
+ html body[data-header] .site-header .dd-menu>div{background:var(--tint);border:0;box-shadow:none;border-radius:calc(12px*var(--rs));padding:6px 4px 10px;min-width:0}
+ html body[data-header] .site-header .ddm-a .ddm-col{display:flex;flex-direction:column;margin:0}
+ html body[data-header] .site-header .ddm-a .ddm-col+.ddm-col{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+ html body[data-header] .site-header .dd-menu .ddm-h{display:block;margin:0;padding:12px 12px 4px;border:0;font:700 .72rem var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:var(--brand);background:none}
+ html body[data-header] .site-header .dd-menu a:not(.ddm-h){color:var(--ink);background:none;padding:12px 12px;font:500 .95rem var(--f-body);text-transform:none;letter-spacing:0;border-radius:calc(8px*var(--rs))}
+ html body[data-header] .site-header .dd-menu a:not(.ddm-h):active{background:rgba(var(--brand-rgb),.1);color:var(--brand)}
+}
