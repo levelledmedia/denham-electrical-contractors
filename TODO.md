@@ -8,7 +8,7 @@ Repo: levelledmedia/denham-electrical-contractors (main). Build: `npm run build`
 - After live: Search Console, submit /sitemap.xml.
 
 ## Open
-- GHL form: duplicate template in sub-account L as "DEC Website Form", notification recipient = steve@decltd.org only (not Lewis), then set FORM_ID in site.ts. Lewis does the final test submission.
+- GHL form: DONE (DEC Website Form, id in site.ts, notifies steve@decltd.org only). Button still indigo: set to #C37443 in GHL builder (Edit > button > Colors). Lewis sends final test submission; Steve confirms.
 - Verify Halstead Google place ID/address (review link unverified, map_ftid empty), opening hours, towns list (Halstead area), "180+ reviews" (Checkatrade shows 213, 9.91/10).
 - Page-by-page review with Lewis: home + gallery signed off; next: hub, service, about, contact, services, privacy.
 - Final checks: verify.js, grep built HTML for `[[`, TODO, undefined; phone test at 375px.
