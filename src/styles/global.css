@@ -1118,7 +1118,7 @@ html[data-hicon=b] .site-header .tel .ico svg, html[data-hicon=b] .site-header .
 html[data-hicon=c] .site-header .tel .ico, html[data-hicon=c] .site-header .mwa{background:none;box-shadow:inset 0 0 0 1.5px var(--brand);color:var(--brand)}
 html[data-hicon=d] .site-header .tel .ico, html[data-hicon=d] .site-header .mwa{background:var(--brand);color:#fff}
 html[data-hicon=e] .site-header .tel .ico, html[data-hicon=e] .site-header .mwa{border-radius:calc(12px*var(--rs))}
-@media(max-width:399px){
+@media(max-width:1020px){ /* was 399px: from 400-1020px the call icon kept its light circle under the plain style (white button on the dark bar) */
  html[data-hicon=b] .site-header .mtel .mt-ico{background:none;color:var(--brand);padding:6px}
  html[data-hicon=c] .site-header .mtel .mt-ico{background:none;box-shadow:inset 0 0 0 1.5px var(--brand);color:var(--brand)}
  html[data-hicon=d] .site-header .mtel .mt-ico{background:var(--brand);color:#fff}
